@@ -16,6 +16,8 @@ import {
 
 import { getRepositoryRelatedEndpoint } from "./get-repository-related-endpoint.js";
 
+import { PR_FOOTER } from "./constants.js";
+
 /**
  * Creates a pull request.
  * @param headBranch - The name of the branch to create the pull request from.
@@ -50,7 +52,8 @@ export const createPullRequest = async (
     const commentBody = `This pull request was automatically created.
 
 ${autoMergeBody}
-${releasesBody}`;
+${releasesBody}
+${PR_FOOTER}`;
     const requestBody = {
       title: `chore: release version ${packageNumber}`,
       head: headBranch,
