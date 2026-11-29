@@ -7,6 +7,10 @@ export const mockedPullRequests = [
     expectedBody: `This pull request was automatically created.
 
 The auto-merge is disabled. Please merge this pull request manually.
+
+---
+
+This PR was generated with [release-change](https://github.com/release-change/release-change). See [documentation](https://github.com/release-change/release-change/blob/main/README.md).
 `
   },
   {
@@ -17,6 +21,10 @@ The auto-merge is disabled. Please merge this pull request manually.
     expectedBody: `This pull request was automatically created.
 
 The auto-merge is enabled.
+
+---
+
+This PR was generated with [release-change](https://github.com/release-change/release-change). See [documentation](https://github.com/release-change/release-change/blob/main/README.md).
 `
   },
   {
@@ -38,6 +46,10 @@ The auto-merge is disabled. Please merge this pull request manually.
 #### Releases
 
 - v1.2.3
+
+---
+
+This PR was generated with [release-change](https://github.com/release-change/release-change). See [documentation](https://github.com/release-change/release-change/blob/main/README.md).
 `
   },
   {
@@ -59,6 +71,10 @@ The auto-merge is enabled.
 #### Releases
 
 - v1.2.3
+
+---
+
+This PR was generated with [release-change](https://github.com/release-change/release-change). See [documentation](https://github.com/release-change/release-change/blob/main/README.md).
 `
   },
   {
@@ -87,6 +103,10 @@ The auto-merge is disabled. Please merge this pull request manually.
 
 - v1.2.3
 - @monorepo/a@v1.2.3
+
+---
+
+This PR was generated with [release-change](https://github.com/release-change/release-change). See [documentation](https://github.com/release-change/release-change/blob/main/README.md).
 `
   },
   {
@@ -115,6 +135,10 @@ The auto-merge is enabled.
 
 - v1.2.3
 - @monorepo/a@v1.2.3
+
+---
+
+This PR was generated with [release-change](https://github.com/release-change/release-change). See [documentation](https://github.com/release-change/release-change/blob/main/README.md).
 `
   }
 ];
