@@ -4,7 +4,7 @@ export const mockedPullRequests = [
     isAutoMerge: false,
     nextRelease: [],
     expectedTitle: "chore: release version package",
-    expectedBody: `This pull request was automatically created.
+    expectedBody: `This is a release pull request.
 
 The auto-merge is disabled. Please merge this pull request manually.
 
@@ -18,7 +18,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
     isAutoMerge: true,
     nextRelease: [],
     expectedTitle: "chore: release version package",
-    expectedBody: `This pull request was automatically created.
+    expectedBody: `This is a release pull request.
 
 The auto-merge is enabled.
 
@@ -39,7 +39,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       }
     ],
     expectedTitle: "chore: release version package",
-    expectedBody: `This pull request was automatically created.
+    expectedBody: `This release pull request updates the package manifest and changelog files to use the latest versions of the released package mentioned below.
 
 The auto-merge is disabled. Please merge this pull request manually.
 
@@ -64,7 +64,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       }
     ],
     expectedTitle: "chore: release version package",
-    expectedBody: `This pull request was automatically created.
+    expectedBody: `This release pull request updates the package manifest and changelog files to use the latest versions of the released package mentioned below.
 
 The auto-merge is enabled.
 
@@ -95,7 +95,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       }
     ],
     expectedTitle: "chore: release version packages",
-    expectedBody: `This pull request was automatically created.
+    expectedBody: `This release pull request updates the package manifest and changelog files to use the latest versions of the released packages mentioned below.
 
 The auto-merge is disabled. Please merge this pull request manually.
 
@@ -127,7 +127,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       }
     ],
     expectedTitle: "chore: release version packages",
-    expectedBody: `This pull request was automatically created.
+    expectedBody: `This release pull request updates the package manifest and changelog files to use the latest versions of the released packages mentioned below.
 
 The auto-merge is enabled.
 

@@ -43,13 +43,17 @@ export const createPullRequest = async (
     const repositoryEndpoint = getRepositoryRelatedEndpoint(repositoryUrl);
     const uri = `${repositoryEndpoint}/pulls`;
     const packageNumber = isMonorepo ? "packages" : "package";
-    const releasesBody = nextRelease?.length
+    const totalNextReleases = nextRelease?.length;
+    const releasesBody = totalNextReleases
       ? `\n#### Releases\n\n${nextRelease.map(release => `- ${release.gitTag}`).join("\n")}\n`
       : "";
     const autoMergeBody = mergeOptions.autoMergeAllowed
       ? "The auto-merge is enabled."
       : "The auto-merge is disabled. Please merge this pull request manually.";
-    const commentBody = `This pull request was automatically created.
+    const introductionBody = totalNextReleases
+      ? `This release pull request updates the package manifest and changelog files to use the latest versions of the released ${packageNumber} mentioned below.`
+      : "This is a release pull request.";
+    const commentBody = `${introductionBody}
 
 ${autoMergeBody}
 ${releasesBody}
