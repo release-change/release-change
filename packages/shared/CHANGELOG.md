@@ -1,5 +1,15 @@
 # @release-change/shared
 
+## 0.5.2
+
+### Patch changes
+
+- **commit-analyser:** get dependent Git tags and add them to `context.references` ([`185bd13`](https://github.com/release-change/release-change/commit/185bd13ee44ae1472f41dea9e4c38b472bdb80c0))
+
+---
+
+**Full changelog:** [`@release-change/shared@v0.5.1...@release-change/shared@v0.5.2`](https://github.com/release-change/release-change/compare/@release-change/shared@v0.5.1...@release-change/shared@v0.5.2)
+
 ## 0.5.1
 
 ### Patch changes
