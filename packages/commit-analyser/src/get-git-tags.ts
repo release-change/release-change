@@ -20,7 +20,7 @@ export const getGitTags = (commit: Commit, context: Context): string[] => {
           .filter(
             packageNextRelease =>
               packageNextRelease.pathname === "." ||
-              modifiedFiles.some(file => file.startsWith(packageNextRelease.pathname))
+              modifiedFiles.some(file => file.startsWith(`${packageNextRelease.pathname}/`))
           )
           .map(packageNextRelease => packageNextRelease.gitTag)
       : nextRelease.map(packageNextRelease => packageNextRelease.gitTag);

@@ -44,7 +44,7 @@ export const prepareReleaseNotes = (
                 isMergeCommit ||
                 (isMonorepo &&
                   name &&
-                  !modifiedFiles?.filter(file => file.startsWith(pathname)).length)
+                  !modifiedFiles?.filter(file => file.startsWith(`${pathname}/`)).length)
               ) {
                 continue;
               }
