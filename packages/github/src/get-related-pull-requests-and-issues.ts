@@ -1,7 +1,7 @@
 import type { Commit, Context, Reference } from "@release-change/shared";
 import type { AssociatedPullRequest } from "./github.types.js";
 
-import { getGitTags } from "@release-change/commit-analyser";
+import { getDependentGitTags, getGitTags } from "@release-change/commit-analyser";
 import { addErrorToContext, checkErrorType, setLogger } from "@release-change/logger";
 import { agreeInNumber, deepInspectObject } from "@release-change/shared";
 
@@ -74,7 +74,10 @@ export const getRelatedPullRequestsAndIssues = async (
       );
       issueReferences.push(...pullRequestTitlesAndBodies);
       references.push(...mergeReferencesByNumber(issueReferences));
-      context.references = references;
+      context.references = references.map(reference => ({
+        ...reference,
+        dependentGitTags: getDependentGitTags(reference.gitTags, context)
+      }));
       const totalPullRequestReferences = context.references.filter(
         reference => reference.isPullRequest
       ).length;

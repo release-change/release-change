@@ -1,5 +1,6 @@
 export type { PackageReleaseType } from "./commit-analyser.types.js";
 
+export { getDependentGitTags } from "./get-dependent-git-tags.js";
 export { getGitTags } from "./get-git-tags.js";
 export { getReleaseType } from "./get-release-type.js";
 export { parseCommit } from "./parse-commit.js";
