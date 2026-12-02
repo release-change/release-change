@@ -1,5 +1,23 @@
 # @release-change/commit-analyser
 
+## 0.5.4
+
+### Patch changes
+
+- add `/` after pathname ([`cc2e4f3`](https://github.com/release-change/release-change/commit/cc2e4f3090625c939db4688c9fb546daead1df9d))
+- **commit-analyser:** get dependent Git tags and add them to `context.references` ([`185bd13`](https://github.com/release-change/release-change/commit/185bd13ee44ae1472f41dea9e4c38b472bdb80c0))
+
+### Dependencies updates
+
+- [@release-change/config@0.5.3](https://github.com/release-change/release-change/tree/@release-change/config@v0.5.3/packages/config)
+- [@release-change/get-packages@0.5.4](https://github.com/release-change/release-change/tree/@release-change/get-packages@v0.5.4/packages/get-packages)
+- [@release-change/logger@0.5.2](https://github.com/release-change/release-change/tree/@release-change/logger@v0.5.2/packages/logger)
+- [@release-change/shared@0.5.2](https://github.com/release-change/release-change/tree/@release-change/shared@v0.5.2/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/commit-analyser@v0.5.3...@release-change/commit-analyser@v0.5.4`](https://github.com/release-change/release-change/compare/@release-change/commit-analyser@v0.5.3...@release-change/commit-analyser@v0.5.4)
+
 ## 0.5.3
 
 ### Dependencies updates
