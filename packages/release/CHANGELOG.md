@@ -1,5 +1,23 @@
 # @release-change/release
 
+## 0.8.2
+
+### Dependencies updates
+
+- [@release-change/config@0.5.3](https://github.com/release-change/release-change/tree/@release-change/config@v0.5.3/packages/config)
+- [@release-change/commit-analyser@0.5.4](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@v0.5.4/packages/commit-analyser)
+- [@release-change/get-packages@0.5.4](https://github.com/release-change/release-change/tree/@release-change/get-packages@v0.5.4/packages/get-packages)
+- [@release-change/git@0.7.2](https://github.com/release-change/release-change/tree/@release-change/git@v0.7.2/packages/git)
+- [@release-change/github@0.7.2](https://github.com/release-change/release-change/tree/@release-change/github@v0.7.2/packages/github)
+- [@release-change/logger@0.5.2](https://github.com/release-change/release-change/tree/@release-change/logger@v0.5.2/packages/logger)
+- [@release-change/npm@0.5.4](https://github.com/release-change/release-change/tree/@release-change/npm@v0.5.4/packages/npm)
+- [@release-change/release-notes-generator@0.7.2](https://github.com/release-change/release-change/tree/@release-change/release-notes-generator@v0.7.2/packages/release-notes-generator)
+- [@release-change/shared@0.5.2](https://github.com/release-change/release-change/tree/@release-change/shared@v0.5.2/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/release@v0.8.1...@release-change/release@v0.8.2`](https://github.com/release-change/release-change/compare/@release-change/release@v0.8.1...@release-change/release@v0.8.2)
+
 ## 0.8.1
 
 ### Patch changes
