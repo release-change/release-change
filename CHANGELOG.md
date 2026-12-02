@@ -1,5 +1,17 @@
 # release-change
 
+## 0.9.2
+
+### Patch changes
+
+- add `/` after pathname ([`cc2e4f3`](https://github.com/release-change/release-change/commit/cc2e4f3090625c939db4688c9fb546daead1df9d))
+- **github:** list all releases in success comment, including those having only dependencies updates ([`6f5c97d`](https://github.com/release-change/release-change/commit/6f5c97dd14d84b53cc0478c11833d21435e289a1))
+- **commit-analyser:** get dependent Git tags and add them to `context.references` ([`185bd13`](https://github.com/release-change/release-change/commit/185bd13ee44ae1472f41dea9e4c38b472bdb80c0))
+
+---
+
+**Full changelog:** [`v0.9.1...v0.9.2`](https://github.com/release-change/release-change/compare/v0.9.1...v0.9.2)
+
 ## 0.9.1
 
 ### Patch changes
