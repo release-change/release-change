@@ -43,7 +43,7 @@ vi.mocked(getIssueAndPullRequestToken).mockReturnValue(mockedIssuePRToken);
 
 describe.each(mockedSuccessComments)(
   "for $type and reference $reference",
-  ({ type, isMonorepo, reference, releaseInfos, expectedBody }) => {
+  ({ type, isMonorepo, nextRelease, reference, releaseInfos, expectedBody }) => {
     it("should throw an error if no next release is defined", async () => {
       const expectedError = new Error(
         "Failed to post the success comment: The next release is not defined.",
@@ -81,9 +81,14 @@ describe.each(mockedSuccessComments)(
       expect(process.exitCode).toBe(response.status);
     });
     it("should log a warning message if the URI is not found", async () => {
-      const context = isMonorepo
-        ? { ...mockedContextWithNextReleaseInMonorepo, releaseInfos }
-        : { ...mockedContextWithNextRelease, releaseInfos };
+      const baseContext = isMonorepo
+        ? mockedContextWithNextReleaseInMonorepo
+        : mockedContextWithNextRelease;
+      const context = {
+        ...baseContext,
+        nextRelease: nextRelease ?? baseContext.nextRelease,
+        releaseInfos
+      };
       vi.mocked(mockedFetch).mockResolvedValue({
         status: 404,
         statusText: "Not Found",
@@ -95,9 +100,14 @@ describe.each(mockedSuccessComments)(
       );
     });
     it("should post a success comment", async () => {
-      const context = isMonorepo
-        ? { ...mockedContextWithNextReleaseInMonorepo, releaseInfos }
-        : { ...mockedContextWithNextRelease, releaseInfos };
+      const baseContext = isMonorepo
+        ? mockedContextWithNextReleaseInMonorepo
+        : mockedContextWithNextRelease;
+      const context = {
+        ...baseContext,
+        nextRelease: nextRelease ?? baseContext.nextRelease,
+        releaseInfos
+      };
       vi.mocked(mockedFetch).mockResolvedValue({
         status: 201,
         statusText: "Created",

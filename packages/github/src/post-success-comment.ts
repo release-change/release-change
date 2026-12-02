@@ -10,8 +10,8 @@ import {
   GITHUB_API_VERSION
 } from "@release-change/shared";
 
+import { describeReleases } from "./describe-releases.js";
 import { getRepositoryRelatedEndpoint } from "./get-repository-related-endpoint.js";
-import { linkifyReleaseInfo } from "./linkify-release-info.js";
 
 /**
  * Posts a success comment on the issue or the pull request to notify the release success.
@@ -21,65 +21,44 @@ import { linkifyReleaseInfo } from "./linkify-release-info.js";
 export const postSuccessComment = async (reference: Reference, context: Context): Promise<void> => {
   const {
     env,
-    config: { debug, isMonorepo, repositoryUrl },
-    nextRelease,
-    releaseInfos
+    config: { debug, repositoryUrl },
+    nextRelease
   } = context;
   const logger = setLogger(debug);
   logger.setScope("github");
   if (nextRelease) {
     const issuePullRequestToken = getIssueAndPullRequestToken(env);
     const repositoryEndpoint = getRepositoryRelatedEndpoint(repositoryUrl);
-    const { number, isPullRequest, gitTags } = reference;
+    const { number, isPullRequest, gitTags, dependentGitTags } = reference;
     const uri = `${repositoryEndpoint}/issues/${number}/comments`;
-    const versions: string[] = [];
-    const releaseInfosAvailabilities: string[] = [];
-    for (const gitTag of gitTags) {
-      const packageName = nextRelease.find(release => release.gitTag === gitTag)?.name;
-      const version = nextRelease.find(release => release.gitTag === gitTag)?.version;
-      if (typeof packageName === "undefined" || typeof version === "undefined") continue;
-      const npmVersion = `/v/${version}`;
-      const versionReleaseInfos = releaseInfos.filter(
-        releaseInfo =>
-          releaseInfo.url.endsWith(`/tag/${gitTag}`) ||
-          releaseInfo.url.endsWith(isMonorepo ? `/${packageName}${npmVersion}` : npmVersion)
-      );
-      const totalReleaseInfos = versionReleaseInfos.length;
-      const [firstReleaseInfo] = versionReleaseInfos;
-      const releaseInfosAvailability = `\n\nThe release is available on${
-        totalReleaseInfos === 1
-          ? firstReleaseInfo
-            ? ` ${linkifyReleaseInfo(firstReleaseInfo)}`
-            : ""
-          : `:\n${new Intl.ListFormat("en-GB", { type: "unit" })
-              .format(
-                versionReleaseInfos.map(
-                  versionReleaseInfo => `- ${linkifyReleaseInfo(versionReleaseInfo)}`
-                )
-              )
-              .replaceAll(" - ", "\n- ")}`
-      }.`;
-      if (isMonorepo) {
-        versions.push(`${version} of ${packageName || "root"} package`);
-        if (totalReleaseInfos)
-          releaseInfosAvailabilities.push(
-            `\n\n##### ${packageName ? `${packageName}@` : ""}${version}${releaseInfosAvailability}`
-          );
-      } else {
-        versions.push(version);
-        if (totalReleaseInfos) releaseInfosAvailabilities.push(releaseInfosAvailability);
-      }
-    }
-    const totalVersions = versions.length;
-    const [firstVersion] = versions;
-    const versionEnumeration =
-      totalVersions > 1
-        ? `in versions ${new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(versions)}`
-        : `in version ${firstVersion}`;
-    const commentSummary = totalVersions
-      ? `This ${isPullRequest ? "pull request is included" : "issue has been resolved"} ${versionEnumeration}.`
+    const directReleases = describeReleases(gitTags, context);
+    const dependentReleases = describeReleases(dependentGitTags ?? [], context, true);
+    const { versions: directVersions, releaseInfosAvailabilities: directInfosAvailabilities } =
+      directReleases;
+    const {
+      versions: dependentVersions,
+      releaseInfosAvailabilities: dependentInfosAvailabilities
+    } = dependentReleases;
+    const totalDirectVersions = directVersions.length;
+    const [firstDirectVersion] = directVersions;
+    const directVersionEnumeration =
+      totalDirectVersions > 1
+        ? `in versions ${new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(directVersions)}`
+        : `in version ${firstDirectVersion}`;
+    const directReleasesCommentSummary = totalDirectVersions
+      ? `This ${isPullRequest ? "pull request is included" : "issue has been resolved"} ${directVersionEnumeration}.`
       : "";
-    const commentBody = `#### The release succeeded\n\n${commentSummary}${releaseInfosAvailabilities.join("")}`;
+    const totalDependentVersions = dependentVersions.length;
+    const dependentVersionEnumeration = totalDependentVersions
+      ? new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(
+          dependentVersions
+        )
+      : "";
+    const dependentReleasesCommentSummary = totalDependentVersions
+      ? `${directReleasesCommentSummary ? " " : ""}It has also updated ${dependentVersionEnumeration}.`
+      : "";
+    const commentSummary = `${directReleasesCommentSummary}${dependentReleasesCommentSummary}`;
+    const commentBody = `#### The release succeeded\n\n${commentSummary}${directInfosAvailabilities.join("")}${dependentInfosAvailabilities.join("")}`;
     const requestBody = {
       body: commentBody
     };
