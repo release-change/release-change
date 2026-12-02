@@ -1,5 +1,17 @@
 # @release-change/get-packages
 
+## 0.5.4
+
+### Dependencies updates
+
+- [@release-change/config@0.5.3](https://github.com/release-change/release-change/tree/@release-change/config@v0.5.3/packages/config)
+- [@release-change/logger@0.5.2](https://github.com/release-change/release-change/tree/@release-change/logger@v0.5.2/packages/logger)
+- [@release-change/shared@0.5.2](https://github.com/release-change/release-change/tree/@release-change/shared@v0.5.2/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/get-packages@v0.5.3...@release-change/get-packages@v0.5.4`](https://github.com/release-change/release-change/compare/@release-change/get-packages@v0.5.3...@release-change/get-packages@v0.5.4)
+
 ## 0.5.3
 
 ### Dependencies updates
