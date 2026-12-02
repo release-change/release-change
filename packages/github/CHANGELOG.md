@@ -1,5 +1,25 @@
 # @release-change/github
 
+## 0.7.2
+
+### Patch changes
+
+- **github:** list all releases in success comment, including those having only dependencies updates ([`6f5c97d`](https://github.com/release-change/release-change/commit/6f5c97dd14d84b53cc0478c11833d21435e289a1))
+- **commit-analyser:** get dependent Git tags and add them to `context.references` ([`185bd13`](https://github.com/release-change/release-change/commit/185bd13ee44ae1472f41dea9e4c38b472bdb80c0))
+
+### Dependencies updates
+
+- [@release-change/ci@0.5.3](https://github.com/release-change/release-change/tree/@release-change/ci@v0.5.3/packages/ci)
+- [@release-change/config@0.5.3](https://github.com/release-change/release-change/tree/@release-change/config@v0.5.3/packages/config)
+- [@release-change/commit-analyser@0.5.4](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@v0.5.4/packages/commit-analyser)
+- [@release-change/git@0.7.2](https://github.com/release-change/release-change/tree/@release-change/git@v0.7.2/packages/git)
+- [@release-change/logger@0.5.2](https://github.com/release-change/release-change/tree/@release-change/logger@v0.5.2/packages/logger)
+- [@release-change/shared@0.5.2](https://github.com/release-change/release-change/tree/@release-change/shared@v0.5.2/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/github@v0.7.1...@release-change/github@v0.7.2`](https://github.com/release-change/release-change/compare/@release-change/github@v0.7.1...@release-change/github@v0.7.2)
+
 ## 0.7.1
 
 ### Dependencies updates
