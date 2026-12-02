@@ -1,5 +1,24 @@
 # @release-change/release-notes-generator
 
+## 0.7.2
+
+### Patch changes
+
+- add `/` after pathname ([`cc2e4f3`](https://github.com/release-change/release-change/commit/cc2e4f3090625c939db4688c9fb546daead1df9d))
+
+### Dependencies updates
+
+- [@release-change/ci@0.5.3](https://github.com/release-change/release-change/tree/@release-change/ci@v0.5.3/packages/ci)
+- [@release-change/commit-analyser@0.5.4](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@v0.5.4/packages/commit-analyser)
+- [@release-change/get-packages@0.5.4](https://github.com/release-change/release-change/tree/@release-change/get-packages@v0.5.4/packages/get-packages)
+- [@release-change/github@0.7.2](https://github.com/release-change/release-change/tree/@release-change/github@v0.7.2/packages/github)
+- [@release-change/logger@0.5.2](https://github.com/release-change/release-change/tree/@release-change/logger@v0.5.2/packages/logger)
+- [@release-change/shared@0.5.2](https://github.com/release-change/release-change/tree/@release-change/shared@v0.5.2/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/release-notes-generator@v0.7.1...@release-change/release-notes-generator@v0.7.2`](https://github.com/release-change/release-change/compare/@release-change/release-notes-generator@v0.7.1...@release-change/release-notes-generator@v0.7.2)
+
 ## 0.7.1
 
 ### Dependencies updates
