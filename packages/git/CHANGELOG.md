@@ -1,5 +1,17 @@
 # @release-change/git
 
+## 0.7.2
+
+### Dependencies updates
+
+- [@release-change/commit-analyser@0.5.4](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@v0.5.4/packages/commit-analyser)
+- [@release-change/logger@0.5.2](https://github.com/release-change/release-change/tree/@release-change/logger@v0.5.2/packages/logger)
+- [@release-change/shared@0.5.2](https://github.com/release-change/release-change/tree/@release-change/shared@v0.5.2/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/git@v0.7.1...@release-change/git@v0.7.2`](https://github.com/release-change/release-change/compare/@release-change/git@v0.7.1...@release-change/git@v0.7.2)
+
 ## 0.7.1
 
 ### Patch changes
