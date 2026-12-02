@@ -1,5 +1,15 @@
 # @release-change/logger
 
+## 0.5.2
+
+### Dependencies updates
+
+- [@release-change/shared@0.5.2](https://github.com/release-change/release-change/tree/@release-change/shared@v0.5.2/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/logger@v0.5.1...@release-change/logger@v0.5.2`](https://github.com/release-change/release-change/compare/@release-change/logger@v0.5.1...@release-change/logger@v0.5.2)
+
 ## 0.5.1
 
 ### Patch changes
