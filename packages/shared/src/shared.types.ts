@@ -78,6 +78,7 @@ export type Reference = {
   number: number;
   isPullRequest: boolean;
   gitTags: string[];
+  dependentGitTags?: string[];
 };
 export type ReleaseInfoGithub = {
   type: "github";
