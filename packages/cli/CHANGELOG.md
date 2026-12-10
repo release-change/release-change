@@ -1,5 +1,16 @@
 # @release-change/cli
 
+## 0.10.0
+
+### Dependencies updates
+
+- [@release-change/github@0.8.0](https://github.com/release-change/release-change/tree/@release-change/github@v0.8.0/packages/github)
+- [@release-change/release@0.9.0](https://github.com/release-change/release-change/tree/@release-change/release@v0.9.0/packages/release)
+
+---
+
+**Full changelog:** [`@release-change/cli@v0.9.2...@release-change/cli@v0.10.0`](https://github.com/release-change/release-change/compare/@release-change/cli@v0.9.2...@release-change/cli@v0.10.0)
+
 ## 0.9.2
 
 ### Dependencies updates
