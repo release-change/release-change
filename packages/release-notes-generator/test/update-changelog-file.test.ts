@@ -4,14 +4,16 @@ import { getPackageName } from "@release-change/get-packages";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createChangelogFile } from "../src/create-changelog-file.js";
-import { formatReleaseNotesBody } from "../src/format-release-notes-body.js";
 import { updateChangelogFile } from "../src/index.js";
+import { prepareReleaseNotesBodyFormatting } from "../src/prepare-release-notes-body-formatting.js";
 import { mockedChangelogFiles } from "./fixtures/mocked-changelog-files.js";
 import { mockedContext } from "./fixtures/mocked-context.js";
 
 vi.mock("@release-change/get-packages", () => ({ getPackageName: vi.fn() }));
 vi.mock("../src/create-changelog-file.js", () => ({ createChangelogFile: vi.fn() }));
-vi.mock("../src/format-release-notes-body", () => ({ formatReleaseNotesBody: vi.fn() }));
+vi.mock("../src/prepare-release-notes-body-formatting.js", () => ({
+  prepareReleaseNotesBodyFormatting: vi.fn()
+}));
 
 beforeEach(() => {
   vi.spyOn(fs, "existsSync").mockReturnValue(true);
@@ -57,9 +59,10 @@ describe.each(mockedChangelogFiles)(
       vi.spyOn(fs, "existsSync").mockReturnValue(true);
       vi.spyOn(fs, "readFileSync").mockReturnValue(existingChangelogFile);
       vi.mocked(getPackageName).mockReturnValue(packageName);
-      vi.mocked(formatReleaseNotesBody).mockReturnValue(formattedReleaseNotesBody);
+      vi.mocked(prepareReleaseNotesBodyFormatting).mockReturnValue(formattedReleaseNotesBody);
       updateChangelogFile(nextRelease, releaseNotesBody, mockedContext.cwd);
       expect(mockedSpyOn).toHaveBeenCalledWith(path, expectedUpdatedChangelogFile);
+      expect(prepareReleaseNotesBodyFormatting).toHaveBeenCalledWith(releaseNotesBody, "changelog");
     });
   }
 );

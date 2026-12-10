@@ -7,8 +7,8 @@ import {
 } from "@release-change/shared";
 import { assert, describe, expect, it, vi } from "vitest";
 
-import { formatReleaseNotesBody } from "../src/format-release-notes-body.js";
 import { createReleaseNotes } from "../src/index.js";
+import { prepareReleaseNotesBodyFormatting } from "../src/prepare-release-notes-body-formatting.js";
 import { mockedContext } from "./fixtures/mocked-context.js";
 import { mockedFailureFetches } from "./fixtures/mocked-failure-fetches.js";
 import { mockedFetch } from "./fixtures/mocked-fetch.js";
@@ -60,7 +60,9 @@ vi.mock("@release-change/shared", () => ({
 }));
 vi.mock("@release-change/logger", () => ({ setLogger: vi.fn() }));
 vi.mock("@release-change/github", () => ({ getRepositoryRelatedEndpoint: vi.fn() }));
-vi.mock("../src/format-release-notes-body.js", () => ({ formatReleaseNotesBody: vi.fn() }));
+vi.mock("../src/prepare-release-notes-body-formatting.js", () => ({
+  prepareReleaseNotesBodyFormatting: vi.fn()
+}));
 vi.mocked(setLogger).mockReturnValue(mockedLogger);
 vi.mocked(getRepositoryRelatedEndpoint).mockReturnValue(
   "https://api.github.com/repos/user-id/repo-name"
@@ -114,12 +116,12 @@ describe.each(mockedReleaseNotes)(
   async ({ releaseNotes, requestBody }) => {
     it.each(mockedReleaseNotesBodies)(
       "should create release notes for $body",
-      async ({ body, formattedBody }) => {
+      async ({ body, formattedBodyForGitHubRelease }) => {
         const context = {
           ...mockedContext,
           env: mockedEnv
         };
-        vi.mocked(formatReleaseNotesBody).mockReturnValue(formattedBody);
+        vi.mocked(prepareReleaseNotesBodyFormatting).mockReturnValue(formattedBodyForGitHubRelease);
         vi.mocked(mockedFetch).mockResolvedValue({
           status: 201,
           statusText: "Created",
@@ -142,9 +144,10 @@ describe.each(mockedReleaseNotes)(
           },
           body: JSON.stringify({
             ...requestBody,
-            body: formattedBody
+            body: formattedBodyForGitHubRelease
           })
         });
+        expect(prepareReleaseNotesBodyFormatting).toHaveBeenCalledWith(body, "github-release");
         assert.deepNestedInclude(context.releaseInfos, {
           type: "github",
           name: "GitHub release",

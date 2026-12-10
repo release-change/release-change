@@ -5,8 +5,20 @@ import { mockedReleaseNotesBodies } from "./fixtures/mocked-release-notes-bodies
 
 it.each(mockedReleaseNotesBodies)(
   "should format $body in Markdown",
-  ({ body, formattedBody, formattedBodyForChangelog }) => {
-    expect(formatReleaseNotesBody(body)).toBe(formattedBody);
-    expect(formatReleaseNotesBody(body, true)).toBe(formattedBodyForChangelog);
+  ({
+    body,
+    formattedBodyForGitHubRelease,
+    formattedBodyForChangelog,
+    formattedBodyForPullRequest
+  }) => {
+    expect(formatReleaseNotesBody(body, { headingLevel: 2, includeFullChangelog: true })).toBe(
+      formattedBodyForGitHubRelease
+    );
+    expect(formatReleaseNotesBody(body, { headingLevel: 3, includeFullChangelog: true })).toBe(
+      formattedBodyForChangelog
+    );
+    expect(formatReleaseNotesBody(body, { headingLevel: 6, includeFullChangelog: false })).toBe(
+      formattedBodyForPullRequest
+    );
   }
 );

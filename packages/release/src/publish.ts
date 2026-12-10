@@ -36,6 +36,7 @@ import {
 import { preparePublishing, publishToRegistry } from "@release-change/npm";
 import {
   createReleaseNotes,
+  formatReleaseNotesSectionForPullRequest,
   prepareReleaseNotes,
   updateChangelogFile
 } from "@release-change/release-notes-generator";
@@ -108,8 +109,16 @@ export const publish = async (context: Context): Promise<void> => {
         await createReleaseNotes(releaseNotes, context);
       }
       const repositoryMergeOptions = await getRepositoryMergeInfo(context);
+      const releaseNotesSections = releaseNotesSet
+        .map(formatReleaseNotesSectionForPullRequest)
+        .filter(Boolean);
       const pullRequestReference: PullRequestReference = {
-        ...(await createPullRequest(newBranch, repositoryMergeOptions, context)),
+        ...(await createPullRequest(
+          newBranch,
+          repositoryMergeOptions,
+          releaseNotesSections,
+          context
+        )),
         commits
       };
       await enableAutoMerge(pullRequestReference, repositoryMergeOptions, context);

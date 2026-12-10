@@ -22,19 +22,20 @@ import { PR_FOOTER } from "./constants.js";
  * Creates a pull request.
  * @param headBranch - The name of the branch to create the pull request from.
  * @param mergeOptions - The repository merge options.
+ * @param releaseNotesSections - The release notes sections to include in the pull request body.
  * @param context - The context where the CLI is running.
  * @return The number and the node ID of the newly created pull request.
  */
 export const createPullRequest = async (
   headBranch: string,
   mergeOptions: RepositoryMergeOptions,
+  releaseNotesSections: string[],
   context: Context
 ): Promise<Omit<PullRequestReference, "commits">> => {
   const {
     env,
     config: { debug, repositoryUrl, isMonorepo },
-    branch,
-    nextRelease
+    branch
   } = context;
   if (branch && headBranch) {
     const logger = setLogger(debug);
@@ -43,14 +44,13 @@ export const createPullRequest = async (
     const repositoryEndpoint = getRepositoryRelatedEndpoint(repositoryUrl);
     const uri = `${repositoryEndpoint}/pulls`;
     const packageNumber = isMonorepo ? "packages" : "package";
-    const totalNextReleases = nextRelease?.length;
-    const releasesBody = totalNextReleases
-      ? `\n#### Releases\n\n${nextRelease.map(release => `- ${release.gitTag}`).join("\n")}\n`
+    const releasesBody = releaseNotesSections.length
+      ? `\n#### Releases\n\n${releaseNotesSections.join("\n")}`
       : "";
     const autoMergeBody = mergeOptions.autoMergeAllowed
       ? "The auto-merge is enabled."
       : "The auto-merge is disabled. Please merge this pull request manually.";
-    const introductionBody = totalNextReleases
+    const introductionBody = releasesBody
       ? `This release pull request updates the package manifest and changelog files to use the latest versions of the released ${packageNumber} mentioned below.`
       : "This is a release pull request.";
     const commentBody = `${introductionBody}

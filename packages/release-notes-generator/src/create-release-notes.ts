@@ -12,7 +12,7 @@ import {
   GITHUB_API_VERSION
 } from "@release-change/shared";
 
-import { formatReleaseNotesBody } from "./format-release-notes-body.js";
+import { prepareReleaseNotesBodyFormatting } from "./prepare-release-notes-body-formatting.js";
 
 /**
  * Creates release notes on GitHub from the prepared notes.
@@ -36,7 +36,7 @@ export const createReleaseNotes = async (
     name: tagName,
     prerelease: isPrerelease,
     make_latest: String(!isPrerelease),
-    body: formatReleaseNotesBody(body)
+    body: prepareReleaseNotesBodyFormatting(body, "github-release")
   };
   const releaseNotesResponse = await fetch(uri, {
     method: "POST",

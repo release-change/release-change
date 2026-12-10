@@ -2,7 +2,7 @@ import type { ReleaseNotes } from "./release-notes-generator.types.js";
 
 import fs from "node:fs";
 
-import { formatReleaseNotesBody } from "./format-release-notes-body.js";
+import { prepareReleaseNotesBodyFormatting } from "./prepare-release-notes-body-formatting.js";
 
 /**
  * Creates a `CHANGELOG.md` file.
@@ -15,7 +15,10 @@ export const createChangelogFile = (
   header: string,
   releaseNotesBody: ReleaseNotes["body"]
 ): void => {
-  const formattedReleaseNotesBody = formatReleaseNotesBody(releaseNotesBody, true);
+  const formattedReleaseNotesBody = prepareReleaseNotesBodyFormatting(
+    releaseNotesBody,
+    "changelog"
+  );
   const newFileData = header + formattedReleaseNotesBody;
   fs.writeFileSync(changelogFilePath, newFileData);
 };

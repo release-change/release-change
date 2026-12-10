@@ -23,6 +23,7 @@ import { addErrorToContext, isDetailedError, setLogger } from "@release-change/l
 import { preparePublishing, publishToRegistry } from "@release-change/npm";
 import {
   createReleaseNotes,
+  formatReleaseNotesSectionForPullRequest,
   prepareReleaseNotes,
   updateChangelogFile
 } from "@release-change/release-notes-generator";
@@ -85,7 +86,8 @@ vi.mock("@release-change/github", () => ({
 vi.mock("@release-change/release-notes-generator", () => ({
   prepareReleaseNotes: vi.fn(),
   updateChangelogFile: vi.fn(),
-  createReleaseNotes: vi.fn()
+  createReleaseNotes: vi.fn(),
+  formatReleaseNotesSectionForPullRequest: vi.fn()
 }));
 vi.mock("@release-change/npm", () => ({
   preparePublishing: vi.fn(),
@@ -179,6 +181,7 @@ describe.each(packageManagers)("for %s", packageManager => {
   beforeEach(() => {
     vi.mocked(getPackageManager).mockReturnValue(packageManager);
     vi.mocked(push).mockResolvedValue();
+    vi.mocked(formatReleaseNotesSectionForPullRequest).mockReturnValue("");
   });
   afterEach(() => {
     vi.clearAllMocks();
@@ -188,6 +191,12 @@ describe.each(packageManagers)("for %s", packageManager => {
     context => {
       const mockedReleaseBranch = "release-change/main/1.2.3";
       const mockedPullRequestReference = { pullRequestNumber: 123, pullRequestId: "fake_ID" };
+      const mockedMergeOptions = {
+        autoMergeAllowed: true,
+        mergeCommitAllowed: true,
+        rebaseMergeAllowed: true,
+        squashMergeAllowed: true
+      };
 
       beforeEach(() => {
         vi.mocked(getPackageDependencies).mockReturnValue([]);
@@ -200,12 +209,7 @@ describe.each(packageManagers)("for %s", packageManager => {
         vi.mocked(createTag).mockImplementation(() => undefined);
         vi.mocked(createReleaseNotes).mockResolvedValue();
         vi.mocked(preparePublishing).mockResolvedValue(null);
-        vi.mocked(getRepositoryMergeInfo).mockResolvedValue({
-          autoMergeAllowed: true,
-          mergeCommitAllowed: true,
-          rebaseMergeAllowed: true,
-          squashMergeAllowed: true
-        });
+        vi.mocked(getRepositoryMergeInfo).mockResolvedValue(mockedMergeOptions);
         vi.mocked(isBranchOnRemoteRepository).mockResolvedValue(true);
         vi.mocked(isTagOnRemoteRepository).mockResolvedValue(true);
       });
@@ -369,6 +373,44 @@ describe.each(packageManagers)("for %s", packageManager => {
         expect(enableAutoMerge).toHaveBeenCalled();
         expect(createReleaseNotes).toHaveBeenCalled();
         expect(publishToRegistry).toHaveBeenCalled();
+      });
+      it("should forward the release notes sections to `createPullRequest()`", async () => {
+        vi.mocked(setBranchName).mockReturnValue(mockedReleaseBranch);
+        vi.mocked(getPackageDependencies).mockReturnValue([]);
+        vi.mocked(prepareReleaseNotes).mockImplementation(packageNextRelease => ({
+          ...mockedReleaseNotes,
+          tagName: packageNextRelease.gitTag
+        }));
+        vi.mocked(formatReleaseNotesSectionForPullRequest).mockImplementation(
+          releaseNotes => `##### ${releaseNotes.tagName}`
+        );
+        await publish(context);
+        expect(formatReleaseNotesSectionForPullRequest).toHaveBeenCalledTimes(
+          context.nextRelease.length
+        );
+        expect(createPullRequest).toHaveBeenCalledWith(
+          mockedReleaseBranch,
+          mockedMergeOptions,
+          context.nextRelease.map(({ gitTag }) => `##### ${gitTag}`),
+          context
+        );
+      });
+      it("should filter out empty release notes sections before creating the pull request", async () => {
+        const firstNextRelease = context.nextRelease[0];
+        if (firstNextRelease) {
+          vi.mocked(setBranchName).mockReturnValue(mockedReleaseBranch);
+          vi.mocked(getPackageDependencies).mockReturnValue([]);
+          vi.mocked(formatReleaseNotesSectionForPullRequest)
+            .mockReturnValueOnce(`##### ${firstNextRelease.gitTag}`)
+            .mockReturnValue("");
+          await publish(context);
+          expect(createPullRequest).toHaveBeenCalledWith(
+            mockedReleaseBranch,
+            mockedMergeOptions,
+            [`##### ${firstNextRelease.gitTag}`],
+            context
+          );
+        }
       });
       it("should rollback commits and delete release branch when `git add` fails", async () => {
         const { branch, cwd } = context;
