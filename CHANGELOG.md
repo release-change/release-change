@@ -1,5 +1,15 @@
 # release-change
 
+## 0.10.0
+
+### Minor changes
+
+- **release-notes-generator:** add release notes to release pull requests (#873) ([`f1e6fcc`](https://github.com/release-change/release-change/commit/f1e6fcc32dcc32c8f44ab5ae1d84eda3393040a3))
+
+---
+
+**Full changelog:** [`v0.9.2...v0.10.0`](https://github.com/release-change/release-change/compare/v0.9.2...v0.10.0)
+
 ## 0.9.2
 
 ### Patch changes
