@@ -7,7 +7,7 @@ import path from "node:path";
 import { getPackageName } from "@release-change/get-packages";
 
 import { createChangelogFile } from "./create-changelog-file.js";
-import { formatReleaseNotesBody } from "./format-release-notes-body.js";
+import { prepareReleaseNotesBodyFormatting } from "./prepare-release-notes-body-formatting.js";
 
 /**
  * Updates the package `CHANGELOG.md` file.
@@ -30,7 +30,10 @@ export const updateChangelogFile = (
   if (fs.existsSync(changelogFilePath)) {
     const fileData = fs.readFileSync(changelogFilePath, "utf-8");
     if (fileData) {
-      const formattedReleaseNotesBody = formatReleaseNotesBody(releaseNotesBody, true);
+      const formattedReleaseNotesBody = prepareReleaseNotesBodyFormatting(
+        releaseNotesBody,
+        "changelog"
+      );
       const blankLineIndex = fileData.indexOf("\n\n");
       const updatedFileData =
         blankLineIndex === -1

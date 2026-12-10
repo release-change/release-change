@@ -64,7 +64,7 @@ it("should throw an error if both target branch and head branch are not defined"
   );
   vi.mocked(formatDetailedError).mockReturnValue(expectedError);
   await expect(() =>
-    createPullRequest("", mockedMergeOptions, mockedContextWithoutBranch)
+    createPullRequest("", mockedMergeOptions, [], mockedContextWithoutBranch)
   ).rejects.toThrow("Both the target branch and the head branch must be defined.");
 });
 it("should throw an error if the target branch is not defined", async () => {
@@ -83,7 +83,7 @@ it("should throw an error if the target branch is not defined", async () => {
   );
   vi.mocked(formatDetailedError).mockReturnValue(expectedError);
   await expect(() =>
-    createPullRequest(mockedHeadBranch, mockedMergeOptions, mockedContextWithoutBranch)
+    createPullRequest(mockedHeadBranch, mockedMergeOptions, [], mockedContextWithoutBranch)
   ).rejects.toThrow("The target branch is not defined.");
 });
 it("should throw an error if the head branch is empty", async () => {
@@ -101,20 +101,27 @@ it("should throw an error if the head branch is empty", async () => {
     }
   );
   vi.mocked(formatDetailedError).mockReturnValue(expectedError);
-  await expect(() => createPullRequest("", mockedMergeOptions, mockedContext)).rejects.toThrow(
+  await expect(() => createPullRequest("", mockedMergeOptions, [], mockedContext)).rejects.toThrow(
     "The head branch must not be empty."
   );
 });
 describe.each(mockedPullRequests)(
   "when `nextRelease` is $nextRelease and `isAutoMerge` is $isAutoMerge",
-  async ({ isMonorepo, isAutoMerge, nextRelease, expectedTitle, expectedBody }) => {
+  async ({
+    isMonorepo,
+    isAutoMerge,
+    nextRelease,
+    releaseNotesSections,
+    expectedTitle,
+    expectedBody
+  }) => {
     const context = isMonorepo
       ? mockedContextWithNextReleaseInMonorepo
       : mockedContextWithNextRelease;
     it("should throw an error when the request fails", async () => {
       vi.mocked(mockedFetch).mockRejectedValue(new Error("Failed to request the URI."));
       await expect(
-        createPullRequest(mockedHeadBranch, mockedMergeOptions, context)
+        createPullRequest(mockedHeadBranch, mockedMergeOptions, releaseNotesSections, context)
       ).rejects.toThrow("Failed to request the URI.");
     });
     it.each(mockedFailureFetches)("$title", async ({ response, expectedError }) => {
@@ -124,7 +131,7 @@ describe.each(mockedPullRequests)(
       });
       vi.mocked(formatDetailedError).mockReturnValue(expectedError);
       await expect(
-        createPullRequest(mockedHeadBranch, mockedMergeOptions, context)
+        createPullRequest(mockedHeadBranch, mockedMergeOptions, releaseNotesSections, context)
       ).rejects.toThrow(expectedError);
       expect(mockedLogger.logError).toHaveBeenCalledWith("Failed to create the pull request.");
       expect(process.exitCode).toBe(response.status);
@@ -143,6 +150,7 @@ describe.each(mockedPullRequests)(
       const returnedReference = await createPullRequest(
         mockedHeadBranch,
         { ...mockedMergeOptions, autoMergeAllowed: isAutoMerge },
+        releaseNotesSections,
         context
       );
       expect(mockedFetch).toHaveBeenCalledWith(mockedUriForPullRequests, {
