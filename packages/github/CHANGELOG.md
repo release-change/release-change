@@ -1,5 +1,15 @@
 # @release-change/github
 
+## 0.8.0
+
+### Minor changes
+
+- **release-notes-generator:** add release notes to release pull requests (#873) ([`f1e6fcc`](https://github.com/release-change/release-change/commit/f1e6fcc32dcc32c8f44ab5ae1d84eda3393040a3))
+
+---
+
+**Full changelog:** [`@release-change/github@v0.7.2...@release-change/github@v0.8.0`](https://github.com/release-change/release-change/compare/@release-change/github@v0.7.2...@release-change/github@v0.8.0)
+
 ## 0.7.2
 
 ### Patch changes
