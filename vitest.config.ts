@@ -2,7 +2,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    silent: true,
+    silent: "passed-only",
     typecheck: {
       enabled: true,
       tsconfig: "./tsconfig.test.json",
