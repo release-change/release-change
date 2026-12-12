@@ -32,14 +32,7 @@ export type SemverVersionComponents = {
   build: SemverBuild;
 };
 export type SemverReleaseType =
-  | "major"
-  | "minor"
-  | "patch"
-  | "release"
-  | "premajor"
-  | "preminor"
-  | "prepatch"
-  | "prerelease";
+  "major" | "minor" | "patch" | "release" | "premajor" | "preminor" | "prepatch" | "prerelease";
 export type SemverOperator = "===" | "!==" | "" | "=" | "==" | "!=" | ">" | ">=" | "<" | "<=";
 export type SemverComparatorOperator = "" | "=" | ">" | ">=" | "<" | "<=";
 export type SemverHighLowDirection = ">" | "<";
