@@ -21,7 +21,5 @@ jobs:
         uses: ./.github/actions/pnpm-node
       - name: Install dependencies
         run: pnpm clean-install
-      - name: Build the package
-        run: pnpm build
       - name: Run Vitest
         run: pnpm test
