@@ -17,7 +17,7 @@ import { GITHUB_GRAPHQL_API_ENDPOINT } from "./constants.js";
 /**
  * Enables auto-merge for the release pull request if such an option is allowed.
  *
- * The merge method is determined based on the repository merge options. If the merge method is `MERGE` or `SQUASH`, a commit message is passed explicitlyto avoid GitHub using the pull request description as the commit body when “Use PR title and body as commit message” is enabled in repository settings.
+ * The merge method is determined based on the repository merge options. If the merge method is `MERGE` or `SQUASH`, a commit message is passed explicitly to avoid GitHub using the pull request description as the commit body when “Use PR title and body as commit message” is enabled in repository settings.
  * @param pullRequestReference - The reference to the pull request to enable auto-merge for.
  * @param mergeOptions - The repository merge options.
  * @param context - The context where the CLI is running.

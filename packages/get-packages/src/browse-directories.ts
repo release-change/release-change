@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 /**
- *Browses the directories recursively from the given directory.
+ * Browses the directories recursively from the given directory.
  * @param directory - The directory from which to start the browsing.
  * @return An array of all the directories found recursively.
  */
