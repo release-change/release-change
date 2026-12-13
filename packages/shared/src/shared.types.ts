@@ -87,7 +87,7 @@ export type ReleaseInfoGithub = {
 };
 export type ReleaseInfoNpm = {
   type: "npm";
-  name: `NPM ${string} distribution tag)`;
+  name: `NPM (${string} distribution tag)`;
   url: string;
 };
 export type ReleaseInfo = ReleaseInfoGithub | ReleaseInfoNpm;

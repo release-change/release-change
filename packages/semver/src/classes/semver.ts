@@ -43,7 +43,6 @@ export class Semver implements SemverData {
     this.raw = version;
     this.version = versionCore + (prerelease ? `-${prerelease}` : "");
     this.major = Number(major);
-    this.major = Number(major);
     this.minor = Number(minor);
     this.patch = Number(patch);
     if (prerelease) this.prerelease = this.splitPrereleaseComponents(prerelease);
