@@ -22,10 +22,6 @@ vi.mock("../src/get-root-package.js", () => ({
   getRootPackage: vi.fn()
 }));
 
-// afterEach(() => {
-//   vi.clearAllMocks();
-// });
-
 it("should return `null` when no package found", () => {
   vi.mocked(getRootPackage).mockReturnValue(null);
   expect(getRepositoryUrl()).toBe(null);
