@@ -2,7 +2,12 @@ import type { PackageManager } from "@release-change/get-packages";
 
 import fs from "node:fs";
 
-import { formatDetailedError, runCommand, runCommandSync } from "@release-change/shared";
+import {
+  formatDetailedError,
+  formatOutputFromCommandResult,
+  runCommand,
+  runCommandSync
+} from "@release-change/shared";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { updateLockFile } from "../src/update-lock-file.js";
@@ -17,6 +22,7 @@ const mockedPackageManagerCommands: { command: "npm" | "pnpm" | "yarn"; args: st
 
 vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
+  formatOutputFromCommandResult: vi.fn(),
   runCommand: vi.fn(),
   runCommandSync: vi.fn(),
   WORKSPACE_NAME: "release-change"
@@ -71,26 +77,53 @@ describe.each(mockedNextReleases)("for $packageName", ({ packageManifestPath, ne
     ).rejects.toThrow(expectedError);
     expect(mockedCommand).toHaveBeenCalledWith("git", ["restore", packageManifestPath]);
   });
-  it.each(mockedPackageManagerCommands)(
-    "should not run the $command command if the lock file does not exist",
-    async ({ command }) => {
-      vi.spyOn(fs, "existsSync").mockReturnValue(false);
-      const mockedCommand = vi
-        .mocked(runCommand)
-        .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
-      await updateLockFile(nextRelease, mockedContext, command);
-      expect(mockedCommand).not.toHaveBeenCalled();
-    }
-  );
-  it.each(mockedPackageManagerCommands)(
-    "should run the $command command if the package manager used is $command and the lock file exists",
+  describe.each(mockedPackageManagerCommands)(
+    "for `$command` with $args",
     async ({ command, args }) => {
-      vi.spyOn(fs, "existsSync").mockReturnValue(true);
-      const mockedCommand = vi
-        .mocked(runCommand)
-        .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
-      await updateLockFile(nextRelease, mockedContext, command);
-      expect(mockedCommand).toHaveBeenCalledWith(command, args, { cwd: "/fake/path" });
+      it("should throw an error if the command fails", async () => {
+        const expectedOutput = `status: 128\n\nstdout: \n\nstderr: No package found in the workspace with name "some-package"`;
+        const expectedError = new Error(
+          `Failed to run the \`${command} install\` command: The command failed with status 128.`,
+          {
+            cause: {
+              title: `Failed to run the \`${command} install\` command`,
+              message: "The command failed with status 128.",
+              details: {
+                output: expectedOutput,
+                command: `${command} ${args.join(" ")}`
+              }
+            }
+          }
+        );
+        const mockedCommand = vi.mocked(runCommand).mockResolvedValue({
+          status: 128,
+          stdout: "",
+          stderr: `No package found in the workspace with name "some-package"`
+        });
+        vi.spyOn(fs, "existsSync").mockReturnValue(true);
+        vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
+        vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+        await expect(updateLockFile(nextRelease, mockedContext, command)).rejects.toThrow(
+          expectedError
+        );
+        expect(mockedCommand).toHaveBeenCalledWith(command, args, { cwd: "/fake/path" });
+      });
+      it("should not run the command if the lock file does not exist", async () => {
+        vi.spyOn(fs, "existsSync").mockReturnValue(false);
+        const mockedCommand = vi
+          .mocked(runCommand)
+          .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
+        await updateLockFile(nextRelease, mockedContext, command);
+        expect(mockedCommand).not.toHaveBeenCalled();
+      });
+      it("should run the command if the lock file exists", async () => {
+        vi.spyOn(fs, "existsSync").mockReturnValue(true);
+        const mockedCommand = vi
+          .mocked(runCommand)
+          .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
+        await updateLockFile(nextRelease, mockedContext, command);
+        expect(mockedCommand).toHaveBeenCalledWith(command, args, { cwd: "/fake/path" });
+      });
     }
   );
 });

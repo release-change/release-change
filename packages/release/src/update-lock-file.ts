@@ -8,13 +8,14 @@ import { setLogger } from "@release-change/logger";
 import {
   deepInspectObject,
   formatDetailedError,
+  formatOutputFromCommandResult,
   runCommand,
   runCommandSync
 } from "@release-change/shared";
 
 import { getLockFilePath } from "./get-lock-file-path.js";
 
-import { ARGS } from "./constants.js";
+import { INSTALL_WITH_LOCK_FILE_ARGS } from "./constants.js";
 
 /**
  * Updates the lock file.
@@ -32,14 +33,26 @@ export const updateLockFile = async (
   const { pathname } = packageNextRelease;
   const logger = setLogger(debug);
   if (debug) logger.setDebugScope("release:update-lock-file");
-  if (packageManager && Object.hasOwn(ARGS, packageManager)) {
+  if (packageManager && Object.hasOwn(INSTALL_WITH_LOCK_FILE_ARGS, packageManager)) {
     const lockFile = getLockFilePath(cwd, pathname, packageManager);
-    const args = ARGS[packageManager];
+    const args = INSTALL_WITH_LOCK_FILE_ARGS[packageManager];
     if (fs.existsSync(lockFile)) {
       const commandResult = await runCommand(packageManager, args, { cwd });
+      const { status } = commandResult;
       if (debug) {
         logger.logDebug(`Command run: ${packageManager} ${args.join(" ")}`);
         logger.logDebug(deepInspectObject(commandResult));
+      }
+      if (status) {
+        process.exitCode = status;
+        throw formatDetailedError({
+          title: `Failed to run the \`${packageManager} install\` command`,
+          message: `The command failed with status ${status}.`,
+          details: {
+            output: formatOutputFromCommandResult(commandResult),
+            command: `${packageManager} ${args.join(" ")}`
+          }
+        });
       }
     }
   } else {
