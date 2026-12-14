@@ -11,6 +11,7 @@ export const HTTPS_URL_REPLACEMENT_PATTERN = "https://$<host>/$<user>/$<repo>.gi
 export const HTTPS_GITHUB_URL_REPLACEMENT_PATTERN = "https://github.com/$<user>/$<repo>.git";
 export const HTTPS_GITLAB_URL_REPLACEMENT_PATTERN = "https://gitlab.com/$<user>/$<repo>.git";
 export const HTTPS_BITBUCKET_URL_REPLACEMENT_PATTERN = "https://bitbucket.org/$<user>/$<repo>.git";
+export const VALID_GIT_HOSTS = ["github.com"];
 export const DEFAULT_CONFIG = {
   branches: ["alpha", "beta", "main", "master", "next"],
   releaseType: {
