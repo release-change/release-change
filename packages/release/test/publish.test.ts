@@ -199,6 +199,7 @@ describe.each(packageManagers)("for %s", packageManager => {
       };
 
       beforeEach(() => {
+        vi.mocked(setBranchName).mockReturnValue(mockedReleaseBranch);
         vi.mocked(getPackageDependencies).mockReturnValue([]);
         vi.mocked(prepareReleaseNotes).mockReturnValue(mockedReleaseNotes);
         vi.mocked(updatePackageVersion).mockImplementation(() => undefined);
@@ -210,6 +211,7 @@ describe.each(packageManagers)("for %s", packageManager => {
         vi.mocked(createReleaseNotes).mockResolvedValue();
         vi.mocked(preparePublishing).mockResolvedValue(null);
         vi.mocked(getRepositoryMergeInfo).mockResolvedValue(mockedMergeOptions);
+        vi.mocked(createPullRequest).mockResolvedValue(mockedPullRequestReference);
         vi.mocked(isBranchOnRemoteRepository).mockResolvedValue(true);
         vi.mocked(isTagOnRemoteRepository).mockResolvedValue(true);
       });
@@ -411,6 +413,43 @@ describe.each(packageManagers)("for %s", packageManager => {
             context
           );
         }
+      });
+      it("should rollback commits and delete release branch when the lock file update fails", async () => {
+        const { branch, cwd } = context;
+        const mockedError = new Error(
+          `Failed to run the \`${packageManager} install\` command: The command failed with status 128.`,
+          {
+            cause: {
+              title: `Failed to run the \`${packageManager} install\` command`,
+              message: "The command failed with status 128.",
+              details: {
+                output: "Command error",
+                command: `${packageManager} install`
+              }
+            }
+          }
+        );
+        vi.mocked(getCurrentCommitId).mockReturnValue("original-commit");
+        vi.mocked(updateLockFile).mockRejectedValue(mockedError);
+        vi.mocked(isDetailedError).mockReturnValue(true);
+        vi.mocked(isBranchOnRemoteRepository).mockResolvedValue(false);
+        vi.mocked(isTagOnRemoteRepository).mockResolvedValue(false);
+        await expect(publish(context)).rejects.toThrow(mockedError);
+        expect(cancelCommitsSinceRef).toHaveBeenCalledWith(
+          "original-commit",
+          expect.any(String),
+          expect.any(Boolean)
+        );
+        expect(switchToBranch).toHaveBeenCalledWith(branch, cwd);
+        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, cwd, expect.any(Boolean));
+        expect(isBranchOnRemoteRepository).toHaveBeenCalled();
+        expect(deleteBranchOnRemoteRepository).not.toHaveBeenCalledWith(
+          mockedReleaseBranch,
+          context
+        );
+        expect(removeTag).not.toHaveBeenCalled();
+        expect(isTagOnRemoteRepository).not.toHaveBeenCalled();
+        expect(removeTagOnRemoteRepository).not.toHaveBeenCalled();
       });
       it("should rollback commits and delete release branch when `git add` fails", async () => {
         const { branch, cwd } = context;
@@ -631,8 +670,10 @@ describe.each(packageManagers)("for %s", packageManager => {
         expect(isTagOnRemoteRepository).toHaveBeenCalled();
         expect(removeTagOnRemoteRepository).toHaveBeenCalledTimes(context.nextRelease.length);
       });
-      it("should not rollback when error is not from `git add`, `git commit`, `git push`, repository merge options request, pull request creation or release notes creation", async () => {
-        vi.mocked(updateLockFile).mockRejectedValue(new Error("Lock file update failed"));
+      it("should not rollback when error is not from lock file update, `git add`, `git commit`, `git push`, repository merge options request, pull request creation or release notes creation", async () => {
+        vi.mocked(updatePackageVersion).mockImplementation(() => {
+          throw new Error("Package manifest update failed");
+        });
         await expect(publish(context)).rejects.toThrow();
         expect(cancelCommitsSinceRef).not.toHaveBeenCalled();
         expect(switchToBranch).not.toHaveBeenCalled();
@@ -644,9 +685,15 @@ describe.each(packageManagers)("for %s", packageManager => {
         expect(removeTagOnRemoteRepository).not.toHaveBeenCalled();
       });
       it("should set `process.exitCode` to 1 on error", async () => {
-        vi.mocked(push).mockRejectedValue(new Error("Some error"));
-        await expect(publish(context)).rejects.toThrow();
-        expect(process.exitCode).toBe(1);
+        const previousExitCode = process.exitCode;
+        process.exitCode = 0;
+        try {
+          vi.mocked(push).mockRejectedValue(new Error("Some error"));
+          await expect(publish(context)).rejects.toThrow();
+          expect(process.exitCode).toBe(1);
+        } finally {
+          process.exitCode = previousExitCode;
+        }
       });
       it("should create all tags before pushing", async () => {
         const operations: string[] = [];
@@ -734,11 +781,13 @@ describe.each(packageManagers)("for %s", packageManager => {
       });
       it("should preserve error cause when rethrowing", async () => {
         vi.mocked(push).mockRejectedValue(new Error("Original", { cause: "custom-cause" }));
+        vi.mocked(isDetailedError).mockReturnValue(false);
         try {
           await publish(context);
+          expect.unreachable();
         } catch (error) {
           expect(error).toBeInstanceOf(Error);
-          expect.objectContaining({ cause: "custom-cause" });
+          expect(error).toEqual(expect.objectContaining({ cause: "custom-cause" }));
         }
       });
     }
