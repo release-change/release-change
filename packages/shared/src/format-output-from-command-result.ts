@@ -9,7 +9,7 @@ import type { CommandResult } from "./shared.types.js";
  */
 export const formatOutputFromCommandResult = (commandResult: CommandResult): string => {
   const { status, stdout, stderr } = commandResult;
-  return `status: ${status ?? 0}
+  return `status: ${status}
 
 stdout: ${stdout}
 
