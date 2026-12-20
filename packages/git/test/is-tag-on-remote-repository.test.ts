@@ -1,9 +1,5 @@
 import { setLogger } from "@release-change/logger";
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { formatDetailedError, runCommand } from "@release-change/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import { isTagOnRemoteRepository } from "../src/index.js";
@@ -14,7 +10,6 @@ const mockedGitTags = ["v1.2.3", "@monorepo/a@v1.2.3"];
 
 vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
-  formatOutputFromCommandResult: vi.fn(),
   runCommand: vi.fn()
 }));
 vi.mock("@release-change/logger", () => ({ setLogger: vi.fn() }));
@@ -47,18 +42,12 @@ describe.each(mockedGitTags)("for %s", mockedGitTag => {
           message: "The command failed with status 128.",
           details: {
             output: expectedOutput,
-            command: `git ls-remote --exit-code -- origin refs/tags/${mockedGitTag}`
+            command: `git ls-remote -- origin refs/tags/${mockedGitTag}`
           }
         }
       }
     );
-    vi.mocked(runCommand).mockResolvedValue({
-      status: 128,
-      stdout: "",
-      stderr: "Some error message."
-    });
-    vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-    vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+    vi.mocked(runCommand).mockRejectedValue(expectedError);
     await expect(isTagOnRemoteRepository(mockedGitTag, mockedContext)).rejects.toThrow(
       expectedError
     );
@@ -72,10 +61,10 @@ describe.each(mockedGitTags)("for %s", mockedGitTag => {
       stdout: `abcdef123456 refs/tags/${mockedGitTag}`,
       stderr: ""
     });
-    await isTagOnRemoteRepository(mockedGitTag, mockedContext);
+    expect(await isTagOnRemoteRepository(mockedGitTag, mockedContext)).toBe(true);
     expect(mockedCommand).toHaveBeenCalledWith(
       "git",
-      ["ls-remote", "--exit-code", "--", "origin", `refs/tags/${mockedGitTag}`],
+      ["ls-remote", "--", "origin", `refs/tags/${mockedGitTag}`],
       { cwd: mockedContext.cwd }
     );
     expect(mockedLogger.logInfo).toHaveBeenCalledWith(
@@ -85,11 +74,11 @@ describe.each(mockedGitTags)("for %s", mockedGitTag => {
   it("should return `false` if the Git tag exists on remote repository", async () => {
     const mockedCommand = vi
       .mocked(runCommand)
-      .mockResolvedValue({ status: 2, stdout: "", stderr: "" });
-    await isTagOnRemoteRepository(mockedGitTag, mockedContext);
+      .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
+    expect(await isTagOnRemoteRepository(mockedGitTag, mockedContext)).toBe(false);
     expect(mockedCommand).toHaveBeenCalledWith(
       "git",
-      ["ls-remote", "--exit-code", "--", "origin", `refs/tags/${mockedGitTag}`],
+      ["ls-remote", "--", "origin", `refs/tags/${mockedGitTag}`],
       { cwd: mockedContext.cwd }
     );
     expect(mockedLogger.logInfo).toHaveBeenCalledWith(

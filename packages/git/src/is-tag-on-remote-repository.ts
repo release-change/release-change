@@ -20,28 +20,26 @@ export const isTagOnRemoteRepository = async (
   const logger = setLogger(debug);
   logger.setScope("git");
   if (gitTag) {
-    const refsPrefix = "refs/tags/";
-    const args = ["ls-remote", "--exit-code", "--", remoteName, `${refsPrefix}${gitTag}`];
-    const commandResult = await runCommand("git", args, { cwd });
-    const { status } = commandResult;
-    if (debug) {
-      logger.setDebugScope("git:is-tag-on-remote-repository");
-      logger.logDebug(`Command run: git ${args.join(" ")}`);
-    }
-    if (status) {
-      if (status === 2) {
-        logger.logInfo(`Git tag ${gitTag} not found on remote repository.`);
-        return false;
+    try {
+      const refsPrefix = "refs/tags/";
+      const args = ["ls-remote", "--", remoteName, `${refsPrefix}${gitTag}`];
+      const commandResult = await runCommand("git", args, { cwd });
+      const { stdout } = commandResult;
+      const isGitTagFound = stdout.trim().length > 0;
+      if (debug) {
+        logger.setDebugScope("git:is-tag-on-remote-repository");
+        logger.logDebug(`Command run: git ${args.join(" ")}`);
       }
+      if (isGitTagFound) {
+        logger.logInfo(`Git tag ${gitTag} found on remote repository.`);
+        return true;
+      }
+      logger.logInfo(`Git tag ${gitTag} not found on remote repository.`);
+      return false;
+    } catch (error) {
       logger.logError(`Failed to check remote Git tag ${gitTag} on ${remoteName}.`);
-      throw formatDetailedError({
-        title: "Failed to run the `git ls-remote` command",
-        message: `The command failed with status ${status}.`,
-        details: { output: `git ls-remote --exit-code -- ${remoteName} ${refsPrefix}${gitTag}` }
-      });
+      throw error;
     }
-    logger.logInfo(`Git tag ${gitTag} found on remote repository.`);
-    return true;
   }
   throw formatDetailedError({
     title: "Failed to check a Git tag on remote repository",

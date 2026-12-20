@@ -1,9 +1,5 @@
 import { setLogger } from "@release-change/logger";
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { formatDetailedError, runCommand } from "@release-change/shared";
 import { expect, it, vi } from "vitest";
 
 import { isBranchOnRemoteRepository } from "../src/index.js";
@@ -13,7 +9,6 @@ import { mockedReleaseBranch } from "./fixtures/mocked-release-branch.js";
 
 vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
-  formatOutputFromCommandResult: vi.fn(),
   runCommand: vi.fn()
 }));
 vi.mock("@release-change/logger", () => ({ setLogger: vi.fn() }));
@@ -45,18 +40,12 @@ it("should throw an error if the `git ls-remote` command is run and fails", asyn
         message: "The command failed with status 128.",
         details: {
           output: expectedOutput,
-          command: `git ls-remote --exit-code -- origin refs/heads/${mockedReleaseBranch}`
+          command: `git ls-remote -- origin refs/heads/${mockedReleaseBranch}`
         }
       }
     }
   );
-  vi.mocked(runCommand).mockResolvedValue({
-    status: 128,
-    stdout: "",
-    stderr: "Some error message."
-  });
-  vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-  vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+  vi.mocked(runCommand).mockRejectedValue(expectedError);
   await expect(isBranchOnRemoteRepository(mockedReleaseBranch, mockedContext)).rejects.toThrow(
     expectedError
   );
@@ -70,10 +59,10 @@ it("should return `true` if the branch exists on remote repository", async () =>
     stdout: `abcdef123456 refs/heads/${mockedReleaseBranch}`,
     stderr: ""
   });
-  await isBranchOnRemoteRepository(mockedReleaseBranch, mockedContext);
+  expect(await isBranchOnRemoteRepository(mockedReleaseBranch, mockedContext)).toBe(true);
   expect(mockedCommand).toHaveBeenCalledWith(
     "git",
-    ["ls-remote", "--exit-code", "--", "origin", `refs/heads/${mockedReleaseBranch}`],
+    ["ls-remote", "--", "origin", `refs/heads/${mockedReleaseBranch}`],
     { cwd: mockedContext.cwd }
   );
   expect(mockedLogger.logInfo).toHaveBeenCalledWith(
@@ -83,11 +72,11 @@ it("should return `true` if the branch exists on remote repository", async () =>
 it("should return `false` if the branch exists on remote repository", async () => {
   const mockedCommand = vi
     .mocked(runCommand)
-    .mockResolvedValue({ status: 2, stdout: "", stderr: "" });
-  await isBranchOnRemoteRepository(mockedReleaseBranch, mockedContext);
+    .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
+  expect(await isBranchOnRemoteRepository(mockedReleaseBranch, mockedContext)).toBe(false);
   expect(mockedCommand).toHaveBeenCalledWith(
     "git",
-    ["ls-remote", "--exit-code", "--", "origin", `refs/heads/${mockedReleaseBranch}`],
+    ["ls-remote", "--", "origin", `refs/heads/${mockedReleaseBranch}`],
     { cwd: mockedContext.cwd }
   );
   expect(mockedLogger.logInfo).toHaveBeenCalledWith(

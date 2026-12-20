@@ -20,28 +20,26 @@ export const isBranchOnRemoteRepository = async (
   const logger = setLogger(debug);
   logger.setScope("git");
   if (branch) {
-    const refsPrefix = "refs/heads/";
-    const args = ["ls-remote", "--exit-code", "--", remoteName, `${refsPrefix}${branch}`];
-    const commandResult = await runCommand("git", args, { cwd });
-    const { status } = commandResult;
-    if (debug) {
-      logger.setDebugScope("git:is-branch-on-remote-repository");
-      logger.logDebug(`Command run: git ${args.join(" ")}`);
-    }
-    if (status) {
-      if (status === 2) {
-        logger.logInfo(`Branch ${branch} not found on remote repository.`);
-        return false;
+    try {
+      const refsPrefix = "refs/heads/";
+      const args = ["ls-remote", "--", remoteName, `${refsPrefix}${branch}`];
+      const commandResult = await runCommand("git", args, { cwd });
+      const { stdout } = commandResult;
+      const isBranchFound = stdout.trim().length > 0;
+      if (debug) {
+        logger.setDebugScope("git:is-branch-on-remote-repository");
+        logger.logDebug(`Command run: git ${args.join(" ")}`);
       }
+      if (isBranchFound) {
+        logger.logInfo(`Branch ${branch} found on remote repository.`);
+        return true;
+      }
+      logger.logInfo(`Branch ${branch} not found on remote repository.`);
+      return false;
+    } catch (error) {
       logger.logError(`Failed to check remote branch ${branch} on ${remoteName}.`);
-      throw formatDetailedError({
-        title: "Failed to run the `git ls-remote` command",
-        message: `The command failed with status ${status}.`,
-        details: { output: `git ls-remote --exit-code -- ${remoteName} ${refsPrefix}${branch}` }
-      });
+      throw error;
     }
-    logger.logInfo(`Branch ${branch} found on remote repository.`);
-    return true;
   }
   throw formatDetailedError({
     title: "Failed to check a branch on remote repository",
