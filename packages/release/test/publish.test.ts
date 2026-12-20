@@ -435,13 +435,9 @@ describe.each(packageManagers)("for %s", packageManager => {
         vi.mocked(isBranchOnRemoteRepository).mockResolvedValue(false);
         vi.mocked(isTagOnRemoteRepository).mockResolvedValue(false);
         await expect(publish(context)).rejects.toThrow(mockedError);
-        expect(cancelCommitsSinceRef).toHaveBeenCalledWith(
-          "original-commit",
-          expect.any(String),
-          expect.any(Boolean)
-        );
+        expect(cancelCommitsSinceRef).toHaveBeenCalledWith("original-commit", context);
         expect(switchToBranch).toHaveBeenCalledWith(branch, cwd);
-        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, cwd, expect.any(Boolean));
+        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, context);
         expect(isBranchOnRemoteRepository).toHaveBeenCalled();
         expect(deleteBranchOnRemoteRepository).not.toHaveBeenCalledWith(
           mockedReleaseBranch,
@@ -473,13 +469,9 @@ describe.each(packageManagers)("for %s", packageManager => {
         vi.mocked(isBranchOnRemoteRepository).mockResolvedValue(false);
         vi.mocked(isTagOnRemoteRepository).mockResolvedValue(false);
         await expect(publish(context)).rejects.toThrow(mockedError);
-        expect(cancelCommitsSinceRef).toHaveBeenCalledWith(
-          "original-commit",
-          expect.any(String),
-          expect.any(Boolean)
-        );
+        expect(cancelCommitsSinceRef).toHaveBeenCalledWith("original-commit", context);
         expect(switchToBranch).toHaveBeenCalledWith(branch, cwd);
-        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, cwd, expect.any(Boolean));
+        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, context);
         expect(isBranchOnRemoteRepository).toHaveBeenCalled();
         expect(deleteBranchOnRemoteRepository).not.toHaveBeenCalledWith(
           mockedReleaseBranch,
@@ -509,13 +501,9 @@ describe.each(packageManagers)("for %s", packageManager => {
         vi.mocked(isBranchOnRemoteRepository).mockResolvedValue(false);
         vi.mocked(isTagOnRemoteRepository).mockResolvedValue(false);
         await expect(publish(context)).rejects.toThrow(mockedError);
-        expect(cancelCommitsSinceRef).toHaveBeenCalledWith(
-          "original-commit",
-          expect.any(String),
-          expect.any(Boolean)
-        );
+        expect(cancelCommitsSinceRef).toHaveBeenCalledWith("original-commit", context);
         expect(switchToBranch).toHaveBeenCalledWith(branch, cwd);
-        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, cwd, expect.any(Boolean));
+        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, context);
         expect(isBranchOnRemoteRepository).toHaveBeenCalledWith(mockedReleaseBranch, context);
         expect(deleteBranchOnRemoteRepository).not.toHaveBeenCalled();
         expect(removeTag).not.toHaveBeenCalled();
@@ -540,13 +528,9 @@ describe.each(packageManagers)("for %s", packageManager => {
         vi.mocked(getCurrentCommitId).mockReturnValue("original-commit");
         vi.mocked(push).mockRejectedValue(mockedError);
         await expect(publish(context)).rejects.toThrow(mockedError);
-        expect(cancelCommitsSinceRef).toHaveBeenCalledWith(
-          "original-commit",
-          expect.any(String),
-          expect.any(Boolean)
-        );
+        expect(cancelCommitsSinceRef).toHaveBeenCalledWith("original-commit", context);
         expect(switchToBranch).toHaveBeenCalledWith(branch, cwd);
-        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, cwd, expect.any(Boolean));
+        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, context);
         expect(isBranchOnRemoteRepository).toHaveBeenCalledWith(mockedReleaseBranch, context);
         expect(deleteBranchOnRemoteRepository).toHaveBeenCalled();
         expect(removeTag).toHaveBeenCalled();
@@ -572,13 +556,9 @@ describe.each(packageManagers)("for %s", packageManager => {
         );
         vi.mocked(getRepositoryMergeInfo).mockRejectedValue(mockedError);
         await expect(publish(context)).rejects.toThrow(mockedError);
-        expect(cancelCommitsSinceRef).toHaveBeenCalledWith(
-          "0123456",
-          expect.any(String),
-          expect.any(Boolean)
-        );
+        expect(cancelCommitsSinceRef).toHaveBeenCalledWith("0123456", context);
         expect(switchToBranch).toHaveBeenCalledWith(branch, cwd);
-        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, cwd, expect.any(Boolean));
+        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, context);
         expect(isBranchOnRemoteRepository).toHaveBeenCalled();
         expect(deleteBranchOnRemoteRepository).toHaveBeenCalled();
         expect(removeTag).toHaveBeenCalled();
@@ -602,13 +582,9 @@ describe.each(packageManagers)("for %s", packageManager => {
         );
         vi.mocked(createPullRequest).mockRejectedValue(mockedError);
         await expect(publish(context)).rejects.toThrow(mockedError);
-        expect(cancelCommitsSinceRef).toHaveBeenCalledWith(
-          "0123456",
-          expect.any(String),
-          expect.any(Boolean)
-        );
+        expect(cancelCommitsSinceRef).toHaveBeenCalledWith("0123456", context);
         expect(switchToBranch).toHaveBeenCalledWith(branch, cwd);
-        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, cwd, expect.any(Boolean));
+        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, context);
         expect(isBranchOnRemoteRepository).toHaveBeenCalled();
         expect(deleteBranchOnRemoteRepository).toHaveBeenCalled();
         expect(removeTag).toHaveBeenCalled();
@@ -633,13 +609,9 @@ describe.each(packageManagers)("for %s", packageManager => {
         );
         vi.mocked(createReleaseNotes).mockRejectedValue(mockedError);
         await expect(publish(context)).rejects.toThrow(mockedError);
-        expect(cancelCommitsSinceRef).toHaveBeenCalledWith(
-          "0123456",
-          expect.any(String),
-          expect.any(Boolean)
-        );
+        expect(cancelCommitsSinceRef).toHaveBeenCalledWith("0123456", context);
         expect(switchToBranch).toHaveBeenCalledWith(branch, cwd);
-        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, cwd, expect.any(Boolean));
+        expect(deleteBranch).toHaveBeenCalledWith(mockedReleaseBranch, context);
         expect(isBranchOnRemoteRepository).toHaveBeenCalled();
         expect(deleteBranchOnRemoteRepository).toHaveBeenCalled();
         expect(removeTag).toHaveBeenCalled();
@@ -745,11 +717,7 @@ describe.each(packageManagers)("for %s", packageManager => {
         expect(removeTag).toHaveBeenCalledTimes(context.nextRelease.length);
         expect(removeTagOnRemoteRepository).toHaveBeenCalledTimes(context.nextRelease.length);
         for (const packageNextRelease of context.nextRelease) {
-          expect(removeTag).toHaveBeenCalledWith(
-            packageNextRelease.gitTag,
-            expect.any(String),
-            expect.any(Boolean)
-          );
+          expect(removeTag).toHaveBeenCalledWith(packageNextRelease.gitTag, context);
           expect(removeTagOnRemoteRepository).toHaveBeenCalledWith(
             packageNextRelease.gitTag,
             context

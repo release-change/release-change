@@ -151,10 +151,10 @@ export const publish = async (context: Context): Promise<void> => {
           command?.match(/^POST \S+\/(pull|release)s$/) ||
           command?.startsWith(`POST ${GITHUB_GRAPHQL_API_ENDPOINT}`);
         if (shouldRollback) {
-          cancelCommitsSinceRef(commitRef, cwd, debug);
+          cancelCommitsSinceRef(commitRef, context);
           if (branch && newBranch && newBranch !== branch) {
             switchToBranch(branch, cwd);
-            deleteBranch(newBranch, cwd, debug);
+            deleteBranch(newBranch, context);
             try {
               if (await isBranchOnRemoteRepository(newBranch, context)) {
                 await deleteBranchOnRemoteRepository(newBranch, context);
@@ -168,7 +168,7 @@ export const publish = async (context: Context): Promise<void> => {
             }
           }
           for (const newGitTag of newGitTags) {
-            removeTag(newGitTag, cwd, debug);
+            removeTag(newGitTag, context);
             try {
               if (await isTagOnRemoteRepository(newGitTag, context)) {
                 await removeTagOnRemoteRepository(newGitTag, context);

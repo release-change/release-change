@@ -7,11 +7,7 @@ import path from "node:path";
 import { add, commit } from "@release-change/git";
 import { setCommitterEmail, setCommitterName } from "@release-change/github";
 import { setLogger } from "@release-change/logger";
-import {
-  deepInspectObject,
-  formatDetailedError,
-  formatOutputFromCommandResult
-} from "@release-change/shared";
+import { deepInspectObject, formatDetailedError } from "@release-change/shared";
 
 import { getLockFilePath } from "./get-lock-file-path.js";
 
@@ -40,39 +36,15 @@ export const commitUpdatedFiles = async (
       ? [packageManifestFile, lockFile, changelogFile]
       : [packageManifestFile, changelogFile];
     const gitAddCommandResult = await add(filesToAdd, cwd);
-    const { status: gitAddStatus } = gitAddCommandResult;
     if (debug) {
       logger.logDebug(`Command run: git add ${filesToAdd.join(" ")}`);
       logger.logDebug(deepInspectObject(gitAddCommandResult));
     }
-    if (gitAddStatus) {
-      process.exitCode = gitAddStatus;
-      throw formatDetailedError({
-        title: "Failed to run the `git add` command",
-        message: `The command failed with status ${gitAddStatus}`,
-        details: {
-          output: formatOutputFromCommandResult(gitAddCommandResult),
-          command: `git add ${filesToAdd.join(" ")}`
-        }
-      });
-    }
     const commitMessage = `chore: ${packageNextRelease.gitTag}\n\nCo-authored-by: ${await setCommitterName(env)} <${await setCommitterEmail(env)}>`;
     const gitCommitCommandResult = await commit(commitMessage, cwd);
-    const { status: gitCommitStatus } = gitCommitCommandResult;
     if (debug) {
       logger.logDebug(`Command run: git commit -m '${commitMessage.replace(/\n/g, "\\n")}'`);
       logger.logDebug(deepInspectObject(gitCommitCommandResult));
-    }
-    if (gitCommitStatus) {
-      process.exitCode = gitCommitStatus;
-      throw formatDetailedError({
-        title: "Failed to run the `git commit` command",
-        message: `The command failed with status ${gitCommitStatus}`,
-        details: {
-          output: formatOutputFromCommandResult(gitCommitCommandResult),
-          command: `git commit -m ${commitMessage}`
-        }
-      });
     }
     return commitMessage;
   }

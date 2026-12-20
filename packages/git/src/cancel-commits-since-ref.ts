@@ -1,39 +1,34 @@
-import { setLogger } from "@release-change/logger";
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommandSync
-} from "@release-change/shared";
+import type { Context } from "@release-change/shared";
+
+import { addErrorToContext, setLogger } from "@release-change/logger";
+import { formatDetailedError, runCommandSync } from "@release-change/shared";
 
 /**
  * Cancels the commits since the commit reference.
  * @param commitRef - The reference of the commit after which all the commits are to be cancelled.
- * @param cwd - The current working directory.
- * @param [debug] - Whether the CLI is running in debug mode or not.
+ * @param context - The context where the CLI is running.
  */
-export const cancelCommitsSinceRef = (commitRef: string, cwd: string, debug = false): void => {
+export const cancelCommitsSinceRef = (commitRef: string, context: Context): void => {
+  const {
+    cwd,
+    config: { debug }
+  } = context;
   const logger = setLogger(debug);
   logger.setScope("git");
   if (commitRef) {
-    const args = ["reset", "--hard", commitRef];
-    const commandResult = runCommandSync("git", args, { cwd });
-    const { status } = commandResult;
-    if (debug) {
-      logger.setDebugScope("git:cancel-commits-since-ref");
-      logger.logDebug(`Command run: git ${args.join(" ")}`);
-    }
-    if (status) {
+    try {
+      const args = ["reset", "--hard", commitRef];
+      runCommandSync("git", args, { cwd });
+      if (debug) {
+        logger.setDebugScope("git:cancel-commits-since-ref");
+        logger.logDebug(`Command run: git ${args.join(" ")}`);
+      }
+      logger.logInfo(`Commits since ${commitRef} cancelled.`);
+    } catch (error) {
       logger.logError(`Failed to cancel the commits since ${commitRef}.`);
-      throw formatDetailedError({
-        title: "Failed to run the `git reset` command",
-        message: `The command failed with status ${status}.`,
-        details: {
-          output: formatOutputFromCommandResult(commandResult),
-          command: `git ${args.join(" ")}`
-        }
-      });
+      addErrorToContext(error, context);
+      throw error;
     }
-    logger.logInfo(`Commits since ${commitRef} cancelled.`);
   } else {
     throw formatDetailedError({
       title: "Failed to cancel commits",

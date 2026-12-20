@@ -4,12 +4,7 @@ import type { PackagePublishing } from "./npm.types.js";
 import path from "node:path";
 
 import { setLogger } from "@release-change/logger";
-import {
-  deepInspectObject,
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { deepInspectObject, formatDetailedError, runCommand } from "@release-change/shared";
 
 import { getAuthToken } from "./get-auth-token.js";
 import { removeAuthToken } from "./remove-auth-token.js";
@@ -48,72 +43,58 @@ export const publishToRegistry = async (
       );
     }
     if (packageManager === "pnpm" && npmToken) {
-      const stringifiedArgs = `config set "${NPM_AUTH_TOKEN_URL}" "$NPM_TOKEN"`;
-      const commandResult = await runCommand(
-        "pnpm",
-        ["config", "set", NPM_AUTH_TOKEN_URL, npmToken],
-        {
-          cwd: path.resolve(cwd, pathname),
-          env
-        }
-      );
-      const { status } = commandResult;
-      if (debug) {
-        logger.logDebug(`Command run: pnpm ${stringifiedArgs}`);
-        logger.logDebug(deepInspectObject(commandResult));
-      }
-      if (status) {
-        logger.logError("Failed to configure pnpm with the NPM token.");
-        throw formatDetailedError({
-          title: "Failed to run the `pnpm config set` command",
-          message: `The command failed with exit code ${status}.`,
-          details: {
-            output: formatOutputFromCommandResult(commandResult),
-            command: `pnpm ${stringifiedArgs}`
+      try {
+        const stringifiedArgs = `config set "${NPM_AUTH_TOKEN_URL}" "$NPM_TOKEN"`;
+        const commandResult = await runCommand(
+          "pnpm",
+          ["config", "set", NPM_AUTH_TOKEN_URL, npmToken],
+          {
+            cwd: path.resolve(cwd, pathname),
+            env
           }
-        });
+        );
+        if (debug) {
+          logger.logDebug(`Command run: pnpm ${stringifiedArgs}`);
+          logger.logDebug(deepInspectObject(commandResult));
+        }
+      } catch (error) {
+        logger.logError("Failed to configure pnpm with the NPM token.");
+        throw error;
       }
     } else if (shouldSetAuthToken) setAuthToken(packageManager, cwd);
-    const commandResult = await runCommand(packageManager, args, {
-      cwd: path.resolve(cwd, pathname),
-      env
-    });
-    const { status } = commandResult;
     const packageName = name || "root";
-    if (debug) {
-      logger.logDebug(`Auth token: ${deepInspectObject(authToken)}`);
-      logger.logDebug(`Command run: ${packageManager} ${args.join(" ")}`);
-      logger.logDebug(deepInspectObject(commandResult));
-    }
-    if (status) {
+    try {
+      const commandResult = await runCommand(packageManager, args, {
+        cwd: path.resolve(cwd, pathname),
+        env
+      });
+      if (debug) {
+        logger.logDebug(`Auth token: ${deepInspectObject(authToken)}`);
+        logger.logDebug(`Command run: ${packageManager} ${args.join(" ")}`);
+        logger.logDebug(deepInspectObject(commandResult));
+      }
+      const channel = `${npmTag ? npmTag : "default"} channel`;
+      logger.logSuccess(
+        `Published release ${version} of ${packageName} package to the NPM registry on ${channel}.`
+      );
+      if (packageManager !== "pnpm" && shouldSetAuthToken) {
+        removeAuthToken(packageManager, cwd, authToken);
+      }
+      const releaseInfo: ReleaseInfoNpm = {
+        type: "npm",
+        name: `NPM (${npmTag ? npmTag : "latest"} distribution tag)`,
+        url: `https://www.npmjs.com/package/${packageManifestName}/v/${version}`
+      };
+      context.releaseInfos.push(releaseInfo);
+      if (debug) {
+        logger.logDebug("context.releaseInfos:");
+        logger.logDebug(deepInspectObject(context.releaseInfos));
+      }
+    } catch (error) {
       logger.logError(
         `Failed to publish release ${version} of ${packageName} package to the NPM registry.`
       );
-      throw formatDetailedError({
-        title: `Failed to run the \`${packageManager}${packageManager === "yarn" ? " npm" : ""} publish\` command`,
-        message: `The command failed with exit code ${status}.`,
-        details: {
-          output: formatOutputFromCommandResult(commandResult),
-          command: `${packageManager} ${args.join(" ")}`
-        }
-      });
-    }
-    const channel = `${npmTag ? npmTag : "default"} channel`;
-    logger.logSuccess(
-      `Published release ${version} of ${packageName} package to the NPM registry on ${channel}.`
-    );
-    if (packageManager !== "pnpm" && shouldSetAuthToken) {
-      removeAuthToken(packageManager, cwd, authToken);
-    }
-    const releaseInfo: ReleaseInfoNpm = {
-      type: "npm",
-      name: `NPM (${npmTag ? npmTag : "latest"} distribution tag)`,
-      url: `https://www.npmjs.com/package/${packageManifestName}/v/${version}`
-    };
-    context.releaseInfos.push(releaseInfo);
-    if (debug) {
-      logger.logDebug("context.releaseInfos:");
-      logger.logDebug(deepInspectObject(context.releaseInfos));
+      throw error;
     }
   } else {
     process.exitCode = 1;

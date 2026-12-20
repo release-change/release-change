@@ -19,16 +19,20 @@ export const createTag = (
   if (commitRef) {
     const { name, gitTag } = packageNextRelease;
     const packageName = `${name ? name : "root"} package`;
-    const args = ["tag", gitTag, "-m", gitTag, commitRef];
-    const { status, stderr } = runCommandSync("git", args);
-    if (debug) {
-      logger.setDebugScope("git:create-tag");
-      logger.logDebug(
-        `Command run: git ${args.join(" ").replace(/-m ([-.a-z0-9@/]+)/, "-m '$1'")}`
-      );
+    try {
+      const args = ["tag", gitTag, "-m", gitTag, commitRef];
+      runCommandSync("git", args);
+      if (debug) {
+        logger.setDebugScope("git:create-tag");
+        logger.logDebug(
+          `Command run: git ${args.join(" ").replace(/-m ([-.a-z0-9@/]+)/, "-m '$1'")}`
+        );
+      }
+      logger.logSuccess(`Created Git tag ${gitTag} for ${packageName}.`);
+    } catch (error) {
+      logger.logError(`Failed to create Git tag ${gitTag} for ${packageName}.`);
+      throw error;
     }
-    if (status) logger.logError(`Failed to create Git tag ${gitTag} for ${packageName}: ${stderr}`);
-    else logger.logSuccess(`Created Git tag ${gitTag} for ${packageName}.`);
   } else {
     process.exitCode = 1;
     throw formatDetailedError({

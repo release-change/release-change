@@ -1,8 +1,4 @@
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { formatDetailedError, runCommand } from "@release-change/shared";
 import { expect, it, vi } from "vitest";
 
 import { push } from "../src/push.js";
@@ -50,13 +46,7 @@ it("should throw an error if the `git push` command fails", async () => {
       }
     }
   );
-  vi.mocked(runCommand).mockResolvedValue({
-    status: 1,
-    stdout: "",
-    stderr: "remote: error: GH013: Repository rule violations found for refs/heads/main."
-  });
-  vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-  vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+  vi.mocked(runCommand).mockRejectedValue(expectedError);
   await expect(push(mockedContext, { destinationBranch: mockedDestinationBranch })).rejects.toThrow(
     expectedError
   );

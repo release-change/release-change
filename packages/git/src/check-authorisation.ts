@@ -1,12 +1,7 @@
 import type { Context } from "@release-change/shared";
 
-import { setLogger } from "@release-change/logger";
-import {
-  deepInspectObject,
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { addErrorToContext, setLogger } from "@release-change/logger";
+import { deepInspectObject, runCommand } from "@release-change/shared";
 
 /**
  * Checks the authorisation to push commits to the remote repository.
@@ -17,29 +12,26 @@ export const checkAuthorisation = async (
   repositoryUrl: string,
   context: Context
 ): Promise<void> => {
-  const { cwd, branch, config } = context;
-  const logger = setLogger(config.debug);
+  const {
+    cwd,
+    branch,
+    config: { debug, branches }
+  } = context;
+  const logger = setLogger(debug);
   logger.setScope("git");
-  if (!branch || !config.branches.includes(branch)) {
+  if (!branch || !branches.includes(branch)) {
     logger.logInfo("Skipping authorisation checking.");
     return;
   }
-  const args = ["push", "--dry-run", "--no-verify", repositoryUrl, branch];
-  const commandResult = await runCommand("git", args, { cwd });
-  if (config.debug) {
-    logger.setDebugScope("git:check-authorisation");
-    logger.logDebug(deepInspectObject(commandResult));
-  }
-  const { status } = commandResult;
-  if (status) {
-    process.exitCode = status;
-    throw formatDetailedError({
-      title: "Failed to run the `git push` command",
-      message: `The command failed with status ${status}.`,
-      details: {
-        output: formatOutputFromCommandResult(commandResult),
-        command: `git ${args.join(" ")}`
-      }
-    });
+  try {
+    const args = ["push", "--dry-run", "--no-verify", repositoryUrl, branch];
+    const commandResult = await runCommand("git", args, { cwd });
+    if (debug) {
+      logger.setDebugScope("git:check-authorisation");
+      logger.logDebug(deepInspectObject(commandResult));
+    }
+  } catch (error) {
+    addErrorToContext(error, context);
+    throw error;
   }
 };

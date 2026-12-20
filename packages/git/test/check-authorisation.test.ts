@@ -1,9 +1,5 @@
 import { setLogger } from "@release-change/logger";
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { runCommand } from "@release-change/shared";
 import { expect, it, vi } from "vitest";
 
 import { checkAuthorisation } from "../src/check-authorisation.js";
@@ -13,13 +9,11 @@ import { mockedLogger } from "./fixtures/mocked-logger.js";
 import { mockedRepositoryUrl } from "./fixtures/mocked-repository-url.js";
 
 vi.mock("@release-change/logger", () => ({
-  checkErrorType: vi.fn(),
-  setLogger: vi.fn()
+  setLogger: vi.fn(),
+  addErrorToContext: vi.fn()
 }));
 vi.mock("@release-change/shared", () => ({
   deepInspectObject: vi.fn(),
-  formatDetailedError: vi.fn(),
-  formatOutputFromCommandResult: vi.fn(),
   runCommand: vi.fn(),
   WORKSPACE_NAME: "release-change"
 }));
@@ -45,27 +39,17 @@ it("should throw an error when the Git command fails", async () => {
       }
     }
   );
-  vi.mocked(runCommand).mockReturnValue(
-    Promise.resolve({
-      status: 128,
-      stdout: "",
-      stderr: "Error"
-    })
-  );
-  vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-  vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+  vi.mocked(runCommand).mockRejectedValue(expectedError);
   await expect(
     checkAuthorisation(mockedRepositoryUrl, mockedContextWithEligibleBranch)
   ).rejects.toThrow(expectedError);
 });
 it("should not catch any errors when the Git command does not fail", async () => {
-  vi.mocked(runCommand).mockReturnValue(
-    Promise.resolve({
-      status: 0,
-      stdout: "",
-      stderr: ""
-    })
-  );
+  vi.mocked(runCommand).mockResolvedValue({
+    status: 0,
+    stdout: "",
+    stderr: ""
+  });
   await checkAuthorisation(mockedRepositoryUrl, mockedContextWithEligibleBranch);
 });
 it("should call `logDebug()` when the Git command does not fail and on debug mode", async () => {

@@ -1,11 +1,7 @@
 import type { Context } from "@release-change/shared";
 
 import { setLogger } from "@release-change/logger";
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { formatDetailedError, runCommand } from "@release-change/shared";
 
 /**
  * Deletes a branch on a remote repository.
@@ -22,25 +18,18 @@ export const deleteBranchOnRemoteRepository = async (
   const logger = setLogger(debug);
   logger.setScope("git");
   if (branch) {
-    const args = ["push", "--delete", remoteName, branch];
-    const commandResult = await runCommand("git", args);
-    const { status } = commandResult;
-    if (debug) {
-      logger.setDebugScope("git:delete-branch-on-remote-repository");
-      logger.logDebug(`Command run: git ${args.join(" ")}`);
-    }
-    if (status) {
+    try {
+      const args = ["push", "--delete", remoteName, branch];
+      await runCommand("git", args);
+      if (debug) {
+        logger.setDebugScope("git:delete-branch-on-remote-repository");
+        logger.logDebug(`Command run: git ${args.join(" ")}`);
+      }
+      logger.logInfo(`Deleted remote branch ${branch} successfully.`);
+    } catch (error) {
       logger.logError(`Failed to remotely delete branch ${branch} on ${remoteName}.`);
-      throw formatDetailedError({
-        title: "Failed to run the `git push` command",
-        message: `The command failed with status ${status}.`,
-        details: {
-          output: formatOutputFromCommandResult(commandResult),
-          command: `git ${args.join(" ")}`
-        }
-      });
+      throw error;
     }
-    logger.logInfo(`Deleted remote branch ${branch} successfully.`);
   } else {
     throw formatDetailedError({
       title: "Failed to delete a branch on remote repository",

@@ -33,15 +33,27 @@ describe.each(mockedNextReleases)("for $packageName", ({ packageName, nextReleas
     vi.mocked(formatDetailedError).mockReturnValue(expectedError);
     expect(() => createTag(nextRelease, "")).toThrow(expectedError);
   });
-  it("should log an error message if the `git tag` command is run and fails", () => {
-    vi.mocked(runCommandSync).mockReturnValue({
-      status: 128,
-      stdout: "",
-      stderr: "Some error message."
+  it("should throw an error if the `git tag` command is run and fails", () => {
+    const expectedOutput = "status: 128\n\nstdout: \n\nstderr: Some error message.";
+    const expectedError = new Error(
+      "Failed to run the `git tag` command: The command failed with status 128.",
+      {
+        cause: {
+          title: "Failed to run the `git tag` command",
+          message: "The command failed with status 128.",
+          details: {
+            output: expectedOutput,
+            command: `git tag ${gitTag} -m ${gitTag} ${mockedCommitRef}`
+          }
+        }
+      }
+    );
+    vi.mocked(runCommandSync).mockImplementation(() => {
+      throw expectedError;
     });
-    createTag(nextRelease, mockedCommitRef);
+    expect(() => createTag(nextRelease, mockedCommitRef)).toThrow(expectedError);
     expect(mockedLogger.logError).toHaveBeenCalledWith(
-      `Failed to create Git tag ${gitTag} for ${packageName}: Some error message.`
+      `Failed to create Git tag ${gitTag} for ${packageName}.`
     );
   });
   it("should run the `git tag` command", () => {

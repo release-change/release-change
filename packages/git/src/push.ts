@@ -2,12 +2,7 @@ import type { Context } from "@release-change/shared";
 import type { PushOptions } from "./git.types.js";
 
 import { setLogger } from "@release-change/logger";
-import {
-  deepInspectObject,
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { deepInspectObject, formatDetailedError, runCommand } from "@release-change/shared";
 
 /**
  * Pushes the current branch to the remote repository.
@@ -34,18 +29,6 @@ export const push = async (context: Context, pushOptions: PushOptions): Promise<
     arg => typeof arg === "string"
   );
   const commandResult = await runCommand("git", args);
-  const { status } = commandResult;
-  if (status) {
-    process.exitCode = status;
-    throw formatDetailedError({
-      title: "Failed to run the `git push` command",
-      message: `The command failed with status ${status}.`,
-      details: {
-        output: formatOutputFromCommandResult(commandResult),
-        command: `git ${args.join(" ")}`
-      }
-    });
-  }
   if (debug) {
     logger.setDebugScope("git:push");
     logger.logDebug(`Command run: git ${args.join(" ")}`);

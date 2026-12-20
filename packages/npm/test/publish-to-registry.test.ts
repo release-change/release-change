@@ -3,11 +3,7 @@ import type { Context } from "@release-change/shared";
 import fs from "node:fs";
 
 import { setLogger } from "@release-change/logger";
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { formatDetailedError, runCommand } from "@release-change/shared";
 import { afterEach, assert, describe, expect, it, vi } from "vitest";
 
 import { getAuthToken } from "../src/get-auth-token.js";
@@ -50,7 +46,7 @@ describe.each(mockedPackagePublishingSet)(
       cwd: mockedCwd,
       env: mockedContext.env
     };
-    const commandName = `${packageManager}${packageManager === "yarn" ? " npm" : ""} publish`;
+    const commandName = `${packageManager} ${packageManager === "yarn" ? "npm" : "publish"}`;
     it("should throw an error if the auth token is not defined", async () => {
       const expectedError = new Error(
         "Failed to publish to the NPM registry: The auth token context could not be loaded.",
@@ -70,6 +66,34 @@ describe.each(mockedPackagePublishingSet)(
       );
       expect(formatDetailedError).toHaveBeenCalledWith(expectedError.cause);
     });
+    it("should throw an error if the publish command fails", async () => {
+      const expectedOutput = "status: 128\n\nstdout: \n\nstderr: Some error message.";
+      const expectedError = new Error(
+        `Failed to run the \`${commandName}\` command: The command failed with exit code 128.`,
+        {
+          cause: {
+            title: `Failed to run the \`${commandName}\` command`,
+            message: "The command failed with exit code 128.",
+            details: {
+              output: expectedOutput,
+              command: `${packageManager} ${args.join(" ")}`
+            }
+          }
+        }
+      );
+      const mockedCommand = vi.mocked(runCommand);
+      if (packageManager === "pnpm") {
+        mockedCommand.mockResolvedValueOnce({ status: 0, stdout: "", stderr: "" });
+      }
+      mockedCommand.mockRejectedValueOnce(expectedError);
+      await expect(
+        publishToRegistry(packagePublishing, mockedContextWithAuthToken)
+      ).rejects.toThrow(expectedError);
+      expect(mockedCommand).toHaveBeenCalledWith(packageManager, args, mockedOptions);
+      expect(mockedLogger.logError).toHaveBeenCalledWith(
+        `Failed to publish release ${version} of ${packageName} package to the NPM registry.`
+      );
+    });
     if (packageManager === "pnpm") {
       it("should not call `setAuthToken()` nor `removeAuthToken()` when the package manager is `pnpm`", async () => {
         vi.mocked(runCommand).mockResolvedValue({ status: 0, stdout: "", stderr: "" });
@@ -82,7 +106,7 @@ describe.each(mockedPackagePublishingSet)(
         expect(mockedRemoveAuthToken).not.toHaveBeenCalled();
       });
       it.each([{}, { NPM_TOKEN: "" }])(
-        "should not run `pnpm config set` when no NPM token is provided",
+        "should not run `pnpm config` when no NPM token is provided",
         async env => {
           vi.mocked(runCommand).mockResolvedValue({ status: 0, stdout: "", stderr: "" });
           await publishToRegistry(packagePublishing, { ...mockedContextWithAuthToken, env });
@@ -97,13 +121,13 @@ describe.each(mockedPackagePublishingSet)(
           );
         }
       );
-      it("should log an error message if the `pnpm config set` command fails", async () => {
+      it("should throw an error if the `pnpm config set` command fails", async () => {
         const expectedOutput = "status: 128\n\nstdout: \n\nstderr: Some error message.";
         const expectedError = new Error(
-          "Failed to run the `pnpm config set` command: The command failed with exit code 128.",
+          "Failed to run the `pnpm config` command: The command failed with exit code 128.",
           {
             cause: {
-              title: "Failed to run the `pnpm config set` command",
+              title: "Failed to run the `pnpm config` command",
               message: "The command failed with exit code 128.",
               details: {
                 output: expectedOutput,
@@ -112,20 +136,10 @@ describe.each(mockedPackagePublishingSet)(
             }
           }
         );
-        const mockedCommand = vi
-          .mocked(runCommand)
-          .mockResolvedValue({ status: 128, stdout: "", stderr: "Some error message." });
-        vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-        vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+        vi.mocked(runCommand).mockRejectedValue(expectedError);
         await expect(
           publishToRegistry(packagePublishing, mockedContextWithAuthToken)
         ).rejects.toThrow(expectedError);
-        expect(mockedCommand).toHaveBeenCalledWith(
-          "pnpm",
-          ["config", "set", "//registry.npmjs.org/:_authToken", "token"],
-          mockedOptions
-        );
-        expect(formatDetailedError).toHaveBeenCalledWith(expectedError.cause);
         expect(mockedLogger.logError).toHaveBeenCalledWith(
           "Failed to configure pnpm with the NPM token."
         );
@@ -140,7 +154,7 @@ describe.each(mockedPackagePublishingSet)(
         );
       });
     } else {
-      it("should not run `pnpm config set` when the package manager is not `pnpm`", async () => {
+      it("should not run `pnpm config` when the package manager is not `pnpm`", async () => {
         vi.mocked(runCommand).mockResolvedValue({ status: 0, stdout: "", stderr: "" });
         await publishToRegistry(packagePublishing, mockedContextWithAuthToken);
         expect(runCommand).not.toHaveBeenCalledWith(
@@ -208,41 +222,6 @@ describe.each(mockedPackagePublishingSet)(
         expect(mockedRemoveAuthToken).toHaveBeenCalled();
       });
     }
-    it("should log an error message if the publish command fails", async () => {
-      const expectedOutput = "status: 128\n\nstdout: \n\nstderr: Some error message.";
-      const expectedError = new Error(
-        `Failed to run the \`${commandName}\` command: The command failed with exit code 128.`,
-        {
-          cause: {
-            title: `Failed to run the \`${commandName}\` command`,
-            message: "The command failed with exit code 128.",
-            details: {
-              output: expectedOutput,
-              command: `${packageManager} ${args.join(" ")}`
-            }
-          }
-        }
-      );
-      const mockedCommand = vi.mocked(runCommand);
-      if (packageManager === "pnpm") {
-        mockedCommand.mockResolvedValueOnce({ status: 0, stdout: "", stderr: "" });
-      }
-      mockedCommand.mockResolvedValueOnce({
-        status: 128,
-        stdout: "",
-        stderr: "Some error message."
-      });
-      vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-      vi.mocked(formatDetailedError).mockReturnValue(expectedError);
-      await expect(
-        publishToRegistry(packagePublishing, mockedContextWithAuthToken)
-      ).rejects.toThrow(expectedError);
-      expect(mockedCommand).toHaveBeenCalledWith(packageManager, args, mockedOptions);
-      expect(formatDetailedError).toHaveBeenCalledWith(expectedError.cause);
-      expect(mockedLogger.logError).toHaveBeenCalledWith(
-        `Failed to publish release ${version} of ${packageName} package to the NPM registry.`
-      );
-    });
     it(`should run the \`${commandName}\` command with the appropriate flags`, async () => {
       const context: Context = mockedContextWithAuthToken;
       const mockedCommand = vi

@@ -8,7 +8,6 @@ import { setLogger } from "@release-change/logger";
 import {
   deepInspectObject,
   formatDetailedError,
-  formatOutputFromCommandResult,
   runCommand,
   runCommandSync
 } from "@release-change/shared";
@@ -32,34 +31,28 @@ export const updateLockFile = async (
   const { debug } = config;
   const { pathname } = packageNextRelease;
   const logger = setLogger(debug);
+  logger.setScope("release");
   if (debug) logger.setDebugScope("release:update-lock-file");
   if (packageManager && Object.hasOwn(INSTALL_WITH_LOCK_FILE_ARGS, packageManager)) {
     const lockFile = getLockFilePath(cwd, pathname, packageManager);
     const args = INSTALL_WITH_LOCK_FILE_ARGS[packageManager];
     if (fs.existsSync(lockFile)) {
       const commandResult = await runCommand(packageManager, args, { cwd });
-      const { status } = commandResult;
       if (debug) {
         logger.logDebug(`Command run: ${packageManager} ${args.join(" ")}`);
         logger.logDebug(deepInspectObject(commandResult));
       }
-      if (status) {
-        process.exitCode = status;
-        throw formatDetailedError({
-          title: `Failed to run the \`${packageManager} install\` command`,
-          message: `The command failed with status ${status}.`,
-          details: {
-            output: formatOutputFromCommandResult(commandResult),
-            command: `${packageManager} ${args.join(" ")}`
-          }
-        });
-      }
     }
   } else {
-    const args = ["restore", path.join(cwd, pathname, "package.json")];
-    runCommandSync("git", args);
-    if (debug) logger.logDebug(`Command run: git ${args.join(" ")}`);
-    process.exitCode = 1;
+    try {
+      const args = ["restore", path.join(cwd, pathname, "package.json")];
+      runCommandSync("git", args);
+      if (debug) logger.logDebug(`Command run: git ${args.join(" ")}`);
+      process.exitCode = 1;
+    } catch (error) {
+      logger.logError("Failed to restore the package manifest file.");
+      throw error;
+    }
     throw formatDetailedError({
       title: "Failed to update the lock file",
       message:

@@ -1,9 +1,5 @@
 import { setLogger } from "@release-change/logger";
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { formatDetailedError, runCommand } from "@release-change/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import { removeTagOnRemoteRepository } from "../src/index.js";
@@ -37,16 +33,6 @@ it("should throw an error if the Git tag is empty", async () => {
   await expect(removeTagOnRemoteRepository("", mockedContext)).rejects.toThrow(expectedError);
 });
 describe.each(mockedGitTags)("for Git tag %s", mockedGitTag => {
-  it("should run the `git push --delete` command", async () => {
-    const mockedCommand = vi
-      .mocked(runCommand)
-      .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
-    await removeTagOnRemoteRepository(mockedGitTag, mockedContext);
-    expect(mockedCommand).toHaveBeenCalledWith("git", ["push", "--delete", "origin", mockedGitTag]);
-    expect(mockedLogger.logInfo).toHaveBeenCalledWith(
-      `Removed remote Git tag ${mockedGitTag} successfully.`
-    );
-  });
   it("should throw an error if the `git push` command is run and fails", async () => {
     const expectedOutput = "status: 128\n\nstdout: \n\nstderr: Some error message.";
     const expectedError = new Error(
@@ -62,18 +48,22 @@ describe.each(mockedGitTags)("for Git tag %s", mockedGitTag => {
         }
       }
     );
-    vi.mocked(runCommand).mockResolvedValue({
-      status: 128,
-      stdout: "",
-      stderr: "Some error message."
-    });
-    vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-    vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+    vi.mocked(runCommand).mockRejectedValue(expectedError);
     await expect(removeTagOnRemoteRepository(mockedGitTag, mockedContext)).rejects.toThrow(
       expectedError
     );
     expect(mockedLogger.logError).toHaveBeenCalledWith(
       `Failed to remotely remove Git tag ${mockedGitTag} on origin.`
+    );
+  });
+  it("should run the `git push --delete` command", async () => {
+    const mockedCommand = vi
+      .mocked(runCommand)
+      .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
+    await removeTagOnRemoteRepository(mockedGitTag, mockedContext);
+    expect(mockedCommand).toHaveBeenCalledWith("git", ["push", "--delete", "origin", mockedGitTag]);
+    expect(mockedLogger.logInfo).toHaveBeenCalledWith(
+      `Removed remote Git tag ${mockedGitTag} successfully.`
     );
   });
 });
