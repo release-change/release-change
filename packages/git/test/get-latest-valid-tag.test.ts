@@ -85,36 +85,38 @@ const mockedValidGitTags = [
   "v0.1.0"
 ];
 const mockedValidGitTagsInMonorepo = [
-  "@monorepo/a@v2.0.0",
-  "@monorepo/b@v2.0.0",
-  "@monorepo/a@v2.0.0-rc.2",
-  "@monorepo/b@v2.0.0-rc.2",
-  "@monorepo/a@v2.0.0-rc.1",
-  "@monorepo/b@v2.0.0-rc.1",
-  "@monorepo/a@v2.0.0-beta.3",
-  "@monorepo/b@v2.0.0-beta.3",
-  "@monorepo/a@v2.0.0-beta.2",
-  "@monorepo/b@v2.0.0-beta.2",
-  "@monorepo/a@v2.0.0-beta.1",
-  "@monorepo/b@v2.0.0-beta.1",
-  "@monorepo/a@v2.0.0-alpha.4",
-  "@monorepo/b@v2.0.0-alpha.4",
-  "@monorepo/a@v2.0.0-alpha.3",
-  "@monorepo/b@v2.0.0-alpha.3",
-  "@monorepo/a@v2.0.0-alpha.2",
-  "@monorepo/b@v2.0.0-alpha.2",
-  "@monorepo/a@v2.0.0-alpha.1",
-  "@monorepo/b@v2.0.0-alpha.1",
-  "@monorepo/a@v1.1.0",
-  "@monorepo/b@v1.1.0",
-  "@monorepo/a@v1.0.1",
-  "@monorepo/b@v1.0.1",
-  "@monorepo/a@v1.0.0",
-  "@monorepo/b@v1.0.0",
-  "@monorepo/a@v0.2.0",
-  "@monorepo/b@v0.2.0",
-  "@monorepo/a@v0.1.0",
-  "@monorepo/b@v0.1.0"
+  "@monorepo/a@2.0.0",
+  "@monorepo/b@2.0.0",
+  "@monorepo/a@2.0.0-rc.2",
+  "@monorepo/b@2.0.0-rc.2",
+  "@monorepo/a@2.0.0-rc.1",
+  "@monorepo/b@2.0.0-rc.1",
+  "@monorepo/a@2.0.0-beta.3",
+  "@monorepo/b@2.0.0-beta.3",
+  "@monorepo/a@2.0.0-beta.2",
+  "@monorepo/b@2.0.0-beta.2",
+  "@monorepo/a@2.0.0-beta.1",
+  "@monorepo/b@2.0.0-beta.1",
+  "@monorepo/a@2.0.0-alpha.4",
+  "@monorepo/b@2.0.0-alpha.4",
+  "@monorepo/a@2.0.0-alpha.3",
+  "@monorepo/b@2.0.0-alpha.3",
+  "@monorepo/a@2.0.0-alpha.2",
+  "@monorepo/b@2.0.0-alpha.2",
+  "@monorepo/a@2.0.0-alpha.1",
+  "@monorepo/b@2.0.0-alpha.1",
+  "@monorepo/a@1.1.0",
+  "@monorepo/b@1.1.0",
+  "@monorepo/a@1.0.1",
+  "@monorepo/b@1.0.1",
+  "@monorepo/a@1.0.0",
+  "@monorepo/b@1.0.0",
+  "@monorepo/a@0.2.0",
+  "@monorepo/b@0.2.0",
+  "@monorepo/a@0.1.0",
+  "@monorepo/b@0.1.0",
+  "@monorepo/a@v0.0.1",
+  "@monorepo/b@v0.0.1"
 ];
 const mockedInvalidGitTags = [
   "v2",
@@ -153,19 +155,19 @@ const mockedContexts = [
 const mockedContextsInMonorepo = [
   {
     branch: "main",
-    gitTag: "@monorepo/a@v2.0.0"
+    gitTag: "@monorepo/a@2.0.0"
   },
   {
     branch: "next",
-    gitTag: "@monorepo/a@v2.0.0-rc.2"
+    gitTag: "@monorepo/a@2.0.0-rc.2"
   },
   {
     branch: "beta",
-    gitTag: "@monorepo/a@v2.0.0-beta.3"
+    gitTag: "@monorepo/a@2.0.0-beta.3"
   },
   {
     branch: "alpha",
-    gitTag: "@monorepo/a@v2.0.0-alpha.4"
+    gitTag: "@monorepo/a@2.0.0-alpha.4"
   }
 ];
 const mockedPackages = [
@@ -173,14 +175,14 @@ const mockedPackages = [
   { name: "", branch: "next", expectedGitTag: "v2.0.0-rc.2" },
   { name: "", branch: "beta", expectedGitTag: "v2.0.0-beta.3" },
   { name: "", branch: "alpha", expectedGitTag: "v2.0.0-alpha.4" },
-  { name: "@monorepo/a", branch: "main", expectedGitTag: "@monorepo/a@v2.0.0" },
-  { name: "@monorepo/a", branch: "next", expectedGitTag: "@monorepo/a@v2.0.0-rc.2" },
-  { name: "@monorepo/a", branch: "beta", expectedGitTag: "@monorepo/a@v2.0.0-beta.3" },
-  { name: "@monorepo/a", branch: "alpha", expectedGitTag: "@monorepo/a@v2.0.0-alpha.4" },
-  { name: "@monorepo/b", branch: "main", expectedGitTag: "@monorepo/b@v2.0.0" },
-  { name: "@monorepo/b", branch: "next", expectedGitTag: "@monorepo/b@v2.0.0-rc.2" },
-  { name: "@monorepo/b", branch: "beta", expectedGitTag: "@monorepo/b@v2.0.0-beta.3" },
-  { name: "@monorepo/b", branch: "alpha", expectedGitTag: "@monorepo/b@v2.0.0-alpha.4" },
+  { name: "@monorepo/a", branch: "main", expectedGitTag: "@monorepo/a@2.0.0" },
+  { name: "@monorepo/a", branch: "next", expectedGitTag: "@monorepo/a@2.0.0-rc.2" },
+  { name: "@monorepo/a", branch: "beta", expectedGitTag: "@monorepo/a@2.0.0-beta.3" },
+  { name: "@monorepo/a", branch: "alpha", expectedGitTag: "@monorepo/a@2.0.0-alpha.4" },
+  { name: "@monorepo/b", branch: "main", expectedGitTag: "@monorepo/b@2.0.0" },
+  { name: "@monorepo/b", branch: "next", expectedGitTag: "@monorepo/b@2.0.0-rc.2" },
+  { name: "@monorepo/b", branch: "beta", expectedGitTag: "@monorepo/b@2.0.0-beta.3" },
+  { name: "@monorepo/b", branch: "alpha", expectedGitTag: "@monorepo/b@2.0.0-alpha.4" },
   { name: "@monorepo/c", branch: "main", expectedGitTag: null },
   { name: "@monorepo/c", branch: "next", expectedGitTag: null },
   { name: "@monorepo/c", branch: "beta", expectedGitTag: null },

@@ -10,11 +10,11 @@ const mockedArraysWithObjectsToMerge = [
       {
         number: 8203,
         isPullRequest: true,
-        gitTags: ["v1.2.3", "@monorepo/a@v1.0.0", "@monorepo/b@v1.1.0", "@monorepo/c@v0.1.0"]
+        gitTags: ["v1.2.3", "@monorepo/a@1.0.0", "@monorepo/b@1.1.0", "@monorepo/c@0.1.0"]
       },
       { number: 772, isPullRequest: true, gitTags: ["v1.2.3"] },
       { number: 1981, isPullRequest: true, gitTags: ["v1.2.3"] },
-      { number: 1981, isPullRequest: true, gitTags: ["@monorepo/c@v0.1.0"] },
+      { number: 1981, isPullRequest: true, gitTags: ["@monorepo/c@0.1.0"] },
       { number: 1971, isPullRequest: true, gitTags: ["v1.2.3"] },
       { number: 771, isPullRequest: true, gitTags: ["v1.2.3"] }
     ],
@@ -22,11 +22,11 @@ const mockedArraysWithObjectsToMerge = [
       {
         number: 8203,
         isPullRequest: true,
-        gitTags: ["v1.2.3", "@monorepo/a@v1.0.0", "@monorepo/b@v1.1.0", "@monorepo/c@v0.1.0"]
+        gitTags: ["v1.2.3", "@monorepo/a@1.0.0", "@monorepo/b@1.1.0", "@monorepo/c@0.1.0"]
       },
       { number: 2000, isPullRequest: true, gitTags: ["v1.2.3"] },
       { number: 772, isPullRequest: true, gitTags: ["v1.2.3"] },
-      { number: 1981, isPullRequest: true, gitTags: ["v1.2.3", "@monorepo/c@v0.1.0"] },
+      { number: 1981, isPullRequest: true, gitTags: ["v1.2.3", "@monorepo/c@0.1.0"] },
       { number: 1971, isPullRequest: true, gitTags: ["v1.2.3"] },
       { number: 771, isPullRequest: true, gitTags: ["v1.2.3"] }
     ]
@@ -38,11 +38,11 @@ const mockedArraysWithObjectsToMerge = [
       {
         number: 8203,
         isPullRequest: false,
-        gitTags: ["v1.2.3", "@monorepo/a@v1.0.0", "@monorepo/b@v1.1.0", "@monorepo/c@v0.1.0"]
+        gitTags: ["v1.2.3", "@monorepo/a@1.0.0", "@monorepo/b@1.1.0", "@monorepo/c@0.1.0"]
       },
       { number: 772, isPullRequest: false, gitTags: ["v1.2.3"] },
       { number: 1981, isPullRequest: false, gitTags: ["v1.2.3"] },
-      { number: 1981, isPullRequest: false, gitTags: ["@monorepo/c@v0.1.0"] },
+      { number: 1981, isPullRequest: false, gitTags: ["@monorepo/c@0.1.0"] },
       { number: 1971, isPullRequest: false, gitTags: ["v1.2.3"] },
       { number: 771, isPullRequest: false, gitTags: ["v1.2.3"] }
     ],
@@ -50,11 +50,11 @@ const mockedArraysWithObjectsToMerge = [
       {
         number: 8203,
         isPullRequest: false,
-        gitTags: ["v1.2.3", "@monorepo/a@v1.0.0", "@monorepo/b@v1.1.0", "@monorepo/c@v0.1.0"]
+        gitTags: ["v1.2.3", "@monorepo/a@1.0.0", "@monorepo/b@1.1.0", "@monorepo/c@0.1.0"]
       },
       { number: 2000, isPullRequest: false, gitTags: ["v1.2.3"] },
       { number: 772, isPullRequest: false, gitTags: ["v1.2.3"] },
-      { number: 1981, isPullRequest: false, gitTags: ["v1.2.3", "@monorepo/c@v0.1.0"] },
+      { number: 1981, isPullRequest: false, gitTags: ["v1.2.3", "@monorepo/c@0.1.0"] },
       { number: 1971, isPullRequest: false, gitTags: ["v1.2.3"] },
       { number: 771, isPullRequest: false, gitTags: ["v1.2.3"] }
     ]

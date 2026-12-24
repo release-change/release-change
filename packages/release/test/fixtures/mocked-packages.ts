@@ -95,13 +95,13 @@ export const mockedPackages = [
         {
           name: "@monorepo/a",
           pathname: "packages/a",
-          gitTag: "@monorepo/a@v2.0.0",
+          gitTag: "@monorepo/a@2.0.0",
           version: "2.0.0"
         },
         {
           name: "@monorepo/b",
           pathname: "packages/b",
-          gitTag: "@monorepo/b@v2.0.0",
+          gitTag: "@monorepo/b@2.0.0",
           version: "2.0.0"
         },
         { name: "@monorepo/c", pathname: "packages/c", gitTag: null, version: "0.0.0" }
@@ -148,13 +148,13 @@ export const mockedPackages = [
         {
           name: "@monorepo/a",
           pathname: "packages/a",
-          gitTag: "@monorepo/a@v2.0.0-rc.2",
+          gitTag: "@monorepo/a@2.0.0-rc.2",
           version: "2.0.0-rc.2"
         },
         {
           name: "@monorepo/b",
           pathname: "packages/b",
-          gitTag: "@monorepo/b@v2.0.0-rc.2",
+          gitTag: "@monorepo/b@2.0.0-rc.2",
           version: "2.0.0-rc.2"
         },
         { name: "@monorepo/c", pathname: "packages/c", gitTag: null, version: "0.0.0" }
@@ -201,13 +201,13 @@ export const mockedPackages = [
         {
           name: "@monorepo/a",
           pathname: "packages/a",
-          gitTag: "@monorepo/a@v2.0.0-beta.3",
+          gitTag: "@monorepo/a@2.0.0-beta.3",
           version: "2.0.0-beta.3"
         },
         {
           name: "@monorepo/b",
           pathname: "packages/b",
-          gitTag: "@monorepo/b@v2.0.0-beta.3",
+          gitTag: "@monorepo/b@2.0.0-beta.3",
           version: "2.0.0-beta.3"
         },
         { name: "@monorepo/c", pathname: "packages/c", gitTag: null, version: "0.0.0" }
@@ -254,13 +254,13 @@ export const mockedPackages = [
         {
           name: "@monorepo/a",
           pathname: "packages/a",
-          gitTag: "@monorepo/a@v2.0.0-alpha.4",
+          gitTag: "@monorepo/a@2.0.0-alpha.4",
           version: "2.0.0-alpha.4"
         },
         {
           name: "@monorepo/b",
           pathname: "packages/b",
-          gitTag: "@monorepo/b@v2.0.0-alpha.4",
+          gitTag: "@monorepo/b@2.0.0-alpha.4",
           version: "2.0.0-alpha.4"
         },
         { name: "@monorepo/c", pathname: "packages/c", gitTag: null, version: "0.0.0" }

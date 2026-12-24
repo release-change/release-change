@@ -63,7 +63,7 @@ it("should return an empty array if there are no Git tags", () => {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
@@ -83,19 +83,19 @@ it("should return an empty array if there are no dependents", () => {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.1.2",
+        gitTag: "@monorepo/b@1.1.2",
         version: "1.1.2"
       },
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.3",
+        gitTag: "@monorepo/c@1.0.3",
         version: "1.0.3"
       },
       {

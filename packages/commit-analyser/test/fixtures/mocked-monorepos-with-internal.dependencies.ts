@@ -15,19 +15,19 @@ export const mockedMonoreposWithInternalDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.1.2",
+        gitTag: "@monorepo/b@1.1.2",
         version: "1.1.2"
       },
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.3",
+        gitTag: "@monorepo/c@1.0.3",
         version: "1.0.3"
       },
       {
@@ -43,7 +43,7 @@ export const mockedMonoreposWithInternalDependencies: {
       "packages/b": ["@monorepo/a"],
       "packages/c": ["@monorepo/b"]
     },
-    expected: ["@monorepo/b@v1.1.2", "@monorepo/c@v1.0.3"]
+    expected: ["@monorepo/b@1.1.2", "@monorepo/c@1.0.3"]
   },
   {
     title: "chain with packages listed in reverse order",
@@ -57,19 +57,19 @@ export const mockedMonoreposWithInternalDependencies: {
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.3",
+        gitTag: "@monorepo/c@1.0.3",
         version: "1.0.3"
       },
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.1.2",
+        gitTag: "@monorepo/b@1.1.2",
         version: "1.1.2"
       },
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -79,7 +79,7 @@ export const mockedMonoreposWithInternalDependencies: {
       "packages/b": ["@monorepo/a"],
       "packages/c": ["@monorepo/b"]
     },
-    expected: ["@monorepo/c@v1.0.3", "@monorepo/b@v1.1.2"]
+    expected: ["@monorepo/c@1.0.3", "@monorepo/b@1.1.2"]
   },
   {
     title: "chain: c → b → a, only b modified",
@@ -87,19 +87,19 @@ export const mockedMonoreposWithInternalDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.1.2",
+        gitTag: "@monorepo/b@1.1.2",
         version: "1.1.2"
       },
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.3",
+        gitTag: "@monorepo/c@1.0.3",
         version: "1.0.3"
       },
       {
@@ -109,13 +109,13 @@ export const mockedMonoreposWithInternalDependencies: {
         version: "1.2.3"
       }
     ],
-    gitTags: ["v1.2.3", "@monorepo/b@v1.1.2"],
+    gitTags: ["v1.2.3", "@monorepo/b@1.1.2"],
     dependencies: {
       "packages/a": [],
       "packages/b": ["@monorepo/a"],
       "packages/c": ["@monorepo/b"]
     },
-    expected: ["@monorepo/c@v1.0.3"]
+    expected: ["@monorepo/c@1.0.3"]
   },
   {
     title: "long chain: e → d → c → b → a",
@@ -123,31 +123,31 @@ export const mockedMonoreposWithInternalDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.1.2",
+        gitTag: "@monorepo/b@1.1.2",
         version: "1.1.2"
       },
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.3",
+        gitTag: "@monorepo/c@1.0.3",
         version: "1.0.3"
       },
       {
         name: "@monorepo/d",
         pathname: "packages/d",
-        gitTag: "@monorepo/d@v2.0.1",
+        gitTag: "@monorepo/d@2.0.1",
         version: "2.0.1"
       },
       {
         name: "@monorepo/e",
         pathname: "packages/e",
-        gitTag: "@monorepo/e@v0.1.1",
+        gitTag: "@monorepo/e@0.1.1",
         version: "0.1.1"
       },
       {
@@ -165,12 +165,7 @@ export const mockedMonoreposWithInternalDependencies: {
       "packages/d": ["@monorepo/c"],
       "packages/e": ["@monorepo/d"]
     },
-    expected: [
-      "@monorepo/b@v1.1.2",
-      "@monorepo/c@v1.0.3",
-      "@monorepo/d@v2.0.1",
-      "@monorepo/e@v0.1.1"
-    ]
+    expected: ["@monorepo/b@1.1.2", "@monorepo/c@1.0.3", "@monorepo/d@2.0.1", "@monorepo/e@0.1.1"]
   },
   {
     title: "diamond: b → a, c → a, d → b and c",
@@ -178,25 +173,25 @@ export const mockedMonoreposWithInternalDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.1.2",
+        gitTag: "@monorepo/b@1.1.2",
         version: "1.1.2"
       },
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.3",
+        gitTag: "@monorepo/c@1.0.3",
         version: "1.0.3"
       },
       {
         name: "@monorepo/d",
         pathname: "packages/d",
-        gitTag: "@monorepo/d@v2.0.1",
+        gitTag: "@monorepo/d@2.0.1",
         version: "2.0.1"
       },
       {
@@ -213,7 +208,7 @@ export const mockedMonoreposWithInternalDependencies: {
       "packages/c": ["@monorepo/a"],
       "packages/d": ["@monorepo/b", "@monorepo/c"]
     },
-    expected: ["@monorepo/b@v1.1.2", "@monorepo/c@v1.0.3", "@monorepo/d@v2.0.1"]
+    expected: ["@monorepo/b@1.1.2", "@monorepo/c@1.0.3", "@monorepo/d@2.0.1"]
   },
   {
     title: "external dependencies and unrelated package ignored",
@@ -221,25 +216,25 @@ export const mockedMonoreposWithInternalDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.1.2",
+        gitTag: "@monorepo/b@1.1.2",
         version: "1.1.2"
       },
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.3",
+        gitTag: "@monorepo/c@1.0.3",
         version: "1.0.3"
       },
       {
         name: "@monorepo/d",
         pathname: "packages/d",
-        gitTag: "@monorepo/d@v2.0.1",
+        gitTag: "@monorepo/d@2.0.1",
         version: "2.0.1"
       },
       {
@@ -256,7 +251,7 @@ export const mockedMonoreposWithInternalDependencies: {
       "packages/c": ["@monorepo/b", "vitest"],
       "packages/d": ["vitest"]
     },
-    expected: ["@monorepo/b@v1.1.2", "@monorepo/c@v1.0.3"]
+    expected: ["@monorepo/b@1.1.2", "@monorepo/c@1.0.3"]
   },
   {
     title: "two independent chains: b → a and e → d, a and d modified",
@@ -264,31 +259,31 @@ export const mockedMonoreposWithInternalDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.1.2",
+        gitTag: "@monorepo/b@1.1.2",
         version: "1.1.2"
       },
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.3",
+        gitTag: "@monorepo/c@1.0.3",
         version: "1.0.3"
       },
       {
         name: "@monorepo/d",
         pathname: "packages/d",
-        gitTag: "@monorepo/d@v2.0.1",
+        gitTag: "@monorepo/d@2.0.1",
         version: "2.0.1"
       },
       {
         name: "@monorepo/e",
         pathname: "packages/e",
-        gitTag: "@monorepo/e@v0.1.1",
+        gitTag: "@monorepo/e@0.1.1",
         version: "0.1.1"
       },
       {
@@ -298,7 +293,7 @@ export const mockedMonoreposWithInternalDependencies: {
         version: "1.2.3"
       }
     ],
-    gitTags: ["v1.2.3", "@monorepo/a@v1.2.3", "@monorepo/d@v2.0.1"],
+    gitTags: ["v1.2.3", "@monorepo/a@1.2.3", "@monorepo/d@2.0.1"],
     dependencies: {
       "packages/a": [],
       "packages/b": ["@monorepo/a"],
@@ -306,7 +301,7 @@ export const mockedMonoreposWithInternalDependencies: {
       "packages/d": [],
       "packages/e": ["@monorepo/d"]
     },
-    expected: ["@monorepo/b@v1.1.2", "@monorepo/e@v0.1.1"]
+    expected: ["@monorepo/b@1.1.2", "@monorepo/e@0.1.1"]
   },
   {
     title: "circular dependencies: b ↔ c, b → a",
@@ -314,19 +309,19 @@ export const mockedMonoreposWithInternalDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.1.2",
+        gitTag: "@monorepo/b@1.1.2",
         version: "1.1.2"
       },
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.3",
+        gitTag: "@monorepo/c@1.0.3",
         version: "1.0.3"
       },
       {
@@ -342,6 +337,6 @@ export const mockedMonoreposWithInternalDependencies: {
       "packages/b": ["@monorepo/a", "@monorepo/c"],
       "packages/c": ["@monorepo/b"]
     },
-    expected: ["@monorepo/b@v1.1.2", "@monorepo/c@v1.0.3"]
+    expected: ["@monorepo/b@1.1.2", "@monorepo/c@1.0.3"]
   }
 ];

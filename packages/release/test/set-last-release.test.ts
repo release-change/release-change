@@ -162,7 +162,7 @@ it.each(mockedPackages)(
       return expectedLastRelease.ref;
     });
     vi.mocked(getVersionFromTag).mockImplementation(tag => {
-      return tag.replace(/^(@[^@]+@)?v/, "");
+      return tag.replace(/^@[^@]+@v?|v/, "");
     });
     vi.mocked(getPackageVersion).mockReturnValue(null);
     setLastRelease(mockedContext);

@@ -790,7 +790,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -798,7 +798,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -839,7 +839,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -847,7 +847,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -888,7 +888,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -896,7 +896,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -937,7 +937,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -945,7 +945,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -988,7 +988,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -996,7 +996,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1039,7 +1039,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -1047,7 +1047,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1090,7 +1090,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -1098,7 +1098,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1139,7 +1139,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -1147,7 +1147,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1188,7 +1188,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -1196,7 +1196,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1237,7 +1237,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -1245,7 +1245,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1288,7 +1288,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -1296,7 +1296,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1339,7 +1339,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "workspace",
@@ -1347,7 +1347,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1390,7 +1390,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1398,7 +1398,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1439,7 +1439,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1447,7 +1447,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1488,7 +1488,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1496,7 +1496,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1537,7 +1537,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1545,7 +1545,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1588,7 +1588,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1596,7 +1596,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1639,7 +1639,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1647,7 +1647,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1690,7 +1690,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1698,7 +1698,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1739,7 +1739,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1747,7 +1747,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1788,7 +1788,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1796,7 +1796,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1837,7 +1837,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1845,7 +1845,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1888,7 +1888,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1896,7 +1896,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1939,7 +1939,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "caret-range",
@@ -1947,7 +1947,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -1990,7 +1990,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -1998,7 +1998,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2039,7 +2039,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2047,7 +2047,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2088,7 +2088,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2096,7 +2096,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2137,7 +2137,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2145,7 +2145,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2188,7 +2188,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2196,7 +2196,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2239,7 +2239,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2247,7 +2247,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2290,7 +2290,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2298,7 +2298,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2339,7 +2339,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2347,7 +2347,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2388,7 +2388,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2396,7 +2396,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2437,7 +2437,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2445,7 +2445,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2488,7 +2488,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2496,7 +2496,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2539,7 +2539,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -2547,7 +2547,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2590,7 +2590,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -2598,7 +2598,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2639,7 +2639,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -2647,7 +2647,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2688,7 +2688,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -2696,7 +2696,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2737,7 +2737,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -2745,7 +2745,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2788,7 +2788,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -2796,7 +2796,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2839,7 +2839,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -2847,7 +2847,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2890,7 +2890,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -2898,7 +2898,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2939,7 +2939,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -2947,7 +2947,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2988,7 +2988,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -2996,7 +2996,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -3037,7 +3037,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -3045,7 +3045,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -3088,7 +3088,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -3096,7 +3096,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -3139,7 +3139,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.3",
+      gitTag: "@monorepo/a@1.2.3",
       version: "1.2.3"
     },
     dependencyUpdateMethod: "pin",
@@ -3147,7 +3147,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/b",
         pathname: "packages/b",
-        gitTag: "@monorepo/b@v1.0.0",
+        gitTag: "@monorepo/b@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -3190,7 +3190,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3198,7 +3198,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3234,7 +3234,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3242,7 +3242,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3278,7 +3278,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3286,7 +3286,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3322,7 +3322,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3330,7 +3330,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3368,7 +3368,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3376,7 +3376,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3414,7 +3414,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3422,7 +3422,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3460,7 +3460,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3468,7 +3468,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3504,7 +3504,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3512,7 +3512,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3548,7 +3548,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3556,7 +3556,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3592,7 +3592,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3600,7 +3600,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3638,7 +3638,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3646,7 +3646,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3684,7 +3684,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "workspace",
@@ -3692,7 +3692,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3730,7 +3730,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -3738,7 +3738,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3774,7 +3774,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -3782,7 +3782,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3818,7 +3818,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -3826,7 +3826,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3862,7 +3862,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -3870,7 +3870,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3908,7 +3908,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -3916,7 +3916,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -3954,7 +3954,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -3962,7 +3962,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4000,7 +4000,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -4008,7 +4008,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4044,7 +4044,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -4052,7 +4052,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4088,7 +4088,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -4096,7 +4096,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4132,7 +4132,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -4140,7 +4140,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4178,7 +4178,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -4186,7 +4186,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4224,7 +4224,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "caret-range",
@@ -4232,7 +4232,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4270,7 +4270,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4278,7 +4278,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4314,7 +4314,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4322,7 +4322,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4358,7 +4358,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4366,7 +4366,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4402,7 +4402,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4410,7 +4410,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4448,7 +4448,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4456,7 +4456,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4494,7 +4494,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4502,7 +4502,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4540,7 +4540,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4548,7 +4548,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4584,7 +4584,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4592,7 +4592,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4628,7 +4628,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4636,7 +4636,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4672,7 +4672,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4680,7 +4680,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4718,7 +4718,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4726,7 +4726,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4764,7 +4764,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "tilde-range",
@@ -4772,7 +4772,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4810,7 +4810,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -4818,7 +4818,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4854,7 +4854,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -4862,7 +4862,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4898,7 +4898,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -4906,7 +4906,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4942,7 +4942,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -4950,7 +4950,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -4988,7 +4988,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -4996,7 +4996,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -5034,7 +5034,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -5042,7 +5042,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -5080,7 +5080,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -5088,7 +5088,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -5124,7 +5124,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -5132,7 +5132,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -5168,7 +5168,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -5176,7 +5176,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -5212,7 +5212,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -5220,7 +5220,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -5258,7 +5258,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -5266,7 +5266,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],
@@ -5304,7 +5304,7 @@ export const mockedNextReleasesWithDependencies: {
     nextRelease: {
       name: "@monorepo/b",
       pathname: "packages/b",
-      gitTag: "@monorepo/b@v1.0.0",
+      gitTag: "@monorepo/b@1.0.0",
       version: "1.0.0"
     },
     dependencyUpdateMethod: "pin",
@@ -5312,7 +5312,7 @@ export const mockedNextReleasesWithDependencies: {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ],

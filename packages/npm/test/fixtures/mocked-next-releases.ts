@@ -10,7 +10,7 @@ export const mockedNextReleases: NextRelease = [
   {
     name: "@monorepo/a",
     pathname: "packages/a",
-    gitTag: "@monorepo/a@v1.0.0",
+    gitTag: "@monorepo/a@1.0.0",
     version: "1.0.0"
   },
   {
@@ -23,7 +23,7 @@ export const mockedNextReleases: NextRelease = [
   {
     name: "@monorepo/a",
     pathname: "packages/a",
-    gitTag: "@monorepo/a@v1.0.0-alpha.1",
+    gitTag: "@monorepo/a@1.0.0-alpha.1",
     version: "1.0.0-alpha.1",
     npmTag: "alpha"
   }

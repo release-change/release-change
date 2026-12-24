@@ -19,7 +19,7 @@ export const getLatestValidTag = (context: Context, packageName?: string): strin
     .filter(gitTag => validate(gitTag.replace(GIT_TAG_PATTERN, "")))
     .filter(gitTag =>
       typeof packageName === "string"
-        ? gitTag.startsWith(packageName ? `${packageName}@v` : "v")
+        ? gitTag.startsWith(packageName ? `${packageName}@` : "v")
         : true
     );
   if (gitTags.length) {

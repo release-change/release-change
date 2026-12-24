@@ -9,7 +9,7 @@ it("should return `null` if no Git tag is found", () => {
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       }
     ])
@@ -22,7 +22,7 @@ it("should return `undefined` if the Git tag is found, but no NPM tag is defined
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v2.0.0",
+        gitTag: "@monorepo/a@2.0.0",
         version: "2.0.0"
       }
     ])
@@ -41,7 +41,7 @@ it("should return the NPm tag value if the Git tag is found and the NPM tag is d
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v2.0.0",
+        gitTag: "@monorepo/a@2.0.0",
         version: "2.0.0"
       }
     ])

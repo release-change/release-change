@@ -22,12 +22,12 @@ const mockedNextReleaseInMonorepo = [
   {
     name: "@monorepo/a",
     pathname: "packages/a",
-    gitTag: "@monorepo/a@v1.2.3",
+    gitTag: "@monorepo/a@1.2.3",
     version: "1.2.3"
   }
 ];
 const expectedGitTags = ["v1.2.3"];
-const expectedGitTagsInMonorepo = ["v1.2.3", "@monorepo/a@v1.2.3"];
+const expectedGitTagsInMonorepo = ["v1.2.3", "@monorepo/a@1.2.3"];
 
 describe.each(mockedCommits)("for $type", ({ expected }) => {
   it("should throw an error if there is no next release", () => {

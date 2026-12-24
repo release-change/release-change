@@ -46,7 +46,7 @@ const mockedAssociatedPullRequestsInMonorepo = [
   {
     title: "Some pull request",
     body: "Some pull request comment.",
-    reference: { number: 123, isPullRequest: true, gitTags: ["@monorepo/a@v1.2.3", "v1.2.3"] }
+    reference: { number: 123, isPullRequest: true, gitTags: ["@monorepo/a@1.2.3", "v1.2.3"] }
   },
   {
     title: "Another pull request",
@@ -54,7 +54,7 @@ const mockedAssociatedPullRequestsInMonorepo = [
     reference: {
       number: 456,
       isPullRequest: true,
-      gitTags: ["@monorepo/a@v1.2.3", "v1.2.3"]
+      gitTags: ["@monorepo/a@1.2.3", "v1.2.3"]
     }
   },
   {
@@ -63,7 +63,7 @@ const mockedAssociatedPullRequestsInMonorepo = [
     reference: {
       number: 789,
       isPullRequest: true,
-      gitTags: ["@monorepo/a@v1.2.3", "v1.2.3"]
+      gitTags: ["@monorepo/a@1.2.3", "v1.2.3"]
     }
   }
 ];
@@ -193,8 +193,8 @@ describe("without dependent Git tags", () => {
   });
 });
 describe("with dependent Git tags", () => {
-  const gitTags = ["@monorepo/a@v1.2.3", "v1.2.3"];
-  const dependentGitTags = ["@monorepo/b@v1.1.2", "@monorepo/c@v1.0.3"];
+  const gitTags = ["@monorepo/a@1.2.3", "v1.2.3"];
+  const dependentGitTags = ["@monorepo/b@1.1.2", "@monorepo/c@1.0.3"];
   beforeEach(() => {
     vi.mocked(getGitTags).mockReturnValue(gitTags);
     vi.mocked(getDependentGitTags).mockReturnValue(dependentGitTags);

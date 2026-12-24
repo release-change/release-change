@@ -111,7 +111,7 @@ describe.each([...mockedNextReleases, ...mockedNextReleasesInMonorepo])(
             lastRelease
           };
           const expectedNextRelease: NextRelease = nextReleases.map(nextRelease => {
-            const gitTag = `${nextRelease.name}${nextRelease.name ? "@" : ""}v${nextRelease.version}`;
+            const gitTag = `${nextRelease.name}${nextRelease.name ? "@" : "v"}${nextRelease.version}`;
             return nextRelease.npmTag
               ? {
                   name: nextRelease.name,

@@ -167,7 +167,7 @@ export const mockedReleaseCommits: Commit[] = [
   {
     isMergeCommit: false,
     sha: commitSha,
-    message: "chore: @monorepo/a@v1.0.0",
+    message: "chore: @monorepo/a@1.0.0",
     body: [],
     footer: [mockedCoAuthorFooter],
     releaseType: null

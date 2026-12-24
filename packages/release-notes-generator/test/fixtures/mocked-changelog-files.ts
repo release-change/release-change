@@ -115,7 +115,7 @@ export const mockedChangelogFiles = [
     nextRelease: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.0.0",
+      gitTag: "@monorepo/a@1.0.0",
       version: "1.0.0"
     },
     packageName: "@monorepo/a",
@@ -131,10 +131,10 @@ export const mockedChangelogFiles = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       dependencies: [
-        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
       ],
       changelog:
-        "**Full changelog:** [`@monorepo/a@v0.1.0...@monorepo/a@v1.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v0.1.0...%40monorepo%2Fa%40v1.0.0)"
+        "**Full changelog:** [`@monorepo/a@0.1.0...@monorepo/a@1.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v0.1.0...%40monorepo%2Fa%40v1.0.0)"
     },
     releaseNotesBodyWithoutChangelog: {
       major: [
@@ -147,7 +147,7 @@ export const mockedChangelogFiles = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       dependencies: [
-        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
       ]
     },
     formattedReleaseNotesBody: `### Major changes
@@ -164,11 +164,11 @@ export const mockedChangelogFiles = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v0.1.0...@monorepo/a@v1.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v0.1.0...%40monorepo%2Fa%40v1.0.0)
+**Full changelog:** [\`@monorepo/a@0.1.0...@monorepo/a@1.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v0.1.0...%40monorepo%2Fa%40v1.0.0)
 `,
     formattedReleaseNotesBodyWithoutFullChangelog: `### Major changes
 
@@ -184,7 +184,7 @@ export const mockedChangelogFiles = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `,
     existingChangelogFile: `# @monorepo/a
 
@@ -212,7 +212,7 @@ export const mockedChangelogFiles = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `,
     expectedUpdatedChangelogFile: `# @monorepo/a
 
@@ -232,11 +232,11 @@ export const mockedChangelogFiles = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v0.1.0...@monorepo/a@v1.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v0.1.0...%40monorepo%2Fa%40v1.0.0)
+**Full changelog:** [\`@monorepo/a@0.1.0...@monorepo/a@1.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v0.1.0...%40monorepo%2Fa%40v1.0.0)
 
 ## 0.1.0
 

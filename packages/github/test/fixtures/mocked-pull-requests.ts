@@ -154,7 +154,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
@@ -182,7 +182,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
@@ -210,7 +210,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
@@ -221,7 +221,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       }
     ],
     releaseNotesSections: [
-      `##### @monorepo/a@v1.2.3
+      `##### @monorepo/a@1.2.3
 
 ###### Patch changes
 
@@ -241,7 +241,7 @@ The auto-merge is disabled. Please merge this pull request manually.
 
 #### Releases
 
-##### @monorepo/a@v1.2.3
+##### @monorepo/a@1.2.3
 
 ###### Patch changes
 
@@ -265,7 +265,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.2.3",
+        gitTag: "@monorepo/a@1.2.3",
         version: "1.2.3"
       },
       {
@@ -276,7 +276,7 @@ This PR was generated with [release-change](https://github.com/release-change/re
       }
     ],
     releaseNotesSections: [
-      `##### @monorepo/a@v1.2.3
+      `##### @monorepo/a@1.2.3
 
 ###### Patch changes
 
@@ -296,7 +296,7 @@ The auto-merge is enabled.
 
 #### Releases
 
-##### @monorepo/a@v1.2.3
+##### @monorepo/a@1.2.3
 
 ###### Patch changes
 

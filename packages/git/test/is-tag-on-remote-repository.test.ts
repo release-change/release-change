@@ -6,7 +6,7 @@ import { isTagOnRemoteRepository } from "../src/index.js";
 import { mockedContext } from "./fixtures/mocked-context.js";
 import { mockedLogger } from "./fixtures/mocked-logger.js";
 
-const mockedGitTags = ["v1.2.3", "@monorepo/a@v1.2.3"];
+const mockedGitTags = ["v1.2.3", "@monorepo/a@1.2.3"];
 
 vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
