@@ -7,10 +7,10 @@ import { setLogger } from "@release-change/logger";
 import { deepInspectObject, formatDetailedError, runCommand } from "@release-change/shared";
 
 import { getAuthToken } from "./get-auth-token.js";
-import { removeAuthToken } from "./remove-auth-token.js";
-import { setAuthToken } from "./set-auth-token.js";
-
-import { NPM_AUTH_TOKEN_URL } from "./constants.js";
+import { removeAuthTokenInConfig } from "./remove-auth-token-in-config.js";
+import { removeAuthTokenInFile } from "./remove-auth-token-in-file.js";
+import { setAuthTokenInConfig } from "./set-auth-token-in-config.js";
+import { setAuthTokenInFile } from "./set-auth-token-in-file.js";
 
 /**
  * Publishes the package to the NPM registry.
@@ -34,36 +34,19 @@ export const publishToRegistry = async (
   getAuthToken(packageManager, context);
   const { authToken } = context;
   if (authToken) {
-    const npmToken = env.NPM_TOKEN?.trim();
-    const isAuthTokenNotDefined = !authToken.fileExists || !authToken.authTokenExists;
-    const shouldSetAuthToken = Boolean(npmToken) && isAuthTokenNotDefined;
-    if (!npmToken) {
-      logger.logInfo(
-        "No NPM token provided (`NPM_TOKEN` is missing or empty); relying on OIDC trusted publishing."
-      );
-    }
-    if (packageManager === "pnpm" && npmToken) {
-      try {
-        const stringifiedArgs = `config set "${NPM_AUTH_TOKEN_URL}" "$NPM_TOKEN"`;
-        const commandResult = await runCommand(
-          "pnpm",
-          ["config", "set", NPM_AUTH_TOKEN_URL, npmToken],
-          {
-            cwd: path.resolve(cwd, pathname),
-            env
-          }
-        );
-        if (debug) {
-          logger.logDebug(`Command run: pnpm ${stringifiedArgs}`);
-          logger.logDebug(deepInspectObject(commandResult));
-        }
-      } catch (error) {
-        logger.logError("Failed to configure pnpm with the NPM token.");
-        throw error;
-      }
-    } else if (shouldSetAuthToken) setAuthToken(packageManager, cwd);
     const packageName = name || "root";
     try {
+      const npmToken = env.NPM_TOKEN?.trim();
+      const isAuthTokenNotDefined = !authToken.fileExists || !authToken.authTokenExists;
+      const shouldSetAuthToken = Boolean(npmToken) && isAuthTokenNotDefined;
+      if (!npmToken) {
+        logger.logInfo(
+          "No NPM token provided (`NPM_TOKEN` is missing or empty); relying on OIDC trusted publishing."
+        );
+      }
+      if (packageManager === "pnpm" && npmToken) {
+        await setAuthTokenInConfig("pnpm", pathname, npmToken, context);
+      } else if (shouldSetAuthToken) setAuthTokenInFile(packageManager, cwd);
       const commandResult = await runCommand(packageManager, args, {
         cwd: path.resolve(cwd, pathname),
         env
@@ -78,21 +61,8 @@ export const publishToRegistry = async (
         `Published release ${version} of ${packageName} package to the NPM registry on ${channel}.`
       );
       if (packageManager === "pnpm" && npmToken) {
-        try {
-          const stringifiedArgs = `config delete "${NPM_AUTH_TOKEN_URL}"`;
-          const commandResult = await runCommand("pnpm", ["config", "delete", NPM_AUTH_TOKEN_URL], {
-            cwd: path.resolve(cwd, pathname),
-            env
-          });
-          if (debug) {
-            logger.logDebug(`Command run: pnpm ${stringifiedArgs}`);
-            logger.logDebug(deepInspectObject(commandResult));
-          }
-        } catch (error) {
-          logger.logError("Failed to remove the NPM token from pnpm configuration.");
-          throw error;
-        }
-      } else if (shouldSetAuthToken) removeAuthToken(packageManager, cwd, authToken);
+        await removeAuthTokenInConfig("pnpm", pathname, context);
+      } else if (shouldSetAuthToken) removeAuthTokenInFile(packageManager, cwd, authToken);
       const releaseInfo: ReleaseInfoNpm = {
         type: "npm",
         name: `NPM (${npmTag ? npmTag : "latest"} distribution tag)`,

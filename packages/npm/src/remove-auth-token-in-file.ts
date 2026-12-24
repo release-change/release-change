@@ -19,7 +19,7 @@ import { NPM_AUTH_TOKEN_URL, YARNRC_NPM_AUTH_TOKEN } from "./constants.js";
  * @param cwd - The current working directory.
  * @param authToken - The context where the auth token was set: whether the `.npmrc` or `.yarnrc.yml` already existed or not, whether the auth token was already set when parsing the `.npmrc` or `.yarnrc.yml` file or not.
  */
-export const removeAuthToken = (
+export const removeAuthTokenInFile = (
   packageManager: NonNullable<PackageManager>,
   cwd: string,
   authToken: AuthToken

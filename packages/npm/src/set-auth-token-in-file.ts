@@ -14,7 +14,10 @@ import { NPM_AUTH_TOKEN_URL, YARNRC_NPM_AUTH_TOKEN } from "./constants.js";
  * @param packageManager - The package manager to use.
  * @param cwd - The current working directory.
  */
-export const setAuthToken = (packageManager: NonNullable<PackageManager>, cwd: string): void => {
+export const setAuthTokenInFile = (
+  packageManager: NonNullable<PackageManager>,
+  cwd: string
+): void => {
   if (packageManager === "pnpm") return;
   const yarnrcFile = packageManager === "yarn" ? getYarnrcFile(cwd) : null;
   const npmrcFile = packageManager === "yarn" ? null : getNpmrcFile(cwd);
