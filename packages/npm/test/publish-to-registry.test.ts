@@ -4,7 +4,7 @@ import fs from "node:fs";
 
 import { setLogger } from "@release-change/logger";
 import { formatDetailedError, runCommand } from "@release-change/shared";
-import { assert, describe, expect, it, vi } from "vitest";
+import { afterEach, assert, describe, expect, it, vi } from "vitest";
 
 import { getAuthToken } from "../src/get-auth-token.js";
 import { publishToRegistry } from "../src/index.js";
@@ -34,6 +34,11 @@ vi.mocked(getAuthToken).mockImplementation(() => undefined);
 vi.spyOn(fs, "existsSync").mockReturnValue(true);
 vi.spyOn(fs, "writeFileSync").mockImplementation(() => undefined);
 vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
+
+afterEach(() => {
+  vi.clearAllMocks();
+  vi.restoreAllMocks();
+});
 
 describe.each(mockedPackagePublishingSet)(
   "for package $name and version $version",
@@ -81,7 +86,7 @@ describe.each(mockedPackagePublishingSet)(
           }
         }
       );
-      vi.mocked(runCommand).mockRejectedValueOnce(expectedError);
+      vi.mocked(runCommand).mockRejectedValue(expectedError);
       await expect(
         publishToRegistry(packagePublishing, mockedContextWithAuthToken)
       ).rejects.toThrow(expectedError);
@@ -115,6 +120,65 @@ describe.each(mockedPackagePublishingSet)(
           );
         }
       );
+      it("should remove NPM auth token from pnpm configuration if the publish command fails", async () => {
+        const expectedError = new Error("Failed to publish.");
+        vi.mocked(setAuthTokenInConfig).mockResolvedValue(undefined);
+        vi.mocked(runCommand).mockRejectedValue(expectedError);
+        vi.mocked(removeAuthTokenInConfig).mockResolvedValue(undefined);
+        await expect(
+          publishToRegistry(packagePublishing, {
+            ...mockedContextWithAuthToken
+          })
+        ).rejects.toThrow(expectedError);
+        expect(setAuthTokenInConfig).toHaveBeenCalled();
+        expect(runCommand).toHaveBeenCalledWith(packageManager, args, mockedOptions);
+        expect(removeAuthTokenInConfig).toHaveBeenCalled();
+        expect(mockedLogger.logError).toHaveBeenCalledWith(
+          `Failed to publish release ${version} of ${packageName} package to the NPM registry.`
+        );
+      });
+      it("should throw an error if removing NPM auth token from pnpm configuration fails after publishing", async () => {
+        const expectedError = new Error("Failed to remove the NPM token.");
+        const context: Context = {
+          ...mockedContextWithAuthToken
+        };
+        vi.mocked(setAuthTokenInConfig).mockResolvedValue(undefined);
+        vi.mocked(runCommand).mockResolvedValue({
+          status: 0,
+          stdout: "",
+          stderr: ""
+        });
+        vi.mocked(removeAuthTokenInConfig).mockRejectedValueOnce(expectedError);
+        await expect(publishToRegistry(packagePublishing, context)).rejects.toThrow(expectedError);
+        expect(removeAuthTokenInConfig).toHaveBeenCalled();
+        expect(mockedLogger.logSuccess).toHaveBeenCalledWith(
+          `Published release ${version} of ${packageName} package to the NPM registry on ${
+            npmTag || "default"
+          } channel.`
+        );
+        expect(context.releaseInfos).toContainEqual({
+          type: "npm",
+          name: `NPM (${npmTag ?? "latest"} distribution tag)`,
+          url: `https://www.npmjs.com/package/${packageManifestName}/v/${version}`
+        });
+      });
+      it("should preserve the publish error if removing NPM auth token from pnpm configuration also fails", async () => {
+        const publishError = new Error("Failed to publish.");
+        const cleanupError = new Error("Failed to remove the NPM token.");
+        const context: Context = {
+          ...mockedContextWithAuthToken,
+          releaseInfos: []
+        };
+        vi.mocked(setAuthTokenInConfig).mockResolvedValue(undefined);
+        vi.mocked(runCommand).mockRejectedValue(publishError);
+        vi.mocked(removeAuthTokenInConfig).mockRejectedValueOnce(cleanupError);
+        await expect(publishToRegistry(packagePublishing, context)).rejects.toThrow(publishError);
+        expect(removeAuthTokenInConfig).toHaveBeenCalledWith("pnpm", pathname, context);
+        expect(mockedLogger.logError).toHaveBeenCalledWith(
+          `Failed to publish release ${version} of ${packageName} package to the NPM registry.`
+        );
+        expect(context.releaseInfos).toHaveLength(0);
+      });
       it("should call `setAuthTokenInConfig()` when the package manager is `pnpm`", async () => {
         vi.mocked(runCommand).mockResolvedValue({ status: 0, stdout: "", stderr: "" });
         await publishToRegistry(packagePublishing, mockedContextWithAuthToken);
@@ -159,6 +223,89 @@ describe.each(mockedPackagePublishingSet)(
         await publishToRegistry(packagePublishing, mockedContextWithAuthToken);
         expect(mockedSetAuthTokenInFile).not.toHaveBeenCalled();
         expect(mockedRemoveAuthTokenInFile).not.toHaveBeenCalled();
+      });
+      it("should remove NPM auth token from the `.npmrc` or `.yarnrc.yml` file if the publish command fails", async () => {
+        const expectedError = new Error("Failed to publish.");
+        vi.mocked(runCommand).mockRejectedValue(expectedError);
+        const mockedSetAuthTokenInFile = vi
+          .mocked(setAuthTokenInFile)
+          .mockImplementation(() => undefined);
+        const mockedRemoveAuthTokenInFile = vi
+          .mocked(removeAuthTokenInFile)
+          .mockImplementation(() => undefined);
+        await expect(
+          publishToRegistry(packagePublishing, {
+            ...mockedContext,
+            authToken: {
+              fileExists: false,
+              authTokenExists: false
+            }
+          })
+        ).rejects.toThrow(expectedError);
+        expect(mockedSetAuthTokenInFile).toHaveBeenCalled();
+        expect(runCommand).toHaveBeenCalledWith(packageManager, args, mockedOptions);
+        expect(mockedRemoveAuthTokenInFile).toHaveBeenCalled();
+        expect(mockedLogger.logError).toHaveBeenCalledWith(
+          `Failed to publish release ${version} of ${packageName} package to the NPM registry.`
+        );
+      });
+      it("should throw an error if removing NPM auth token from the `.npmrc` or `.yarnrc.yml` file fails after publishing", async () => {
+        const expectedError = new Error("Failed to remove the NPM token.");
+        const context: Context = {
+          ...mockedContext,
+          authToken: {
+            fileExists: false,
+            authTokenExists: false
+          }
+        };
+        vi.mocked(runCommand).mockResolvedValue({
+          status: 0,
+          stdout: "",
+          stderr: ""
+        });
+        vi.mocked(setAuthTokenInFile).mockImplementation(() => undefined);
+        const mockedRemoveAuthTokenInFile = vi
+          .mocked(removeAuthTokenInFile)
+          .mockImplementation(() => {
+            throw expectedError;
+          });
+        await expect(publishToRegistry(packagePublishing, context)).rejects.toThrow(expectedError);
+        expect(mockedRemoveAuthTokenInFile).toHaveBeenCalled();
+        expect(mockedLogger.logSuccess).toHaveBeenCalledWith(
+          `Published release ${version} of ${packageName} package to the NPM registry on ${
+            npmTag || "default"
+          } channel.`
+        );
+        expect(context.releaseInfos).toContainEqual({
+          type: "npm",
+          name: `NPM (${npmTag ?? "latest"} distribution tag)`,
+          url: `https://www.npmjs.com/package/${packageManifestName}/v/${version}`
+        });
+      });
+      it("should preserve the publish error if removing NPM auth token from the `.npmrc` or `.yarnrc.yml` file also fails", async () => {
+        const publishError = new Error("Failed to publish.");
+        const cleanupError = new Error("Failed to remove the NPM token.");
+        const context: Context = {
+          ...mockedContext,
+          authToken: {
+            fileExists: false,
+            authTokenExists: false
+          },
+          releaseInfos: []
+        };
+        vi.mocked(setAuthTokenInFile).mockImplementation(() => undefined);
+        vi.mocked(runCommand).mockRejectedValue(publishError);
+        const mockedRemoveAuthTokenInFile = vi
+          .mocked(removeAuthTokenInFile)
+          .mockImplementation(() => {
+            throw cleanupError;
+          });
+        await expect(publishToRegistry(packagePublishing, context)).rejects.toThrow(publishError);
+        expect(mockedRemoveAuthTokenInFile).toHaveBeenCalled();
+        expect(mockedLogger.logError).toHaveBeenCalledWith(
+          `Failed to publish release ${version} of ${packageName} package to the NPM registry.`
+        );
+        expect(context.releaseInfos).toHaveLength(0);
       });
       it("should call `setAuthTokenInFile()` and `removeAuthTokenInFile()` when the `.npmrc` or `.yarnrc.yml` file does not exist", async () => {
         vi.mocked(runCommand).mockResolvedValue({ status: 0, stdout: "", stderr: "" });

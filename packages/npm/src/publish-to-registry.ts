@@ -35,6 +35,12 @@ export const publishToRegistry = async (
   const { authToken } = context;
   if (authToken) {
     const packageName = name || "root";
+    let isAuthTokenInjected = false;
+    let isPublishing = false;
+    let hasOperationFailed = false;
+    let operationError: unknown;
+    let hasCleanupFailed = false;
+    let cleanupError: unknown;
     try {
       const npmToken = env.NPM_TOKEN?.trim();
       const isAuthTokenNotDefined = !authToken.fileExists || !authToken.authTokenExists;
@@ -46,11 +52,17 @@ export const publishToRegistry = async (
       }
       if (packageManager === "pnpm" && npmToken) {
         await setAuthTokenInConfig("pnpm", pathname, npmToken, context);
-      } else if (shouldSetAuthToken) setAuthTokenInFile(packageManager, cwd);
+        isAuthTokenInjected = true;
+      } else if (shouldSetAuthToken) {
+        setAuthTokenInFile(packageManager, cwd);
+        isAuthTokenInjected = true;
+      }
+      isPublishing = true;
       const commandResult = await runCommand(packageManager, args, {
         cwd: path.resolve(cwd, pathname),
         env
       });
+      isPublishing = false;
       if (debug) {
         logger.logDebug(`Auth token: ${deepInspectObject(authToken)}`);
         logger.logDebug(`Command run: ${packageManager} ${args.join(" ")}`);
@@ -60,9 +72,6 @@ export const publishToRegistry = async (
       logger.logSuccess(
         `Published release ${version} of ${packageName} package to the NPM registry on ${channel}.`
       );
-      if (packageManager === "pnpm" && npmToken) {
-        await removeAuthTokenInConfig("pnpm", pathname, context);
-      } else if (shouldSetAuthToken) removeAuthTokenInFile(packageManager, cwd, authToken);
       const releaseInfo: ReleaseInfoNpm = {
         type: "npm",
         name: `NPM (${npmTag ? npmTag : "latest"} distribution tag)`,
@@ -74,11 +83,27 @@ export const publishToRegistry = async (
         logger.logDebug(deepInspectObject(context.releaseInfos));
       }
     } catch (error) {
-      logger.logError(
-        `Failed to publish release ${version} of ${packageName} package to the NPM registry.`
-      );
-      throw error;
+      hasOperationFailed = true;
+      operationError = error;
+      if (isPublishing) {
+        logger.logError(
+          `Failed to publish release ${version} of ${packageName} package to the NPM registry.`
+        );
+      }
+    } finally {
+      if (isAuthTokenInjected) {
+        try {
+          if (packageManager === "pnpm") {
+            await removeAuthTokenInConfig("pnpm", pathname, context);
+          } else removeAuthTokenInFile(packageManager, cwd, authToken);
+        } catch (error) {
+          hasCleanupFailed = true;
+          cleanupError = error;
+        }
+      }
     }
+    if (hasOperationFailed) throw operationError;
+    if (hasCleanupFailed) throw cleanupError;
   } else {
     process.exitCode = 1;
     throw formatDetailedError({
