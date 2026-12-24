@@ -77,9 +77,22 @@ export const publishToRegistry = async (
       logger.logSuccess(
         `Published release ${version} of ${packageName} package to the NPM registry on ${channel}.`
       );
-      if (packageManager !== "pnpm" && shouldSetAuthToken) {
-        removeAuthToken(packageManager, cwd, authToken);
-      }
+      if (packageManager === "pnpm" && npmToken) {
+        try {
+          const stringifiedArgs = `config delete "${NPM_AUTH_TOKEN_URL}"`;
+          const commandResult = await runCommand("pnpm", ["config", "delete", NPM_AUTH_TOKEN_URL], {
+            cwd: path.resolve(cwd, pathname),
+            env
+          });
+          if (debug) {
+            logger.logDebug(`Command run: pnpm ${stringifiedArgs}`);
+            logger.logDebug(deepInspectObject(commandResult));
+          }
+        } catch (error) {
+          logger.logError("Failed to remove the NPM token from pnpm configuration.");
+          throw error;
+        }
+      } else if (shouldSetAuthToken) removeAuthToken(packageManager, cwd, authToken);
       const releaseInfo: ReleaseInfoNpm = {
         type: "npm",
         name: `NPM (${npmTag ? npmTag : "latest"} distribution tag)`,

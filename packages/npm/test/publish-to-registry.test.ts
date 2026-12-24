@@ -115,6 +115,11 @@ describe.each(mockedPackagePublishingSet)(
             expect.arrayContaining(["config", "set"]),
             mockedOptions
           );
+          expect(runCommand).not.toHaveBeenCalledWith(
+            "pnpm",
+            expect.arrayContaining(["config", "delete"]),
+            mockedOptions
+          );
           expect(runCommand).toHaveBeenCalledTimes(1);
           expect(mockedLogger.logInfo).toHaveBeenCalledWith(
             "No NPM token provided (`NPM_TOKEN` is missing or empty); relying on OIDC trusted publishing."
@@ -144,12 +149,49 @@ describe.each(mockedPackagePublishingSet)(
           "Failed to configure pnpm with the NPM token."
         );
       });
+      it("should throw an error if the `pnpm config delete` command fails", async () => {
+        const expectedOutput = "status: 128\n\nstdout: \n\nstderr: Some error message.";
+        const expectedError = new Error(
+          "Failed to run the `pnpm config` command: The command failed with exit code 128.",
+          {
+            cause: {
+              title: "Failed to run the `pnpm config` command",
+              message: "The command failed with exit code 128.",
+              details: {
+                output: expectedOutput,
+                command: `pnpm config delete "//registry.npmjs.org/:_authToken"`
+              }
+            }
+          }
+        );
+        vi.mocked(runCommand)
+          .mockResolvedValueOnce({ status: 0, stdout: "", stderr: "" })
+          .mockResolvedValueOnce({ status: 0, stdout: "", stderr: "" })
+          .mockRejectedValueOnce(expectedError);
+        await expect(
+          publishToRegistry(packagePublishing, mockedContextWithAuthToken)
+        ).rejects.toThrow(expectedError);
+        expect(mockedLogger.logError).toHaveBeenCalledWith(
+          "Failed to remove the NPM token from pnpm configuration."
+        );
+      });
       it("should run `pnpm config set` when the package manager is `pnpm`", async () => {
         vi.mocked(runCommand).mockResolvedValue({ status: 0, stdout: "", stderr: "" });
         await publishToRegistry(packagePublishing, mockedContextWithAuthToken);
-        expect(runCommand).toHaveBeenCalledWith(
+        expect(runCommand).toHaveBeenNthCalledWith(
+          1,
           "pnpm",
           ["config", "set", "//registry.npmjs.org/:_authToken", "token"],
+          mockedOptions
+        );
+      });
+      it("should run `pnpm config delete` when the package manager is `pnpm`", async () => {
+        vi.mocked(runCommand).mockResolvedValue({ status: 0, stdout: "", stderr: "" });
+        await publishToRegistry(packagePublishing, mockedContextWithAuthToken);
+        expect(runCommand).toHaveBeenNthCalledWith(
+          3,
+          "pnpm",
+          ["config", "delete", "//registry.npmjs.org/:_authToken"],
           mockedOptions
         );
       });
@@ -160,6 +202,11 @@ describe.each(mockedPackagePublishingSet)(
         expect(runCommand).not.toHaveBeenCalledWith(
           "pnpm",
           ["config", "set", "//registry.npmjs.org/:_authToken", "$NPM_TOKEN"],
+          mockedOptions
+        );
+        expect(runCommand).not.toHaveBeenCalledWith(
+          "pnpm",
+          ["config", "delete", "//registry.npmjs.org/:_authToken"],
           mockedOptions
         );
       });
