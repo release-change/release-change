@@ -7,11 +7,11 @@ import { listsToSortInLooseMode } from "./fixtures/lists-to-sort-in-loose-mode.j
 it.each(listsToSortInLooseMode)("should throw an error in strict mode", ({ list }) => {
   expect(() => rsort(list)).toThrow();
 });
-it.each(listsToSort)("should sort in ascending order", ({ list, expectedDescending }) => {
+it.each(listsToSort)("should sort in descending order", ({ list, expectedDescending }) => {
   assert.deepEqual(rsort(list), expectedDescending);
 });
 it.each(listsToSortInLooseMode)(
-  "should sort in ascending order in loose mode",
+  "should sort in descending order in loose mode",
   ({ list, expectedDescending }) => {
     assert.deepEqual(rsort(list, { loose: true }), expectedDescending);
   }
