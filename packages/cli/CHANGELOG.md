@@ -1,5 +1,29 @@
 # @release-change/cli
 
+## 0.10.1
+
+### Patch changes
+
+- **cli:** avoid posting fail comments if publishing succeeded ([`4be26ee`](https://github.com/release-change/release-change/commit/4be26eebaf035ad07a20f98cbab32cc61adf3b1b))
+- **cli:** better parse CLI options ([`61a5f84`](https://github.com/release-change/release-change/commit/61a5f84e1b31261f384bd35a1e344d1d6e4fe629))
+- **cli:** fix JSON schema syntax and `prerelease` type in `patternProperties` and add `minProperties` to `releaseType` ([`a7ef371`](https://github.com/release-change/release-change/commit/a7ef371c264c5ec9aeab705a2d094c7c9b2b6594))
+
+### Dependencies updates
+
+- [@release-change/ci@0.5.4](https://github.com/release-change/release-change/tree/@release-change/ci@0.5.4/packages/ci)
+- [@release-change/commit-analyser@0.5.5](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@0.5.5/packages/commit-analyser)
+- [@release-change/config@0.5.4](https://github.com/release-change/release-change/tree/@release-change/config@0.5.4/packages/config)
+- [@release-change/get-packages@0.5.5](https://github.com/release-change/release-change/tree/@release-change/get-packages@0.5.5/packages/get-packages)
+- [@release-change/git@0.7.3](https://github.com/release-change/release-change/tree/@release-change/git@0.7.3/packages/git)
+- [@release-change/github@0.8.1](https://github.com/release-change/release-change/tree/@release-change/github@0.8.1/packages/github)
+- [@release-change/logger@0.5.3](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.3/packages/logger)
+- [@release-change/release@0.9.1](https://github.com/release-change/release-change/tree/@release-change/release@0.9.1/packages/release)
+- [@release-change/shared@0.5.3](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.3/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/cli@v0.10.0...@release-change/cli@0.10.1`](https://github.com/release-change/release-change/compare/@release-change/cli@v0.10.0...@release-change/cli@0.10.1)
+
 ## 0.10.0
 
 ### Dependencies updates
