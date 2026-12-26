@@ -1,5 +1,26 @@
 # @release-change/npm
 
+## 0.5.5
+
+### Patch changes
+
+- **npm:** disable publishing to NPM in app tool context ([`fffb04f`](https://github.com/release-change/release-change/commit/fffb04fafc477ab63bac8fa7dfe7f2f5fbbb72ad))
+- **npm:** enable provenance in CI context only ([`a699cde`](https://github.com/release-change/release-change/commit/a699cde72dcbb6beea04bc8da1d5918fe42fcef6))
+- **git:** create Git tags without `v` for scoped packages in monorepo ([`ac553bd`](https://github.com/release-change/release-change/commit/ac553bd208bfb20a7a6f2967c02f07d4c248a6c8))
+- **npm:** remove injected NPM auth token even if the publishing failed ([`2debd02`](https://github.com/release-change/release-change/commit/2debd02cb52380c2a7ad0b2be36a0d8a576fb76a))
+- **npm:** remove NPM auth token from pnpm config after publishing ([`e2cb1c3`](https://github.com/release-change/release-change/commit/e2cb1c3cd803610f33800550ac8dc2e682b94c01))
+
+### Dependencies updates
+
+- [@release-change/config@0.5.4](https://github.com/release-change/release-change/tree/@release-change/config@0.5.4/packages/config)
+- [@release-change/get-packages@0.5.5](https://github.com/release-change/release-change/tree/@release-change/get-packages@0.5.5/packages/get-packages)
+- [@release-change/logger@0.5.3](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.3/packages/logger)
+- [@release-change/shared@0.5.3](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.3/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/npm@v0.5.4...@release-change/npm@0.5.5`](https://github.com/release-change/release-change/compare/@release-change/npm@v0.5.4...@release-change/npm@0.5.5)
+
 ## 0.5.4
 
 ### Dependencies updates
