@@ -36,7 +36,6 @@ vi.spyOn(fs, "writeFileSync").mockImplementation(() => undefined);
 vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
 
 afterEach(() => {
-  vi.clearAllMocks();
   vi.restoreAllMocks();
 });
 

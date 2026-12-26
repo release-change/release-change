@@ -26,7 +26,6 @@ vi.mock("@release-change/logger", () => ({ setLogger: vi.fn(), addErrorToContext
 vi.mocked(setLogger).mockReturnValue(mockedLogger);
 
 afterEach(() => {
-  vi.clearAllMocks();
   process.exitCode = undefined;
 });
 

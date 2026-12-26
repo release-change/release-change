@@ -27,7 +27,7 @@ import {
   prepareReleaseNotes,
   updateChangelogFile
 } from "@release-change/release-notes-generator";
-import { afterEach, assert, beforeEach, describe, expect, it, vi } from "vitest";
+import { assert, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { commitUpdatedFiles } from "../src/commit-updated-files.js";
 import { publish } from "../src/index.js";
@@ -183,9 +183,6 @@ describe.each(packageManagers)("for %s", packageManager => {
     vi.mocked(push).mockResolvedValue();
     vi.mocked(formatReleaseNotesSectionForPullRequest).mockReturnValue("");
   });
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
   describe.each([mockedContextWithNextRelease, mockedContextInMonorepoWithNextRelease])(
     "for isMonorepo: $config.isMonorepo",
     context => {
@@ -214,9 +211,6 @@ describe.each(packageManagers)("for %s", packageManager => {
         vi.mocked(createPullRequest).mockResolvedValue(mockedPullRequestReference);
         vi.mocked(isBranchOnRemoteRepository).mockResolvedValue(true);
         vi.mocked(isTagOnRemoteRepository).mockResolvedValue(true);
-      });
-      afterEach(() => {
-        vi.clearAllMocks();
       });
       it("should throw an error if the package manifest file is not found", async () => {
         const expectedErrorMessage =

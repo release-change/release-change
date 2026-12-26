@@ -1,7 +1,7 @@
 import type { DetailedError, NextRelease } from "@release-change/shared";
 
 import { addErrorToContext, checkErrorType, setLogger } from "@release-change/logger";
-import { afterEach, assert, describe, expect, it, vi } from "vitest";
+import { assert, describe, expect, it, vi } from "vitest";
 
 import { incrementVersion } from "../src/increment-version.js";
 import { setNextRelease } from "../src/index.js";
@@ -33,10 +33,6 @@ vi.mocked(addErrorToContext).mockImplementation((error, context) => {
       context.errors.push(cause as DetailedError);
     }
   }
-});
-
-afterEach(() => {
-  vi.clearAllMocks();
 });
 
 it("should throw an error if the version increment fails", () => {

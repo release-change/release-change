@@ -4,7 +4,7 @@ import fs from "node:fs";
 
 import { setLogger } from "@release-change/logger";
 import { formatDetailedError, runCommand, runCommandSync } from "@release-change/shared";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { updateLockFile } from "../src/update-lock-file.js";
 import { mockedContext } from "./fixtures/mocked-context-update.js";
@@ -26,10 +26,6 @@ vi.mock("@release-change/shared", () => ({
 }));
 vi.mock("@release-change/logger", () => ({ setLogger: vi.fn() }));
 vi.mocked(setLogger).mockReturnValue(mockedLogger);
-
-afterEach(() => {
-  vi.clearAllMocks();
-});
 
 describe.each(mockedNextReleases)("for $packageName", ({ packageManifestPath, nextRelease }) => {
   it("should throw an error if the package manager is not found and the `git restore` command fails", async () => {

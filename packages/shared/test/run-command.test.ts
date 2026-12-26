@@ -34,7 +34,6 @@ vi.mock("../src/format-output-from-command-result.js", () => ({
 }));
 
 afterEach(() => {
-  vi.clearAllMocks();
   process.exitCode = 0;
 });
 
