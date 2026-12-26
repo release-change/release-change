@@ -25,7 +25,8 @@ export const preparePublishing = async (
   const {
     cwd,
     env,
-    config: { debug, npmPublish }
+    config: { debug, npmPublish },
+    ci: { isCi }
   } = context;
   const logger = setLogger(debug);
   logger.setScope("npm");
@@ -60,7 +61,7 @@ export const preparePublishing = async (
           }
           if (packageManager === "pnpm") args.push("--no-git-checks");
           if (packageManager === "yarn") args.unshift("npm");
-          if (isProvenanceAllowed(packageManifest)) args.push("--provenance");
+          if (isCi && isProvenanceAllowed(packageManifest)) args.push("--provenance");
           if (debug) {
             logger.logDebug(`Publishing info prepared for ${packageName} package:`);
             logger.logDebug(deepInspectObject(packagePublishing));

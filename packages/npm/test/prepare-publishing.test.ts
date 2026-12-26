@@ -128,15 +128,26 @@ describe.each(mockedNextReleases)("for package $name and version $version", next
         args: expectedArgs
       };
       if (npmTag) expectedPackagePublishing.npmTag = npmTag;
+
       beforeEach(() => {
         vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(packageManifestContent));
         vi.mocked(getPackageManager).mockReturnValue(packageManager);
       });
-      it("should prepare the publishing with the expected values (without provenance)", async () => {
+
+      it("should prepare the publishing with the expected values and without provenance if not in CI context", async () => {
+        assert.deepEqual(
+          await preparePublishing(nextRelease, {
+            ...context,
+            ci: { isCi: false, isPullRequest: false }
+          }),
+          expectedPackagePublishing
+        );
+      });
+      it("should prepare the publishing with the expected values and without provenance if provenance is not allowed", async () => {
         vi.mocked(isProvenanceAllowed).mockReturnValue(false);
         assert.deepEqual(await preparePublishing(nextRelease, context), expectedPackagePublishing);
       });
-      it("should prepare the publishing with the expected values (with provenance)", async () => {
+      it("should prepare the publishing with the expected values and with provenance", async () => {
         vi.mocked(isProvenanceAllowed).mockReturnValue(true);
         assert.deepEqual(await preparePublishing(nextRelease, context), {
           ...expectedPackagePublishing,
