@@ -12,13 +12,17 @@ import {
   getCommitsSinceRef
 } from "@release-change/git";
 import {
+  closeIssue,
   getRelatedPullRequestsAndIssues,
+  postFailComment,
+  postSuccessComment,
   setCommitterEmail,
-  setCommitterName
+  setCommitterName,
+  tagPullRequestAndIssue
 } from "@release-change/github";
-import { setLogger } from "@release-change/logger";
+import { checkErrorType, setLogger } from "@release-change/logger";
 import { publish, setLastRelease, setNextRelease } from "@release-change/release";
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { run } from "../src/run.js";
 import { mockedLogger } from "./fixtures/mocked-logger.js";
@@ -203,4 +207,91 @@ it("should publish if dry-run mode is disabled", async () => {
   };
   await run(mockedCliOptions, mockContextBaseWithNoDryRun);
   expect(mockedPublish).toHaveBeenCalled();
+});
+describe("post-publication handling", () => {
+  const mockedReferences = [
+    { number: 1, isPullRequest: true, gitTags: ["v1.0.0"] },
+    { number: 2, isPullRequest: false, gitTags: ["v1.0.0"] }
+  ];
+  const mockedError = new Error("Some error");
+  const mockedErrorMessage = "Some error message.";
+
+  beforeEach(() => {
+    vi.mocked(isUsableEnvironment).mockReturnValue(true);
+    vi.mocked(checkErrorType).mockReturnValue(mockedErrorMessage);
+    vi.mocked(setNextRelease).mockImplementation((_releaseType, context) => {
+      context.nextRelease = [{ name: "", pathname: ".", gitTag: "v1.0.0", version: "1.0.0" }];
+    });
+    vi.mocked(getRelatedPullRequestsAndIssues).mockImplementation(async (_commits, context) => {
+      context.references = mockedReferences;
+    });
+    vi.mocked(publish).mockResolvedValue();
+    vi.mocked(postSuccessComment).mockResolvedValue();
+    vi.mocked(closeIssue).mockResolvedValue();
+    vi.mocked(tagPullRequestAndIssue).mockResolvedValue();
+    vi.mocked(postFailComment).mockResolvedValue();
+  });
+  afterEach(() => {
+    vi.mocked(setNextRelease).mockImplementation(() => {});
+    vi.mocked(getRelatedPullRequestsAndIssues).mockResolvedValue();
+  });
+
+  it("should post success comments, close issues and tag references if the publication succeeds", async () => {
+    await run(mockedCliOptions, mockedContextBase);
+    expect(postSuccessComment).toHaveBeenCalledTimes(mockedReferences.length);
+    expect(closeIssue).toHaveBeenCalledTimes(1);
+    expect(closeIssue).toHaveBeenCalledWith(2, expect.any(Object));
+    expect(tagPullRequestAndIssue).toHaveBeenCalledTimes(mockedReferences.length);
+    expect(postFailComment).not.toHaveBeenCalled();
+  });
+  it.each([
+    {
+      title: "`postSuccessComment()`",
+      mockFailure: () => vi.mocked(postSuccessComment).mockRejectedValue(mockedError)
+    },
+    {
+      title: "`closeIssue()`",
+      mockFailure: () => vi.mocked(closeIssue).mockRejectedValue(mockedError)
+    },
+    {
+      title: "`tagPullRequestAndIssue()`",
+      mockFailure: () => vi.mocked(tagPullRequestAndIssue).mockRejectedValue(mockedError)
+    }
+  ])(
+    "should not post a fail comment if the publication succeeds, but $title fails",
+    async ({ mockFailure }) => {
+      mockFailure();
+      await expect(run(mockedCliOptions, mockedContextBase)).resolves.toBeUndefined();
+      expect(postFailComment).not.toHaveBeenCalled();
+      expect(mockedLogger.logError).toHaveBeenCalledWith(mockedErrorMessage);
+      expect(checkErrorType).toHaveBeenCalledWith(mockedError);
+    }
+  );
+  it("should keep handling the next references if handling one of them fails", async () => {
+    vi.mocked(postSuccessComment).mockRejectedValueOnce(mockedError);
+    await run(mockedCliOptions, mockedContextBase);
+    expect(postSuccessComment).toHaveBeenCalledTimes(mockedReferences.length);
+    expect(tagPullRequestAndIssue).toHaveBeenCalledTimes(1);
+    expect(tagPullRequestAndIssue).toHaveBeenCalledWith(mockedReferences[1], expect.any(Object));
+    expect(closeIssue).toHaveBeenCalledWith(2, expect.any(Object));
+  });
+  it("should post a fail comment on each reference and nothing else if the publication fails", async () => {
+    vi.mocked(publish).mockRejectedValueOnce(mockedError);
+    await expect(run(mockedCliOptions, mockedContextBase)).resolves.toBeUndefined();
+    expect(postFailComment).toHaveBeenCalledTimes(mockedReferences.length);
+    for (const reference of mockedReferences) {
+      expect(postFailComment).toHaveBeenCalledWith(reference, expect.any(Object));
+    }
+    expect(postSuccessComment).not.toHaveBeenCalled();
+    expect(closeIssue).not.toHaveBeenCalled();
+    expect(tagPullRequestAndIssue).not.toHaveBeenCalled();
+  });
+  it("should keep posting fail comments on the next references if posting one of them fails", async () => {
+    vi.mocked(publish).mockRejectedValueOnce(mockedError);
+    vi.mocked(postFailComment).mockRejectedValueOnce(mockedError);
+    await expect(run(mockedCliOptions, mockedContextBase)).resolves.toBeUndefined();
+    expect(postFailComment).toHaveBeenCalledTimes(mockedReferences.length);
+    expect(postFailComment).toHaveBeenLastCalledWith(mockedReferences[1], expect.any(Object));
+    expect(mockedLogger.logError).toHaveBeenCalledWith(mockedErrorMessage);
+  });
 });
