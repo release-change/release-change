@@ -1,5 +1,29 @@
 # release-change
 
+## 0.10.1
+
+### Patch changes
+
+- **npm:** disable publishing to NPM in app tool context ([`fffb04f`](https://github.com/release-change/release-change/commit/fffb04fafc477ab63bac8fa7dfe7f2f5fbbb72ad))
+- **npm:** enable provenance in CI context only ([`a699cde`](https://github.com/release-change/release-change/commit/a699cde72dcbb6beea04bc8da1d5918fe42fcef6))
+- **cli:** avoid posting fail comments if publishing succeeded ([`4be26ee`](https://github.com/release-change/release-change/commit/4be26eebaf035ad07a20f98cbab32cc61adf3b1b))
+- **git:** force dry-run mode if branch is not up to date ([`227cf27`](https://github.com/release-change/release-change/commit/227cf27ba838b422b9d36992aea245a3f72e0d29))
+- **git:** sort Git tags in lexicographical order and sort their versions using `@release-change/semver` ([`2b0f305`](https://github.com/release-change/release-change/commit/2b0f3058940d4587ba06420457859799b4e2c89b))
+- **git:** create Git tags without `v` for scoped packages in monorepo ([`ac553bd`](https://github.com/release-change/release-change/commit/ac553bd208bfb20a7a6f2967c02f07d4c248a6c8))
+- **npm:** remove injected NPM auth token even if the publishing failed ([`2debd02`](https://github.com/release-change/release-change/commit/2debd02cb52380c2a7ad0b2be36a0d8a576fb76a))
+- **npm:** remove NPM auth token from pnpm config after publishing ([`e2cb1c3`](https://github.com/release-change/release-change/commit/e2cb1c3cd803610f33800550ac8dc2e682b94c01))
+- **cli:** better parse CLI options ([`61a5f84`](https://github.com/release-change/release-change/commit/61a5f84e1b31261f384bd35a1e344d1d6e4fe629))
+- **shared:** better handle spawn failure ([`9491a0e`](https://github.com/release-change/release-change/commit/9491a0ece907632c5c4f8de9f0e9d49faa7465da))
+- **release:** rollback when lock file updates fail ([`81c06d6`](https://github.com/release-change/release-change/commit/81c06d6fc161b60daef2e53b5f2f10b22c583474))
+- **release:** check command result when updating lock file ([`6b27163`](https://github.com/release-change/release-change/commit/6b2716397a0f010f7f8fcda98f5358fe895b9c04))
+- **config:** check the repository URL points to supported Git host ([`c065ed3`](https://github.com/release-change/release-change/commit/c065ed3c1ca0d01a3e3c1eb7aff380f8b1d17a4e))
+- **config:** keep original Git host if not GitHub ([`d97c65d`](https://github.com/release-change/release-change/commit/d97c65d683c08008151a05b2304ec2d82ae4320f))
+- **cli:** fix JSON schema syntax and `prerelease` type in `patternProperties` and add `minProperties` to `releaseType` ([`a7ef371`](https://github.com/release-change/release-change/commit/a7ef371c264c5ec9aeab705a2d094c7c9b2b6594))
+
+---
+
+**Full changelog:** [`v0.10.0...v0.10.1`](https://github.com/release-change/release-change/compare/v0.10.0...v0.10.1)
+
 ## 0.10.0
 
 ### Minor changes
