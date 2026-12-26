@@ -1,5 +1,15 @@
 # @release-change/shared
 
+## 0.5.3
+
+### Patch changes
+
+- **shared:** better handle spawn failure ([`9491a0e`](https://github.com/release-change/release-change/commit/9491a0ece907632c5c4f8de9f0e9d49faa7465da))
+
+---
+
+**Full changelog:** [`@release-change/shared@v0.5.2...@release-change/shared@0.5.3`](https://github.com/release-change/release-change/compare/@release-change/shared@v0.5.2...@release-change/shared@0.5.3)
+
 ## 0.5.2
 
 ### Patch changes
