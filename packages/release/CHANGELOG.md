@@ -1,5 +1,30 @@
 # @release-change/release
 
+## 0.9.1
+
+### Patch changes
+
+- **git:** sort Git tags in lexicographical order and sort their versions using `@release-change/semver` ([`2b0f305`](https://github.com/release-change/release-change/commit/2b0f3058940d4587ba06420457859799b4e2c89b))
+- **git:** create Git tags without `v` for scoped packages in monorepo ([`ac553bd`](https://github.com/release-change/release-change/commit/ac553bd208bfb20a7a6f2967c02f07d4c248a6c8))
+- **release:** rollback when lock file updates fail ([`81c06d6`](https://github.com/release-change/release-change/commit/81c06d6fc161b60daef2e53b5f2f10b22c583474))
+- **release:** check command result when updating lock file ([`6b27163`](https://github.com/release-change/release-change/commit/6b2716397a0f010f7f8fcda98f5358fe895b9c04))
+
+### Dependencies updates
+
+- [@release-change/config@0.5.4](https://github.com/release-change/release-change/tree/@release-change/config@0.5.4/packages/config)
+- [@release-change/commit-analyser@0.5.5](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@0.5.5/packages/commit-analyser)
+- [@release-change/get-packages@0.5.5](https://github.com/release-change/release-change/tree/@release-change/get-packages@0.5.5/packages/get-packages)
+- [@release-change/git@0.7.3](https://github.com/release-change/release-change/tree/@release-change/git@0.7.3/packages/git)
+- [@release-change/github@0.8.1](https://github.com/release-change/release-change/tree/@release-change/github@0.8.1/packages/github)
+- [@release-change/logger@0.5.3](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.3/packages/logger)
+- [@release-change/npm@0.5.5](https://github.com/release-change/release-change/tree/@release-change/npm@0.5.5/packages/npm)
+- [@release-change/release-notes-generator@0.8.1](https://github.com/release-change/release-change/tree/@release-change/release-notes-generator@0.8.1/packages/release-notes-generator)
+- [@release-change/shared@0.5.3](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.3/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/release@v0.9.0...@release-change/release@0.9.1`](https://github.com/release-change/release-change/compare/@release-change/release@v0.9.0...@release-change/release@0.9.1)
+
 ## 0.9.0
 
 ### Minor changes
