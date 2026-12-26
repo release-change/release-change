@@ -1,6 +1,6 @@
 {
   "name": "@release-change/ci",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Get environment variables related to the CI",
   "keywords": [],
   "homepage": "https://github.com/release-change/release-change",
