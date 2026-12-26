@@ -24,6 +24,7 @@ export const checkPushPermissions = async (
         logger.logWarn(
           `The local branch ${branch} is behind the remote one; therefore, a new version will not be published.`
         );
+        context.config.dryRun = true;
       } else logger.logSuccess("Allowed to push to the Git repository.");
     }
   } catch (error) {
