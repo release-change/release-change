@@ -1,5 +1,21 @@
 # @release-change/config
 
+## 0.5.4
+
+### Patch changes
+
+- **config:** check the repository URL points to supported Git host ([`c065ed3`](https://github.com/release-change/release-change/commit/c065ed3c1ca0d01a3e3c1eb7aff380f8b1d17a4e))
+- **config:** keep original Git host if not GitHub ([`d97c65d`](https://github.com/release-change/release-change/commit/d97c65d683c08008151a05b2304ec2d82ae4320f))
+
+### Dependencies updates
+
+- [@release-change/logger@0.5.3](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.3/packages/logger)
+- [@release-change/shared@0.5.3](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.3/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/config@v0.5.3...@release-change/config@0.5.4`](https://github.com/release-change/release-change/compare/@release-change/config@v0.5.3...@release-change/config@0.5.4)
+
 ## 0.5.3
 
 ### Dependencies updates
