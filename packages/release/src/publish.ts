@@ -151,10 +151,24 @@ export const publish = async (context: Context): Promise<void> => {
           command?.match(/^POST \S+\/(pull|release)s$/) ||
           command?.startsWith(`POST ${GITHUB_GRAPHQL_API_ENDPOINT}`);
         if (shouldRollback) {
-          cancelCommitsSinceRef(commitRef, context);
+          try {
+            cancelCommitsSinceRef(commitRef, context);
+          } catch (rollbackError) {
+            logger.logError("Failed to cancel the commits during the rollback.");
+            logger.logError(checkErrorType(rollbackError));
+            addErrorToContext(rollbackError, context);
+          }
           if (branch && newBranch && newBranch !== branch) {
-            switchToBranch(branch, cwd);
-            deleteBranch(newBranch, context);
+            try {
+              switchToBranch(branch, cwd);
+              deleteBranch(newBranch, context);
+            } catch (rollbackError) {
+              logger.logError(
+                `Failed to switch back to ${branch} and delete the local branch ${newBranch} during the rollback.`
+              );
+              logger.logError(checkErrorType(rollbackError));
+              addErrorToContext(rollbackError, context);
+            }
             try {
               if (await isBranchOnRemoteRepository(newBranch, context)) {
                 await deleteBranchOnRemoteRepository(newBranch, context);
@@ -168,14 +182,22 @@ export const publish = async (context: Context): Promise<void> => {
             }
           }
           for (const newGitTag of newGitTags) {
-            removeTag(newGitTag, context);
+            try {
+              removeTag(newGitTag, context);
+            } catch (rollbackError) {
+              logger.logError(
+                `Failed to remove the local Git tag ${newGitTag} during the rollback.`
+              );
+              logger.logError(checkErrorType(rollbackError));
+              addErrorToContext(rollbackError, context);
+            }
             try {
               if (await isTagOnRemoteRepository(newGitTag, context)) {
                 await removeTagOnRemoteRepository(newGitTag, context);
               }
             } catch (rollbackError) {
               logger.logError(
-                `Failed to delete the remote Git tag ${newGitTag} during the rollback.`
+                `Failed to remove the remote Git tag ${newGitTag} during the rollback.`
               );
               logger.logError(checkErrorType(rollbackError));
               addErrorToContext(rollbackError, context);

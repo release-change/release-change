@@ -1,4 +1,4 @@
-import { addErrorToContext, setLogger } from "@release-change/logger";
+import { setLogger } from "@release-change/logger";
 import { formatDetailedError, runCommandSync } from "@release-change/shared";
 import { describe, expect, it, vi } from "vitest";
 
@@ -13,7 +13,7 @@ vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
   runCommandSync: vi.fn()
 }));
-vi.mock("@release-change/logger", () => ({ setLogger: vi.fn(), addErrorToContext: vi.fn() }));
+vi.mock("@release-change/logger", () => ({ setLogger: vi.fn() }));
 vi.mocked(setLogger).mockReturnValue(mockedLogger);
 
 it("should throw an error if the Git tag is empty", () => {
@@ -50,7 +50,6 @@ describe.each(mockedGitTags)("for Git tag %s", mockedGitTag => {
     });
     expect(() => removeTag(mockedGitTag, mockedContext)).toThrow(expectedError);
     expect(mockedLogger.logError).toHaveBeenCalledWith(`Failed to remove Git tag ${mockedGitTag}.`);
-    expect(addErrorToContext).toHaveBeenCalledWith(expectedError, mockedContext);
   });
   it("should run the `git tag` command", () => {
     const mockedCommand = vi

@@ -1,4 +1,4 @@
-import { addErrorToContext, setLogger } from "@release-change/logger";
+import { setLogger } from "@release-change/logger";
 import { formatDetailedError, runCommandSync } from "@release-change/shared";
 import { expect, it, vi } from "vitest";
 
@@ -12,7 +12,7 @@ vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
   runCommandSync: vi.fn()
 }));
-vi.mock("@release-change/logger", () => ({ setLogger: vi.fn(), addErrorToContext: vi.fn() }));
+vi.mock("@release-change/logger", () => ({ setLogger: vi.fn() }));
 vi.mocked(setLogger).mockReturnValue(mockedLogger);
 
 it("should throw an error if the branch name is empty", () => {
@@ -31,10 +31,10 @@ it("should throw an error if the branch name is empty", () => {
 it("should throw an error if the `git branch` command is run and fails", () => {
   const expectedOutput = "status: 128\n\nstdout: \n\nstderr: Some error message.";
   const expectedError = new Error(
-    "Failed to run the `git reset` command: The command failed with status 128.",
+    "Failed to run the `git branch` command: The command failed with status 128.",
     {
       cause: {
-        title: "Failed to run the `git reset` command",
+        title: "Failed to run the `git branch` command",
         message: "The command failed with status 128.",
         details: {
           output: expectedOutput,
@@ -50,7 +50,6 @@ it("should throw an error if the `git branch` command is run and fails", () => {
   expect(mockedLogger.logError).toHaveBeenCalledWith(
     `Failed to delete branch ${mockedReleaseBranch}.`
   );
-  expect(addErrorToContext).toHaveBeenCalledWith(expectedError, mockedContext);
 });
 it("should run the `git branch` command", () => {
   const mockedCommand = vi

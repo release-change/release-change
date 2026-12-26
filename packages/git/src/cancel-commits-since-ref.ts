@@ -1,6 +1,6 @@
 import type { Context } from "@release-change/shared";
 
-import { addErrorToContext, setLogger } from "@release-change/logger";
+import { setLogger } from "@release-change/logger";
 import { formatDetailedError, runCommandSync } from "@release-change/shared";
 
 /**
@@ -26,7 +26,6 @@ export const cancelCommitsSinceRef = (commitRef: string, context: Context): void
       logger.logInfo(`Commits since ${commitRef} cancelled.`);
     } catch (error) {
       logger.logError(`Failed to cancel the commits since ${commitRef}.`);
-      addErrorToContext(error, context);
       throw error;
     }
   } else {

@@ -636,6 +636,49 @@ describe.each(packageManagers)("for %s", packageManager => {
         expect(isTagOnRemoteRepository).toHaveBeenCalled();
         expect(removeTagOnRemoteRepository).toHaveBeenCalledTimes(context.nextRelease.length);
       });
+      it("should complete the rollback, add each error to the context once and rethrow the original error even if a local operation fails", async () => {
+        const mockedError = new Error(
+          "Failed to create the pull request: The command failed with status 128.",
+          {
+            cause: {
+              title: "Failed to create the pull request",
+              message: "The command failed with status 128.",
+              details: {
+                output: "GitHub API error",
+                command: "POST /repos/:owner/:repo/pulls"
+              }
+            }
+          }
+        );
+        const cancelCommitsError = new Error("Failed to run the `git reset` command");
+        const deleteBranchError = new Error("Failed to run the `git branch` command");
+        const removeTagError = new Error("Failed to run the `git tag` command");
+        vi.mocked(isDetailedError).mockReturnValue(true);
+        vi.mocked(createPullRequest).mockRejectedValue(mockedError);
+        vi.mocked(cancelCommitsSinceRef).mockImplementationOnce(() => {
+          throw cancelCommitsError;
+        });
+        vi.mocked(deleteBranch).mockImplementationOnce(() => {
+          throw deleteBranchError;
+        });
+        vi.mocked(removeTag).mockImplementationOnce(() => {
+          throw removeTagError;
+        });
+        await expect(publish(context)).rejects.toThrow(mockedError);
+        expect(switchToBranch).toHaveBeenCalled();
+        expect(isBranchOnRemoteRepository).toHaveBeenCalledWith(mockedReleaseBranch, context);
+        expect(deleteBranchOnRemoteRepository).toHaveBeenCalledWith(mockedReleaseBranch, context);
+        expect(removeTag).toHaveBeenCalledTimes(context.nextRelease.length);
+        expect(removeTagOnRemoteRepository).toHaveBeenCalledTimes(context.nextRelease.length);
+        expect(mockedLogger.logError).toHaveBeenCalledWith(
+          "Failed to cancel the commits during the rollback."
+        );
+        expect(addErrorToContext).toHaveBeenCalledWith(mockedError, context);
+        expect(addErrorToContext).toHaveBeenCalledWith(cancelCommitsError, context);
+        expect(addErrorToContext).toHaveBeenCalledWith(deleteBranchError, context);
+        expect(addErrorToContext).toHaveBeenCalledWith(removeTagError, context);
+        expect(addErrorToContext).toHaveBeenCalledTimes(4);
+      });
       it("should not rollback when error is not from lock file update, `git add`, `git commit`, `git push`, repository merge options request, pull request creation or release notes creation", async () => {
         vi.mocked(updatePackageVersion).mockImplementation(() => {
           throw new Error("Package manifest update failed");

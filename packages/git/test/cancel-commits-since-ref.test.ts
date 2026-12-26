@@ -1,4 +1,4 @@
-import { addErrorToContext, setLogger } from "@release-change/logger";
+import { setLogger } from "@release-change/logger";
 import { formatDetailedError, runCommandSync } from "@release-change/shared";
 import { expect, it, vi } from "vitest";
 
@@ -11,10 +11,9 @@ const mockedCommitRef = "0123456789abcdefg";
 
 vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
-  formatOutputFromCommandResult: vi.fn(),
   runCommandSync: vi.fn()
 }));
-vi.mock("@release-change/logger", () => ({ setLogger: vi.fn(), addErrorToContext: vi.fn() }));
+vi.mock("@release-change/logger", () => ({ setLogger: vi.fn() }));
 vi.mocked(setLogger).mockReturnValue(mockedLogger);
 
 it("should throw an error if the commit ref is empty", () => {
@@ -55,7 +54,6 @@ it("should throw an error if the `git reset --hard` command is run and fails", (
   expect(mockedLogger.logError).toHaveBeenCalledWith(
     `Failed to cancel the commits since ${mockedCommitRef}.`
   );
-  expect(addErrorToContext).toHaveBeenCalledWith(expectedError, mockedContext);
 });
 it("should run the `git reset --hard` command", () => {
   const mockedCommand = vi
