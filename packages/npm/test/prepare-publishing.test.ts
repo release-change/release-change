@@ -81,6 +81,15 @@ describe.each(mockedNextReleases)("for package $name and version $version", next
       })
     ).rejects.toThrow(expectedError);
   });
+  it("should log a warning if the package cannot be published to NPM because of an app tool context", async () => {
+    vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(packageManifestContent));
+    await expect(
+      preparePublishing(nextRelease, { ...mockedContext, isAppTool: true })
+    ).resolves.toBe(null);
+    expect(mockedLogger.logWarn).toHaveBeenCalledWith(
+      `The publishing to NPM is not supported when running from an app tool such as a GitHub App; therefore, the release for ${nextRelease.name || "root"} package will not be published.`
+    );
+  });
   it("should log a warning if the package cannot be published to NPM because `npmPublish` is set to `false`", async () => {
     vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(packageManifestContent));
     await expect(preparePublishing(nextRelease, mockedContextWithNoNpmPublish)).resolves.toBe(null);
