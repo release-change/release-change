@@ -1,5 +1,24 @@
 # @release-change/release-notes-generator
 
+## 0.8.1
+
+### Patch changes
+
+- **git:** create Git tags without `v` for scoped packages in monorepo ([`ac553bd`](https://github.com/release-change/release-change/commit/ac553bd208bfb20a7a6f2967c02f07d4c248a6c8))
+
+### Dependencies updates
+
+- [@release-change/ci@0.5.4](https://github.com/release-change/release-change/tree/@release-change/ci@0.5.4/packages/ci)
+- [@release-change/commit-analyser@0.5.5](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@0.5.5/packages/commit-analyser)
+- [@release-change/get-packages@0.5.5](https://github.com/release-change/release-change/tree/@release-change/get-packages@0.5.5/packages/get-packages)
+- [@release-change/github@0.8.1](https://github.com/release-change/release-change/tree/@release-change/github@0.8.1/packages/github)
+- [@release-change/logger@0.5.3](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.3/packages/logger)
+- [@release-change/shared@0.5.3](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.3/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/release-notes-generator@v0.8.0...@release-change/release-notes-generator@0.8.1`](https://github.com/release-change/release-change/compare/@release-change/release-notes-generator@v0.8.0...@release-change/release-notes-generator@0.8.1)
+
 ## 0.8.0
 
 ### Minor changes
