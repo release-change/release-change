@@ -1,5 +1,23 @@
 # @release-change/git
 
+## 0.7.3
+
+### Patch changes
+
+- **git:** force dry-run mode if branch is not up to date ([`227cf27`](https://github.com/release-change/release-change/commit/227cf27ba838b422b9d36992aea245a3f72e0d29))
+- **git:** sort Git tags in lexicographical order and sort their versions using `@release-change/semver` ([`2b0f305`](https://github.com/release-change/release-change/commit/2b0f3058940d4587ba06420457859799b4e2c89b))
+- **git:** create Git tags without `v` for scoped packages in monorepo ([`ac553bd`](https://github.com/release-change/release-change/commit/ac553bd208bfb20a7a6f2967c02f07d4c248a6c8))
+
+### Dependencies updates
+
+- [@release-change/commit-analyser@0.5.5](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@0.5.5/packages/commit-analyser)
+- [@release-change/logger@0.5.3](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.3/packages/logger)
+- [@release-change/shared@0.5.3](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.3/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/git@v0.7.2...@release-change/git@0.7.3`](https://github.com/release-change/release-change/compare/@release-change/git@v0.7.2...@release-change/git@0.7.3)
+
 ## 0.7.2
 
 ### Dependencies updates
