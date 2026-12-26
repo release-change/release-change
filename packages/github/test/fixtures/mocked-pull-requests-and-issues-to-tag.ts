@@ -155,7 +155,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.1.0"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.1.0"]
     },
     nextRelease: [
       {
@@ -167,7 +167,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/@",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.1.0",
+        gitTag: "@monorepo/a@1.1.0",
         version: "1.1.0"
       }
     ],
@@ -179,7 +179,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.1.0"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.1.0"]
     },
     nextRelease: [
       {
@@ -191,7 +191,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/@",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.1.0",
+        gitTag: "@monorepo/a@1.1.0",
         version: "1.1.0"
       }
     ],
@@ -203,7 +203,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.0.0-alpha.1", "@monorepo/a@v1.0.0-alpha.1"]
+      gitTags: ["v1.0.0-alpha.1", "@monorepo/a@1.0.0-alpha.1"]
     },
     nextRelease: [
       {
@@ -216,7 +216,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-alpha.1",
+        gitTag: "@monorepo/a@1.0.0-alpha.1",
         version: "1.0.0-alpha.1",
         npmTag: "alpha"
       }
@@ -229,7 +229,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.0.0-alpha.1", "@monorepo/a@v1.0.0-alpha.1"]
+      gitTags: ["v1.0.0-alpha.1", "@monorepo/a@1.0.0-alpha.1"]
     },
     nextRelease: [
       {
@@ -242,7 +242,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-alpha.1",
+        gitTag: "@monorepo/a@1.0.0-alpha.1",
         version: "1.0.0-alpha.1",
         npmTag: "alpha"
       }
@@ -255,7 +255,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.0.0-beta.1", "@monorepo/a@v1.0.0-beta.1"]
+      gitTags: ["v1.0.0-beta.1", "@monorepo/a@1.0.0-beta.1"]
     },
     nextRelease: [
       {
@@ -268,7 +268,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-beta.1",
+        gitTag: "@monorepo/a@1.0.0-beta.1",
         version: "1.0.0-beta.1",
         npmTag: "beta"
       }
@@ -281,7 +281,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.0.0-beta.1", "@monorepo/a@v1.0.0-beta.1"]
+      gitTags: ["v1.0.0-beta.1", "@monorepo/a@1.0.0-beta.1"]
     },
     nextRelease: [
       {
@@ -294,7 +294,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-beta.1",
+        gitTag: "@monorepo/a@1.0.0-beta.1",
         version: "1.0.0-beta.1",
         npmTag: "beta"
       }
@@ -307,7 +307,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.0.0-rc.1", "@monorepo/a@v1.0.0-rc.1"]
+      gitTags: ["v1.0.0-rc.1", "@monorepo/a@1.0.0-rc.1"]
     },
     nextRelease: [
       {
@@ -320,7 +320,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-rc.1",
+        gitTag: "@monorepo/a@1.0.0-rc.1",
         version: "1.0.0-rc.1",
         npmTag: "next"
       }
@@ -333,7 +333,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.0.0-rc.1", "@monorepo/a@v1.0.0-rc.1"]
+      gitTags: ["v1.0.0-rc.1", "@monorepo/a@1.0.0-rc.1"]
     },
     nextRelease: [
       {
@@ -346,7 +346,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-rc.1",
+        gitTag: "@monorepo/a@1.0.0-rc.1",
         version: "1.0.0-rc.1",
         npmTag: "next"
       }
@@ -359,7 +359,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.0.0-alpha.1"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.0.0-alpha.1"]
     },
     nextRelease: [
       {
@@ -371,7 +371,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-alpha.1",
+        gitTag: "@monorepo/a@1.0.0-alpha.1",
         version: "1.0.0-alpha.1",
         npmTag: "alpha"
       }
@@ -384,7 +384,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.0.0-alpha.1"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.0.0-alpha.1"]
     },
     nextRelease: [
       {
@@ -396,7 +396,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-alpha.1",
+        gitTag: "@monorepo/a@1.0.0-alpha.1",
         version: "1.0.0-alpha.1",
         npmTag: "alpha"
       }
@@ -409,7 +409,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.0.0-beta.1"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.0.0-beta.1"]
     },
     nextRelease: [
       {
@@ -421,7 +421,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-beta.1",
+        gitTag: "@monorepo/a@1.0.0-beta.1",
         version: "1.0.0-beta.1",
         npmTag: "beta"
       }
@@ -434,7 +434,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.0.0-beta.1"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.0.0-beta.1"]
     },
     nextRelease: [
       {
@@ -446,7 +446,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-beta.1",
+        gitTag: "@monorepo/a@1.0.0-beta.1",
         version: "1.0.0-beta.1",
         npmTag: "beta"
       }
@@ -459,7 +459,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.0.0-rc.1"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.0.0-rc.1"]
     },
     nextRelease: [
       {
@@ -471,7 +471,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-rc.1",
+        gitTag: "@monorepo/a@1.0.0-rc.1",
         version: "1.0.0-rc.1",
         npmTag: "next"
       }
@@ -484,7 +484,7 @@ export const mockedPullRequestsAndIssuesToTag = [
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.0.0-rc.1"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.0.0-rc.1"]
     },
     nextRelease: [
       {
@@ -496,7 +496,7 @@ export const mockedPullRequestsAndIssuesToTag = [
       {
         name: "@monorepo/a",
         pathname: "packages/a",
-        gitTag: "@monorepo/a@v1.0.0-rc.1",
+        gitTag: "@monorepo/a@1.0.0-rc.1",
         version: "1.0.0-rc.1",
         npmTag: "next"
       }

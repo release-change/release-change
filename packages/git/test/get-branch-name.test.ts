@@ -1,5 +1,5 @@
 import { runCommandSync } from "@release-change/shared";
-import { afterEach, assert, expect, it, vi } from "vitest";
+import { assert, expect, it, vi } from "vitest";
 
 import { getBranchName } from "../src/index.js";
 import { mockedContext } from "./fixtures/mocked-context.js";
@@ -12,10 +12,6 @@ const gitShowCommandArgs = ["show", "-s", "--pretty=%d", "HEAD"];
 vi.mock("@release-change/shared", () => ({
   runCommandSync: vi.fn()
 }));
-
-afterEach(() => {
-  vi.clearAllMocks();
-});
 
 it("should throw an error if the Git command fails", () => {
   const mockedError = new Error(

@@ -20,7 +20,7 @@ import {
   setCommitterName,
   tagPullRequestAndIssue
 } from "@release-change/github";
-import { addErrorToContext, checkErrorType, setLogger } from "@release-change/logger";
+import { checkErrorType, setLogger } from "@release-change/logger";
 import { publish, setLastRelease, setNextRelease } from "@release-change/release";
 import { WORKSPACE_NAME } from "@release-change/shared";
 
@@ -80,22 +80,30 @@ export const run = async (cliOptions: CliOptions, contextBase: ContextBase): Pro
       } else {
         await getRelatedPullRequestsAndIssues(commits, context);
         const { references } = context;
+        let isPublished = false;
         try {
           await publish(context);
+          isPublished = true;
+        } catch {
           if (references) {
             for (const reference of references) {
-              const { number, isPullRequest } = reference;
+              try {
+                await postFailComment(reference, context);
+              } catch (error) {
+                logger.logError(checkErrorType(error));
+              }
+            }
+          }
+        }
+        if (isPublished && references) {
+          for (const reference of references) {
+            const { number, isPullRequest } = reference;
+            try {
               await postSuccessComment(reference, context);
               if (!isPullRequest) await closeIssue(number, context);
               await tagPullRequestAndIssue(reference, context);
-            }
-          }
-        } catch (error) {
-          logger.logError(checkErrorType(error));
-          addErrorToContext(error, context);
-          if (references) {
-            for (const reference of references) {
-              await postFailComment(reference, context);
+            } catch (error) {
+              logger.logError(checkErrorType(error));
             }
           }
         }

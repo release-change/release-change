@@ -14,7 +14,7 @@ import {
 
 import { getLockFilePath } from "./get-lock-file-path.js";
 
-import { ARGS } from "./constants.js";
+import { INSTALL_WITH_LOCK_FILE_ARGS } from "./constants.js";
 
 /**
  * Updates the lock file.
@@ -31,10 +31,11 @@ export const updateLockFile = async (
   const { debug } = config;
   const { pathname } = packageNextRelease;
   const logger = setLogger(debug);
+  logger.setScope("release");
   if (debug) logger.setDebugScope("release:update-lock-file");
-  if (packageManager && Object.hasOwn(ARGS, packageManager)) {
+  if (packageManager && Object.hasOwn(INSTALL_WITH_LOCK_FILE_ARGS, packageManager)) {
     const lockFile = getLockFilePath(cwd, pathname, packageManager);
-    const args = ARGS[packageManager];
+    const args = INSTALL_WITH_LOCK_FILE_ARGS[packageManager];
     if (fs.existsSync(lockFile)) {
       const commandResult = await runCommand(packageManager, args, { cwd });
       if (debug) {
@@ -43,10 +44,15 @@ export const updateLockFile = async (
       }
     }
   } else {
-    const args = ["restore", path.join(cwd, pathname, "package.json")];
-    runCommandSync("git", args);
-    if (debug) logger.logDebug(`Command run: git ${args.join(" ")}`);
-    process.exitCode = 1;
+    try {
+      const args = ["restore", path.join(cwd, pathname, "package.json")];
+      runCommandSync("git", args);
+      if (debug) logger.logDebug(`Command run: git ${args.join(" ")}`);
+      process.exitCode = 1;
+    } catch (error) {
+      logger.logError("Failed to restore the package manifest file.");
+      throw error;
+    }
     throw formatDetailedError({
       title: "Failed to update the lock file",
       message:

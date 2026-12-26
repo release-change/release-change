@@ -2,7 +2,7 @@ import type { Config } from "@release-change/shared";
 
 import { DEFAULT_CONFIG } from "@release-change/config";
 import { setLogger } from "@release-change/logger";
-import { afterEach, expect, it, vi } from "vitest";
+import { expect, it, vi } from "vitest";
 
 import { isUsableEnvironment } from "../src/index.js";
 import { mockedLogger } from "./fixtures/mocked-logger.js";
@@ -63,10 +63,6 @@ vi.mock("@release-change/logger", () => ({
   setLogger: vi.fn()
 }));
 vi.mocked(setLogger).mockReturnValue(mockedLogger);
-
-afterEach(() => {
-  vi.clearAllMocks();
-});
 
 it("should run in dry-run mode if no app environment nor CI environment are enabled", () => {
   expect(isUsableEnvironment(mockedContextWithNoAppNoCi)).toBe(true);

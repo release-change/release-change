@@ -2739,11 +2739,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.0.0",
+      gitTag: "@monorepo/a@1.0.0",
       version: "1.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.0.0",
+      tagName: "@monorepo/a@1.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -2767,7 +2767,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0",
+        gitTag: "@monorepo/c@1.0.0",
         version: "1.0.0"
       }
     ],
@@ -2780,11 +2780,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.0.0",
+      gitTag: "@monorepo/a@1.0.0",
       version: "1.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.0.0",
+      tagName: "@monorepo/a@1.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -2798,7 +2798,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
         ]
       }
     }
@@ -2811,17 +2811,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0",
+      gitTag: "@monorepo/a@2.0.0",
       version: "2.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0",
+      tagName: "@monorepo/a@2.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -2835,7 +2835,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v2.0.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@2.0.0)"
       }
     }
   },
@@ -2847,24 +2847,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0",
+        gitTag: "@monorepo/c@1.0.0",
         version: "1.0.0"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0",
+      gitTag: "@monorepo/a@2.0.0",
       version: "2.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0",
+      tagName: "@monorepo/a@2.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -2878,10 +2878,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v2.0.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@2.0.0)"
       }
     }
   },
@@ -2893,17 +2893,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-alpha.1",
+      gitTag: "@monorepo/a@1.2.0-alpha.1",
       version: "1.2.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0",
+      gitTag: "@monorepo/a@2.0.0",
       version: "2.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0",
+      tagName: "@monorepo/a@2.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -2917,7 +2917,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-alpha.1...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-alpha.1...@monorepo/a@v2.0.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-alpha.1...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-alpha.1...@monorepo/a@2.0.0)"
       }
     }
   },
@@ -2929,24 +2929,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0",
+        gitTag: "@monorepo/c@1.0.0",
         version: "1.0.0"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-alpha.1",
+      gitTag: "@monorepo/a@1.2.0-alpha.1",
       version: "1.2.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0",
+      gitTag: "@monorepo/a@2.0.0",
       version: "2.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0",
+      tagName: "@monorepo/a@2.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -2960,10 +2960,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-alpha.1...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-alpha.1...@monorepo/a@v2.0.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-alpha.1...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-alpha.1...@monorepo/a@2.0.0)"
       }
     }
   },
@@ -2975,17 +2975,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-beta.1",
+      gitTag: "@monorepo/a@1.2.0-beta.1",
       version: "1.2.0-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0",
+      gitTag: "@monorepo/a@2.0.0",
       version: "2.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0",
+      tagName: "@monorepo/a@2.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -2999,7 +2999,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-beta.1...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-beta.1...@monorepo/a@v2.0.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-beta.1...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-beta.1...@monorepo/a@2.0.0)"
       }
     }
   },
@@ -3011,24 +3011,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0",
+        gitTag: "@monorepo/c@1.0.0",
         version: "1.0.0"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-beta.1",
+      gitTag: "@monorepo/a@1.2.0-beta.1",
       version: "1.2.0-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0",
+      gitTag: "@monorepo/a@2.0.0",
       version: "2.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0",
+      tagName: "@monorepo/a@2.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3042,10 +3042,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-beta.1...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-beta.1...@monorepo/a@v2.0.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-beta.1...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-beta.1...@monorepo/a@2.0.0)"
       }
     }
   },
@@ -3057,17 +3057,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-rc.1",
+      gitTag: "@monorepo/a@1.2.0-rc.1",
       version: "1.2.0-rc.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0",
+      gitTag: "@monorepo/a@2.0.0",
       version: "2.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0",
+      tagName: "@monorepo/a@2.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3081,7 +3081,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-rc.1...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-rc.1...@monorepo/a@v2.0.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-rc.1...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-rc.1...@monorepo/a@2.0.0)"
       }
     }
   },
@@ -3093,24 +3093,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0",
+        gitTag: "@monorepo/c@1.0.0",
         version: "1.0.0"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-rc.1",
+      gitTag: "@monorepo/a@1.2.0-rc.1",
       version: "1.2.0-rc.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0",
+      gitTag: "@monorepo/a@2.0.0",
       version: "2.0.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0",
+      tagName: "@monorepo/a@2.0.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3124,10 +3124,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+          "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-rc.1...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-rc.1...@monorepo/a@v2.0.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-rc.1...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-rc.1...@monorepo/a@2.0.0)"
       }
     }
   },
@@ -3145,11 +3145,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.1.0",
+      gitTag: "@monorepo/a@0.1.0",
       version: "0.1.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.1.0",
+      tagName: "@monorepo/a@0.1.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3170,7 +3170,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0",
+        gitTag: "@monorepo/c@1.1.0",
         version: "1.1.0"
       }
     ],
@@ -3183,11 +3183,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.1.0",
+      gitTag: "@monorepo/a@0.1.0",
       version: "0.1.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.1.0",
+      tagName: "@monorepo/a@0.1.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3198,7 +3198,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)"
+          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)"
         ]
       }
     }
@@ -3211,17 +3211,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0",
+      gitTag: "@monorepo/a@1.3.0",
       version: "1.3.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0",
+      tagName: "@monorepo/a@1.3.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3232,7 +3232,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.3.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.3.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.3.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.3.0)"
       }
     }
   },
@@ -3244,24 +3244,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0",
+        gitTag: "@monorepo/c@1.1.0",
         version: "1.1.0"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0",
+      gitTag: "@monorepo/a@1.3.0",
       version: "1.3.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0",
+      tagName: "@monorepo/a@1.3.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3272,10 +3272,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)"
+          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.3.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.3.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.3.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.3.0)"
       }
     }
   },
@@ -3287,17 +3287,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-alpha.1",
+      gitTag: "@monorepo/a@1.2.0-alpha.1",
       version: "1.2.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.0",
+      tagName: "@monorepo/a@1.2.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3308,7 +3308,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-alpha.1...@monorepo/a@v1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-alpha.1...@monorepo/a@v1.2.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-alpha.1...@monorepo/a@1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-alpha.1...@monorepo/a@1.2.0)"
       }
     }
   },
@@ -3320,24 +3320,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0",
+        gitTag: "@monorepo/c@1.1.0",
         version: "1.1.0"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-alpha.1",
+      gitTag: "@monorepo/a@1.2.0-alpha.1",
       version: "1.2.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.0",
+      tagName: "@monorepo/a@1.2.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3348,10 +3348,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)"
+          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-alpha.1...@monorepo/a@v1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-alpha.1...@monorepo/a@v1.2.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-alpha.1...@monorepo/a@1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-alpha.1...@monorepo/a@1.2.0)"
       }
     }
   },
@@ -3363,17 +3363,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-beta.1",
+      gitTag: "@monorepo/a@1.2.0-beta.1",
       version: "1.2.0-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.0",
+      tagName: "@monorepo/a@1.2.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3384,7 +3384,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-beta.1...@monorepo/a@v1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-beta.1...@monorepo/a@v1.2.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-beta.1...@monorepo/a@1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-beta.1...@monorepo/a@1.2.0)"
       }
     }
   },
@@ -3396,24 +3396,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0",
+        gitTag: "@monorepo/c@1.1.0",
         version: "1.1.0"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-beta.1",
+      gitTag: "@monorepo/a@1.2.0-beta.1",
       version: "1.2.0-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.0",
+      tagName: "@monorepo/a@1.2.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3424,10 +3424,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)"
+          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-beta.1...@monorepo/a@v1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-beta.1...@monorepo/a@v1.2.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-beta.1...@monorepo/a@1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-beta.1...@monorepo/a@1.2.0)"
       }
     }
   },
@@ -3439,17 +3439,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-rc.1",
+      gitTag: "@monorepo/a@1.2.0-rc.1",
       version: "1.2.0-rc.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.0",
+      tagName: "@monorepo/a@1.2.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3460,7 +3460,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-rc.1...@monorepo/a@v1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-rc.1...@monorepo/a@v1.2.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-rc.1...@monorepo/a@1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-rc.1...@monorepo/a@1.2.0)"
       }
     }
   },
@@ -3472,24 +3472,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0",
+        gitTag: "@monorepo/c@1.1.0",
         version: "1.1.0"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0-rc.1",
+      gitTag: "@monorepo/a@1.2.0-rc.1",
       version: "1.2.0-rc.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.0",
+      tagName: "@monorepo/a@1.2.0",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3500,10 +3500,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)"
+          "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0-rc.1...@monorepo/a@v1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0-rc.1...@monorepo/a@v1.2.0)"
+          "**Full changelog:** [`@monorepo/a@1.2.0-rc.1...@monorepo/a@1.2.0`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0-rc.1...@monorepo/a@1.2.0)"
       }
     }
   },
@@ -3521,11 +3521,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.0.1",
+      gitTag: "@monorepo/a@0.0.1",
       version: "0.0.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.0.1",
+      tagName: "@monorepo/a@0.0.1",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3543,7 +3543,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1",
+        gitTag: "@monorepo/c@1.0.1",
         version: "1.0.1"
       }
     ],
@@ -3556,11 +3556,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.0.1",
+      gitTag: "@monorepo/a@0.0.1",
       version: "0.0.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.0.1",
+      tagName: "@monorepo/a@0.0.1",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3568,7 +3568,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)"
+          "[@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)"
         ]
       }
     }
@@ -3581,17 +3581,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1",
+      gitTag: "@monorepo/a@1.2.1",
       version: "1.2.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1",
+      tagName: "@monorepo/a@1.2.1",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3599,7 +3599,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.2.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.2.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.2.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.2.1)"
       }
     }
   },
@@ -3611,24 +3611,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1",
+        gitTag: "@monorepo/c@1.0.1",
         version: "1.0.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1",
+      gitTag: "@monorepo/a@1.2.1",
       version: "1.2.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1",
+      tagName: "@monorepo/a@1.2.1",
       target: "main",
       isPrerelease: false,
       body: {
@@ -3636,10 +3636,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)"
+          "[@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.2.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.2.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.2.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.2.1)"
       }
     }
   },
@@ -3657,11 +3657,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.0.0-alpha.1",
+      gitTag: "@monorepo/a@1.0.0-alpha.1",
       version: "1.0.0-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.0.0-alpha.1",
+      tagName: "@monorepo/a@1.0.0-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -3685,7 +3685,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0-alpha.1",
+        gitTag: "@monorepo/c@1.0.0-alpha.1",
         version: "1.0.0-alpha.1"
       }
     ],
@@ -3698,11 +3698,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.0.0-alpha.1",
+      gitTag: "@monorepo/a@1.0.0-alpha.1",
       version: "1.0.0-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.0.0-alpha.1",
+      tagName: "@monorepo/a@1.0.0-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -3716,7 +3716,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0-alpha.1/packages/c)"
+          "[@monorepo/c@1.0.0-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0-alpha.1/packages/c)"
         ]
       }
     }
@@ -3729,17 +3729,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-alpha.1",
+      gitTag: "@monorepo/a@2.0.0-alpha.1",
       version: "2.0.0-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-alpha.1",
+      tagName: "@monorepo/a@2.0.0-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -3753,7 +3753,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-alpha.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@2.0.0-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@2.0.0-alpha.1)"
       }
     }
   },
@@ -3765,24 +3765,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0-alpha.1",
+        gitTag: "@monorepo/c@1.0.0-alpha.1",
         version: "1.0.0-alpha.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-alpha.1",
+      gitTag: "@monorepo/a@2.0.0-alpha.1",
       version: "2.0.0-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-alpha.1",
+      tagName: "@monorepo/a@2.0.0-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -3796,10 +3796,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0-alpha.1/packages/c)"
+          "[@monorepo/c@1.0.0-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0-alpha.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-alpha.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@2.0.0-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@2.0.0-alpha.1)"
       }
     }
   },
@@ -3817,11 +3817,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.1.0-alpha.1",
+      gitTag: "@monorepo/a@0.1.0-alpha.1",
       version: "0.1.0-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.1.0-alpha.1",
+      tagName: "@monorepo/a@0.1.0-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -3842,7 +3842,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0-alpha.1",
+        gitTag: "@monorepo/c@1.1.0-alpha.1",
         version: "1.1.0-alpha.1"
       }
     ],
@@ -3855,11 +3855,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.1.0-alpha.1",
+      gitTag: "@monorepo/a@0.1.0-alpha.1",
       version: "0.1.0-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.1.0-alpha.1",
+      tagName: "@monorepo/a@0.1.0-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -3870,7 +3870,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0-alpha.1/packages/c)"
+          "[@monorepo/c@1.1.0-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0-alpha.1/packages/c)"
         ]
       }
     }
@@ -3883,17 +3883,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-alpha.1",
+      gitTag: "@monorepo/a@1.3.0-alpha.1",
       version: "1.3.0-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-alpha.1",
+      tagName: "@monorepo/a@1.3.0-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -3904,7 +3904,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-alpha.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.3.0-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.3.0-alpha.1)"
       }
     }
   },
@@ -3916,24 +3916,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0-alpha.1",
+        gitTag: "@monorepo/c@1.1.0-alpha.1",
         version: "1.1.0-alpha.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-alpha.1",
+      gitTag: "@monorepo/a@1.3.0-alpha.1",
       version: "1.3.0-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-alpha.1",
+      tagName: "@monorepo/a@1.3.0-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -3944,10 +3944,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0-alpha.1/packages/c)"
+          "[@monorepo/c@1.1.0-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0-alpha.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-alpha.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.3.0-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.3.0-alpha.1)"
       }
     }
   },
@@ -3965,11 +3965,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.0.1-alpha.1",
+      gitTag: "@monorepo/a@0.0.1-alpha.1",
       version: "0.0.1-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.0.1-alpha.1",
+      tagName: "@monorepo/a@0.0.1-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -3987,7 +3987,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1-alpha.1",
+        gitTag: "@monorepo/c@1.0.1-alpha.1",
         version: "1.0.1-alpha.1"
       }
     ],
@@ -4000,11 +4000,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.0.1-alpha.1",
+      gitTag: "@monorepo/a@0.0.1-alpha.1",
       version: "0.0.1-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.0.1-alpha.1",
+      tagName: "@monorepo/a@0.0.1-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -4012,7 +4012,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1-alpha.1/packages/c)"
+          "[@monorepo/c@1.0.1-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1-alpha.1/packages/c)"
         ]
       }
     }
@@ -4025,17 +4025,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-alpha.1",
+      gitTag: "@monorepo/a@1.2.1-alpha.1",
       version: "1.2.1-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-alpha.1",
+      tagName: "@monorepo/a@1.2.1-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -4043,7 +4043,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-alpha.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.2.1-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.2.1-alpha.1)"
       }
     }
   },
@@ -4055,24 +4055,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1-alpha.1",
+        gitTag: "@monorepo/c@1.0.1-alpha.1",
         version: "1.0.1-alpha.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-alpha.1",
+      gitTag: "@monorepo/a@1.2.1-alpha.1",
       version: "1.2.1-alpha.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-alpha.1",
+      tagName: "@monorepo/a@1.2.1-alpha.1",
       target: "alpha",
       isPrerelease: true,
       body: {
@@ -4080,10 +4080,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1-alpha.1/packages/c)"
+          "[@monorepo/c@1.0.1-alpha.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1-alpha.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-alpha.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.2.1-alpha.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.2.1-alpha.1)"
       }
     }
   },
@@ -4101,11 +4101,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.0.0-beta.1",
+      gitTag: "@monorepo/a@1.0.0-beta.1",
       version: "1.0.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.0.0-beta.1",
+      tagName: "@monorepo/a@1.0.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4129,7 +4129,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0-beta.1",
+        gitTag: "@monorepo/c@1.0.0-beta.1",
         version: "1.0.0-beta.1"
       }
     ],
@@ -4142,11 +4142,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.0.0-beta.1",
+      gitTag: "@monorepo/a@1.0.0-beta.1",
       version: "1.0.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.0.0-beta.1",
+      tagName: "@monorepo/a@1.0.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4160,7 +4160,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0-beta.1/packages/c)"
+          "[@monorepo/c@1.0.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0-beta.1/packages/c)"
         ]
       }
     }
@@ -4173,17 +4173,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-beta.1",
+      gitTag: "@monorepo/a@2.0.0-beta.1",
       version: "2.0.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-beta.1",
+      tagName: "@monorepo/a@2.0.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4197,7 +4197,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@2.0.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@2.0.0-beta.1)"
       }
     }
   },
@@ -4209,24 +4209,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0-beta.1",
+        gitTag: "@monorepo/c@1.0.0-beta.1",
         version: "1.0.0-beta.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-beta.1",
+      gitTag: "@monorepo/a@2.0.0-beta.1",
       version: "2.0.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-beta.1",
+      tagName: "@monorepo/a@2.0.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4240,10 +4240,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0-beta.1/packages/c)"
+          "[@monorepo/c@1.0.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0-beta.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@2.0.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@2.0.0-beta.1)"
       }
     }
   },
@@ -4255,17 +4255,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-alpha.1",
+      gitTag: "@monorepo/a@2.0.0-alpha.1",
       version: "2.0.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-beta.1",
+      gitTag: "@monorepo/a@2.0.0-beta.1",
       version: "2.0.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-beta.1",
+      tagName: "@monorepo/a@2.0.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4279,7 +4279,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v2.0.0-alpha.1...@monorepo/a@v2.0.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v2.0.0-alpha.1...@monorepo/a@v2.0.0-beta.1)"
+          "**Full changelog:** [`@monorepo/a@2.0.0-alpha.1...@monorepo/a@2.0.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@2.0.0-alpha.1...@monorepo/a@2.0.0-beta.1)"
       }
     }
   },
@@ -4291,24 +4291,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0-beta.1",
+        gitTag: "@monorepo/c@1.0.0-beta.1",
         version: "1.0.0-beta.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-alpha.1",
+      gitTag: "@monorepo/a@2.0.0-alpha.1",
       version: "2.0.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-beta.1",
+      gitTag: "@monorepo/a@2.0.0-beta.1",
       version: "2.0.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-beta.1",
+      tagName: "@monorepo/a@2.0.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4322,10 +4322,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0-beta.1/packages/c)"
+          "[@monorepo/c@1.0.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0-beta.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v2.0.0-alpha.1...@monorepo/a@v2.0.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v2.0.0-alpha.1...@monorepo/a@v2.0.0-beta.1)"
+          "**Full changelog:** [`@monorepo/a@2.0.0-alpha.1...@monorepo/a@2.0.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@2.0.0-alpha.1...@monorepo/a@2.0.0-beta.1)"
       }
     }
   },
@@ -4343,11 +4343,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.1.0-beta.1",
+      gitTag: "@monorepo/a@0.1.0-beta.1",
       version: "0.1.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.1.0-beta.1",
+      tagName: "@monorepo/a@0.1.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4368,7 +4368,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0-beta.1",
+        gitTag: "@monorepo/c@1.1.0-beta.1",
         version: "1.1.0-beta.1"
       }
     ],
@@ -4381,11 +4381,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.1.0-beta.1",
+      gitTag: "@monorepo/a@0.1.0-beta.1",
       version: "0.1.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.1.0-beta.1",
+      tagName: "@monorepo/a@0.1.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4396,7 +4396,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0-beta.1/packages/c)"
+          "[@monorepo/c@1.1.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0-beta.1/packages/c)"
         ]
       }
     }
@@ -4409,17 +4409,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-beta.1",
+      gitTag: "@monorepo/a@1.3.0-beta.1",
       version: "1.3.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-beta.1",
+      tagName: "@monorepo/a@1.3.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4430,7 +4430,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.3.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.3.0-beta.1)"
       }
     }
   },
@@ -4442,24 +4442,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0-beta.1",
+        gitTag: "@monorepo/c@1.1.0-beta.1",
         version: "1.1.0-beta.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-beta.1",
+      gitTag: "@monorepo/a@1.3.0-beta.1",
       version: "1.3.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-beta.1",
+      tagName: "@monorepo/a@1.3.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4470,10 +4470,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0-beta.1/packages/c)"
+          "[@monorepo/c@1.1.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0-beta.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.3.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.3.0-beta.1)"
       }
     }
   },
@@ -4485,17 +4485,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-alpha.1",
+      gitTag: "@monorepo/a@1.3.0-alpha.1",
       version: "1.3.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-beta.1",
+      gitTag: "@monorepo/a@1.3.0-beta.1",
       version: "1.3.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-beta.1",
+      tagName: "@monorepo/a@1.3.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4506,7 +4506,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.3.0-alpha.1...@monorepo/a@v1.3.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.3.0-alpha.1...@monorepo/a@v1.3.0-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.3.0-alpha.1...@monorepo/a@1.3.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.3.0-alpha.1...@monorepo/a@1.3.0-beta.1)"
       }
     }
   },
@@ -4518,24 +4518,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0-beta.1",
+        gitTag: "@monorepo/c@1.1.0-beta.1",
         version: "1.1.0-beta.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-alpha.1",
+      gitTag: "@monorepo/a@1.3.0-alpha.1",
       version: "1.3.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-beta.1",
+      gitTag: "@monorepo/a@1.3.0-beta.1",
       version: "1.3.0-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-beta.1",
+      tagName: "@monorepo/a@1.3.0-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4546,10 +4546,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0-beta.1/packages/c)"
+          "[@monorepo/c@1.1.0-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0-beta.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.3.0-alpha.1...@monorepo/a@v1.3.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.3.0-alpha.1...@monorepo/a@v1.3.0-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.3.0-alpha.1...@monorepo/a@1.3.0-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.3.0-alpha.1...@monorepo/a@1.3.0-beta.1)"
       }
     }
   },
@@ -4567,11 +4567,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.0.1-beta.1",
+      gitTag: "@monorepo/a@0.0.1-beta.1",
       version: "0.0.1-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.0.1-beta.1",
+      tagName: "@monorepo/a@0.0.1-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4589,7 +4589,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1-beta.1",
+        gitTag: "@monorepo/c@1.0.1-beta.1",
         version: "1.0.1-beta.1"
       }
     ],
@@ -4602,11 +4602,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.0.1-beta.1",
+      gitTag: "@monorepo/a@0.0.1-beta.1",
       version: "0.0.1-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.0.1-beta.1",
+      tagName: "@monorepo/a@0.0.1-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4614,7 +4614,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1-beta.1/packages/c)"
+          "[@monorepo/c@1.0.1-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1-beta.1/packages/c)"
         ]
       }
     }
@@ -4627,17 +4627,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-beta.1",
+      gitTag: "@monorepo/a@1.2.1-beta.1",
       version: "1.2.1-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-beta.1",
+      tagName: "@monorepo/a@1.2.1-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4645,7 +4645,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.2.1-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.2.1-beta.1)"
       }
     }
   },
@@ -4657,24 +4657,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1-beta.1",
+        gitTag: "@monorepo/c@1.0.1-beta.1",
         version: "1.0.1-beta.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-beta.1",
+      gitTag: "@monorepo/a@1.2.1-beta.1",
       version: "1.2.1-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-beta.1",
+      tagName: "@monorepo/a@1.2.1-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4682,10 +4682,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1-beta.1/packages/c)"
+          "[@monorepo/c@1.0.1-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1-beta.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.2.1-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.2.1-beta.1)"
       }
     }
   },
@@ -4697,17 +4697,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-alpha.1",
+      gitTag: "@monorepo/a@1.2.1-alpha.1",
       version: "1.2.1-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-beta.1",
+      gitTag: "@monorepo/a@1.2.1-beta.1",
       version: "1.2.1-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-beta.1",
+      tagName: "@monorepo/a@1.2.1-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4715,7 +4715,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.1-alpha.1...@monorepo/a@v1.2.1-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.1-alpha.1...@monorepo/a@v1.2.1-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.1-alpha.1...@monorepo/a@1.2.1-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.1-alpha.1...@monorepo/a@1.2.1-beta.1)"
       }
     }
   },
@@ -4727,24 +4727,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1-beta.1",
+        gitTag: "@monorepo/c@1.0.1-beta.1",
         version: "1.0.1-beta.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-alpha.1",
+      gitTag: "@monorepo/a@1.2.1-alpha.1",
       version: "1.2.1-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-beta.1",
+      gitTag: "@monorepo/a@1.2.1-beta.1",
       version: "1.2.1-beta.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-beta.1",
+      tagName: "@monorepo/a@1.2.1-beta.1",
       target: "beta",
       isPrerelease: true,
       body: {
@@ -4752,10 +4752,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1-beta.1/packages/c)"
+          "[@monorepo/c@1.0.1-beta.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1-beta.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.1-alpha.1...@monorepo/a@v1.2.1-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.1-alpha.1...@monorepo/a@v1.2.1-beta.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.1-alpha.1...@monorepo/a@1.2.1-beta.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.1-alpha.1...@monorepo/a@1.2.1-beta.1)"
       }
     }
   },
@@ -4773,11 +4773,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.0.0-rc.1",
+      gitTag: "@monorepo/a@1.0.0-rc.1",
       version: "1.0.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.0.0-rc.1",
+      tagName: "@monorepo/a@1.0.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -4801,7 +4801,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0-rc.1",
+        gitTag: "@monorepo/c@1.0.0-rc.1",
         version: "1.0.0-rc.1"
       }
     ],
@@ -4814,11 +4814,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.0.0-rc.1",
+      gitTag: "@monorepo/a@1.0.0-rc.1",
       version: "1.0.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.0.0-rc.1",
+      tagName: "@monorepo/a@1.0.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -4832,7 +4832,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0-rc.1/packages/c)"
+          "[@monorepo/c@1.0.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0-rc.1/packages/c)"
         ]
       }
     }
@@ -4845,17 +4845,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-rc.1",
+      gitTag: "@monorepo/a@2.0.0-rc.1",
       version: "2.0.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-rc.1",
+      tagName: "@monorepo/a@2.0.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -4869,7 +4869,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@2.0.0-rc.1)"
       }
     }
   },
@@ -4881,24 +4881,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0-rc.1",
+        gitTag: "@monorepo/c@1.0.0-rc.1",
         version: "1.0.0-rc.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-rc.1",
+      gitTag: "@monorepo/a@2.0.0-rc.1",
       version: "2.0.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-rc.1",
+      tagName: "@monorepo/a@2.0.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -4912,10 +4912,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0-rc.1/packages/c)"
+          "[@monorepo/c@1.0.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0-rc.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v2.0.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@2.0.0-rc.1)"
       }
     }
   },
@@ -4927,17 +4927,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-alpha.1",
+      gitTag: "@monorepo/a@2.0.0-alpha.1",
       version: "2.0.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-rc.1",
+      gitTag: "@monorepo/a@2.0.0-rc.1",
       version: "2.0.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-rc.1",
+      tagName: "@monorepo/a@2.0.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -4951,7 +4951,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v2.0.0-alpha.1...@monorepo/a@v2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v2.0.0-alpha.1...@monorepo/a@v2.0.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@2.0.0-alpha.1...@monorepo/a@2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@2.0.0-alpha.1...@monorepo/a@2.0.0-rc.1)"
       }
     }
   },
@@ -4963,24 +4963,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0-rc.1",
+        gitTag: "@monorepo/c@1.0.0-rc.1",
         version: "1.0.0-rc.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-alpha.1",
+      gitTag: "@monorepo/a@2.0.0-alpha.1",
       version: "2.0.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-rc.1",
+      gitTag: "@monorepo/a@2.0.0-rc.1",
       version: "2.0.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-rc.1",
+      tagName: "@monorepo/a@2.0.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -4994,10 +4994,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0-rc.1/packages/c)"
+          "[@monorepo/c@1.0.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0-rc.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v2.0.0-alpha.1...@monorepo/a@v2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v2.0.0-alpha.1...@monorepo/a@v2.0.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@2.0.0-alpha.1...@monorepo/a@2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@2.0.0-alpha.1...@monorepo/a@2.0.0-rc.1)"
       }
     }
   },
@@ -5009,17 +5009,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-beta.1",
+      gitTag: "@monorepo/a@2.0.0-beta.1",
       version: "2.0.0-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-rc.1",
+      gitTag: "@monorepo/a@2.0.0-rc.1",
       version: "2.0.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-rc.1",
+      tagName: "@monorepo/a@2.0.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5033,7 +5033,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v2.0.0-beta.1...@monorepo/a@v2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v2.0.0-beta.1...@monorepo/a@v2.0.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@2.0.0-beta.1...@monorepo/a@2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@2.0.0-beta.1...@monorepo/a@2.0.0-rc.1)"
       }
     }
   },
@@ -5045,24 +5045,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.0-rc.1",
+        gitTag: "@monorepo/c@1.0.0-rc.1",
         version: "1.0.0-rc.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-beta.1",
+      gitTag: "@monorepo/a@2.0.0-beta.1",
       version: "2.0.0-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v2.0.0-rc.1",
+      gitTag: "@monorepo/a@2.0.0-rc.1",
       version: "2.0.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v2.0.0-rc.1",
+      tagName: "@monorepo/a@2.0.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5076,10 +5076,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0-rc.1/packages/c)"
+          "[@monorepo/c@1.0.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0-rc.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v2.0.0-beta.1...@monorepo/a@v2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v2.0.0-beta.1...@monorepo/a@v2.0.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@2.0.0-beta.1...@monorepo/a@2.0.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@2.0.0-beta.1...@monorepo/a@2.0.0-rc.1)"
       }
     }
   },
@@ -5097,11 +5097,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.1.0-rc.1",
+      gitTag: "@monorepo/a@0.1.0-rc.1",
       version: "0.1.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.1.0-rc.1",
+      tagName: "@monorepo/a@0.1.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5122,7 +5122,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0-rc.1",
+        gitTag: "@monorepo/c@1.1.0-rc.1",
         version: "1.1.0-rc.1"
       }
     ],
@@ -5135,11 +5135,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.1.0-rc.1",
+      gitTag: "@monorepo/a@0.1.0-rc.1",
       version: "0.1.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.1.0-rc.1",
+      tagName: "@monorepo/a@0.1.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5150,7 +5150,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0-rc.1/packages/c)"
+          "[@monorepo/c@1.1.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0-rc.1/packages/c)"
         ]
       }
     }
@@ -5163,17 +5163,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-rc.1",
+      gitTag: "@monorepo/a@1.3.0-rc.1",
       version: "1.3.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-rc.1",
+      tagName: "@monorepo/a@1.3.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5184,7 +5184,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.3.0-rc.1)"
       }
     }
   },
@@ -5196,24 +5196,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0-rc.1",
+        gitTag: "@monorepo/c@1.1.0-rc.1",
         version: "1.1.0-rc.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-rc.1",
+      gitTag: "@monorepo/a@1.3.0-rc.1",
       version: "1.3.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-rc.1",
+      tagName: "@monorepo/a@1.3.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5224,10 +5224,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0-rc.1/packages/c)"
+          "[@monorepo/c@1.1.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0-rc.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.3.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.3.0-rc.1)"
       }
     }
   },
@@ -5239,17 +5239,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-alpha.1",
+      gitTag: "@monorepo/a@1.3.0-alpha.1",
       version: "1.3.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-rc.1",
+      gitTag: "@monorepo/a@1.3.0-rc.1",
       version: "1.3.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-rc.1",
+      tagName: "@monorepo/a@1.3.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5260,7 +5260,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.3.0-alpha.1...@monorepo/a@v1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.3.0-alpha.1...@monorepo/a@v1.3.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.3.0-alpha.1...@monorepo/a@1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.3.0-alpha.1...@monorepo/a@1.3.0-rc.1)"
       }
     }
   },
@@ -5272,24 +5272,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0-rc.1",
+        gitTag: "@monorepo/c@1.1.0-rc.1",
         version: "1.1.0-rc.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-alpha.1",
+      gitTag: "@monorepo/a@1.3.0-alpha.1",
       version: "1.3.0-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-rc.1",
+      gitTag: "@monorepo/a@1.3.0-rc.1",
       version: "1.3.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-rc.1",
+      tagName: "@monorepo/a@1.3.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5300,10 +5300,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0-rc.1/packages/c)"
+          "[@monorepo/c@1.1.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0-rc.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.3.0-alpha.1...@monorepo/a@v1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.3.0-alpha.1...@monorepo/a@v1.3.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.3.0-alpha.1...@monorepo/a@1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.3.0-alpha.1...@monorepo/a@1.3.0-rc.1)"
       }
     }
   },
@@ -5315,17 +5315,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-beta.1",
+      gitTag: "@monorepo/a@1.3.0-beta.1",
       version: "1.3.0-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-rc.1",
+      gitTag: "@monorepo/a@1.3.0-rc.1",
       version: "1.3.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-rc.1",
+      tagName: "@monorepo/a@1.3.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5336,7 +5336,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.3.0-beta.1...@monorepo/a@v1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.3.0-beta.1...@monorepo/a@v1.3.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.3.0-beta.1...@monorepo/a@1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.3.0-beta.1...@monorepo/a@1.3.0-rc.1)"
       }
     }
   },
@@ -5348,24 +5348,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.1.0-rc.1",
+        gitTag: "@monorepo/c@1.1.0-rc.1",
         version: "1.1.0-rc.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-beta.1",
+      gitTag: "@monorepo/a@1.3.0-beta.1",
       version: "1.3.0-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.3.0-rc.1",
+      gitTag: "@monorepo/a@1.3.0-rc.1",
       version: "1.3.0-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.3.0-rc.1",
+      tagName: "@monorepo/a@1.3.0-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5376,10 +5376,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.1.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0-rc.1/packages/c)"
+          "[@monorepo/c@1.1.0-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0-rc.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.3.0-beta.1...@monorepo/a@v1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.3.0-beta.1...@monorepo/a@v1.3.0-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.3.0-beta.1...@monorepo/a@1.3.0-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.3.0-beta.1...@monorepo/a@1.3.0-rc.1)"
       }
     }
   },
@@ -5397,11 +5397,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.0.1-rc.1",
+      gitTag: "@monorepo/a@0.0.1-rc.1",
       version: "0.0.1-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.0.1-rc.1",
+      tagName: "@monorepo/a@0.0.1-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5419,7 +5419,7 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1-rc.1",
+        gitTag: "@monorepo/c@1.0.1-rc.1",
         version: "1.0.1-rc.1"
       }
     ],
@@ -5432,11 +5432,11 @@ export const mockedPackagesInMonorepo = [
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v0.0.1-rc.1",
+      gitTag: "@monorepo/a@0.0.1-rc.1",
       version: "0.0.1-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v0.0.1-rc.1",
+      tagName: "@monorepo/a@0.0.1-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5444,7 +5444,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1-rc.1/packages/c)"
+          "[@monorepo/c@1.0.1-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1-rc.1/packages/c)"
         ]
       }
     }
@@ -5457,17 +5457,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-rc.1",
+      gitTag: "@monorepo/a@1.2.1-rc.1",
       version: "1.2.1-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-rc.1",
+      tagName: "@monorepo/a@1.2.1-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5475,7 +5475,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.2.1-rc.1)"
       }
     }
   },
@@ -5487,24 +5487,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1-rc.1",
+        gitTag: "@monorepo/c@1.0.1-rc.1",
         version: "1.0.1-rc.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.0",
+      gitTag: "@monorepo/a@1.2.0",
       version: "1.2.0"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-rc.1",
+      gitTag: "@monorepo/a@1.2.1-rc.1",
       version: "1.2.1-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-rc.1",
+      tagName: "@monorepo/a@1.2.1-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5512,10 +5512,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1-rc.1/packages/c)"
+          "[@monorepo/c@1.0.1-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1-rc.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.0...@monorepo/a@v1.2.1-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.0...@monorepo/a@1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.0...@monorepo/a@1.2.1-rc.1)"
       }
     }
   },
@@ -5527,17 +5527,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-alpha.1",
+      gitTag: "@monorepo/a@1.2.1-alpha.1",
       version: "1.2.1-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-rc.1",
+      gitTag: "@monorepo/a@1.2.1-rc.1",
       version: "1.2.1-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-rc.1",
+      tagName: "@monorepo/a@1.2.1-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5545,7 +5545,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.1-alpha.1...@monorepo/a@v1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.1-alpha.1...@monorepo/a@v1.2.1-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.1-alpha.1...@monorepo/a@1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.1-alpha.1...@monorepo/a@1.2.1-rc.1)"
       }
     }
   },
@@ -5557,24 +5557,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1-rc.1",
+        gitTag: "@monorepo/c@1.0.1-rc.1",
         version: "1.0.1-rc.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-alpha.1",
+      gitTag: "@monorepo/a@1.2.1-alpha.1",
       version: "1.2.1-alpha.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-rc.1",
+      gitTag: "@monorepo/a@1.2.1-rc.1",
       version: "1.2.1-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-rc.1",
+      tagName: "@monorepo/a@1.2.1-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5582,10 +5582,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1-rc.1/packages/c)"
+          "[@monorepo/c@1.0.1-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1-rc.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.1-alpha.1...@monorepo/a@v1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.1-alpha.1...@monorepo/a@v1.2.1-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.1-alpha.1...@monorepo/a@1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.1-alpha.1...@monorepo/a@1.2.1-rc.1)"
       }
     }
   },
@@ -5597,17 +5597,17 @@ export const mockedPackagesInMonorepo = [
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-beta.1",
+      gitTag: "@monorepo/a@1.2.1-beta.1",
       version: "1.2.1-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-rc.1",
+      gitTag: "@monorepo/a@1.2.1-rc.1",
       version: "1.2.1-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-rc.1",
+      tagName: "@monorepo/a@1.2.1-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5615,7 +5615,7 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.1-beta.1...@monorepo/a@v1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.1-beta.1...@monorepo/a@v1.2.1-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.1-beta.1...@monorepo/a@1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.1-beta.1...@monorepo/a@1.2.1-rc.1)"
       }
     }
   },
@@ -5627,24 +5627,24 @@ export const mockedPackagesInMonorepo = [
       {
         name: "@monorepo/c",
         pathname: "packages/c",
-        gitTag: "@monorepo/c@v1.0.1-rc.1",
+        gitTag: "@monorepo/c@1.0.1-rc.1",
         version: "1.0.1-rc.1"
       }
     ],
     lastReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-beta.1",
+      gitTag: "@monorepo/a@1.2.1-beta.1",
       version: "1.2.1-beta.1"
     },
     nextReleasePackage: {
       name: "@monorepo/a",
       pathname: "packages/a",
-      gitTag: "@monorepo/a@v1.2.1-rc.1",
+      gitTag: "@monorepo/a@1.2.1-rc.1",
       version: "1.2.1-rc.1"
     },
     expectedReleaseNotes: {
-      tagName: "@monorepo/a@v1.2.1-rc.1",
+      tagName: "@monorepo/a@1.2.1-rc.1",
       target: "next",
       isPrerelease: true,
       body: {
@@ -5652,10 +5652,10 @@ export const mockedPackagesInMonorepo = [
           "**release:** add exit code in case the pathname is not found ([`4013e0f`](https://github.com/user-id/repo-name/commit/4013e0fe6eb7f5a0b9cb81f0967e89fdbe1088f5))"
         ],
         dependencies: [
-          "[@monorepo/c@1.0.1-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1-rc.1/packages/c)"
+          "[@monorepo/c@1.0.1-rc.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1-rc.1/packages/c)"
         ],
         changelog:
-          "**Full changelog:** [`@monorepo/a@v1.2.1-beta.1...@monorepo/a@v1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@v1.2.1-beta.1...@monorepo/a@v1.2.1-rc.1)"
+          "**Full changelog:** [`@monorepo/a@1.2.1-beta.1...@monorepo/a@1.2.1-rc.1`](https://github.com/user-id/repo-name/compare/@monorepo/a@1.2.1-beta.1...@monorepo/a@1.2.1-rc.1)"
       }
     }
   }

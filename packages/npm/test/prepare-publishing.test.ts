@@ -81,6 +81,15 @@ describe.each(mockedNextReleases)("for package $name and version $version", next
       })
     ).rejects.toThrow(expectedError);
   });
+  it("should log a warning if the package cannot be published to NPM because of an app tool context", async () => {
+    vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(packageManifestContent));
+    await expect(
+      preparePublishing(nextRelease, { ...mockedContext, isAppTool: true })
+    ).resolves.toBe(null);
+    expect(mockedLogger.logWarn).toHaveBeenCalledWith(
+      `The publishing to NPM is not supported when running from an app tool such as a GitHub App; therefore, the release for ${nextRelease.name || "root"} package will not be published.`
+    );
+  });
   it("should log a warning if the package cannot be published to NPM because `npmPublish` is set to `false`", async () => {
     vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(packageManifestContent));
     await expect(preparePublishing(nextRelease, mockedContextWithNoNpmPublish)).resolves.toBe(null);
@@ -128,15 +137,26 @@ describe.each(mockedNextReleases)("for package $name and version $version", next
         args: expectedArgs
       };
       if (npmTag) expectedPackagePublishing.npmTag = npmTag;
+
       beforeEach(() => {
         vi.spyOn(fs, "readFileSync").mockReturnValue(JSON.stringify(packageManifestContent));
         vi.mocked(getPackageManager).mockReturnValue(packageManager);
       });
-      it("should prepare the publishing with the expected values (without provenance)", async () => {
+
+      it("should prepare the publishing with the expected values and without provenance if not in CI context", async () => {
+        assert.deepEqual(
+          await preparePublishing(nextRelease, {
+            ...context,
+            ci: { isCi: false, isPullRequest: false }
+          }),
+          expectedPackagePublishing
+        );
+      });
+      it("should prepare the publishing with the expected values and without provenance if provenance is not allowed", async () => {
         vi.mocked(isProvenanceAllowed).mockReturnValue(false);
         assert.deepEqual(await preparePublishing(nextRelease, context), expectedPackagePublishing);
       });
-      it("should prepare the publishing with the expected values (with provenance)", async () => {
+      it("should prepare the publishing with the expected values and with provenance", async () => {
         vi.mocked(isProvenanceAllowed).mockReturnValue(true);
         assert.deepEqual(await preparePublishing(nextRelease, context), {
           ...expectedPackagePublishing,

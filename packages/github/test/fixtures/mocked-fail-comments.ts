@@ -55,7 +55,7 @@ No errors reported.
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.2.3"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.2.3"]
     },
     errors: [],
     expectedBody: `#### The release failed
@@ -76,7 +76,7 @@ No errors reported.
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.2.3"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.2.3"]
     },
     errors: [],
     expectedBody: `#### The release failed
@@ -219,7 +219,7 @@ This error does not have any additional information.
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.2.3"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.2.3"]
     },
     errors: [
       {
@@ -280,7 +280,7 @@ This error does not have any additional information.
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.2.3"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.2.3"]
     },
     errors: [
       {
@@ -417,7 +417,7 @@ output: null
     reference: {
       number: 123,
       isPullRequest: false,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.2.3"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.2.3"]
     },
     errors: [
       {
@@ -455,7 +455,7 @@ output: null
     reference: {
       number: 123,
       isPullRequest: true,
-      gitTags: ["v1.2.3", "@monorepo/a@v1.2.3"]
+      gitTags: ["v1.2.3", "@monorepo/a@1.2.3"]
     },
     errors: [
       {

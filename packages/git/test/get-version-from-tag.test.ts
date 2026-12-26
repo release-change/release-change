@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 
-import { getVersionFromTag } from "../src/get-version-from-tag.js";
+import { getVersionFromTag } from "../src/index.js";
 import { mockedVersionsFromGitTag } from "./fixtures/mocked-versions-from-git-tag.js";
 
 it("should throw an error if the version is invalid", () => {

@@ -12,7 +12,7 @@ const mockedResults = [
       stdout: "",
       stderr: ""
     },
-    expected: `status: 0
+    expected: `status: null
 
 stdout: 
 
@@ -24,7 +24,7 @@ stderr: `
       stdout: "",
       stderr: mockedStderr
     },
-    expected: `status: 0
+    expected: `status: null
 
 stdout: 
 
@@ -36,7 +36,7 @@ stderr: ${mockedStderr}`
       stdout: mockedStdout,
       stderr: ""
     },
-    expected: `status: 0
+    expected: `status: null
 
 stdout: ${mockedStdout}
 
@@ -48,7 +48,7 @@ stderr: `
       stdout: mockedStdout,
       stderr: mockedStderr
     },
-    expected: `status: 0
+    expected: `status: null
 
 stdout: ${mockedStdout}
 

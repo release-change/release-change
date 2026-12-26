@@ -1,6 +1,6 @@
 import { getIssueAndPullRequestToken } from "@release-change/ci";
 import { setLogger } from "@release-change/logger";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, expect, it, vi } from "vitest";
 
 import {
   enableAutoMerge,
@@ -53,9 +53,6 @@ vi.mocked(setCommitterEmail).mockResolvedValue(
 beforeEach(() => {
   vi.mocked(setLogger).mockReturnValue(mockedLogger);
   vi.mocked(getIssueAndPullRequestToken).mockReturnValue(mockedIssuePRToken);
-});
-afterEach(() => {
-  vi.clearAllMocks();
 });
 
 it("should log a warning when the response is an empty object", async () => {

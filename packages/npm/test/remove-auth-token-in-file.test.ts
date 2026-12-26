@@ -1,11 +1,11 @@
 import fs from "node:fs";
 
 import { formatDetailedError } from "@release-change/shared";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { getNpmrcFile } from "../src/get-npmrc-file.js";
 import { getYarnrcFile } from "../src/get-yarnrc-file.js";
-import { removeAuthToken } from "../src/remove-auth-token.js";
+import { removeAuthTokenInFile } from "../src/remove-auth-token-in-file.js";
 import { mockedCwd } from "./fixtures/mocked-cwd.js";
 import { mockedNpmrcFileWithToken } from "./fixtures/mocked-npmrc-file-with-token.js";
 import { mockedPathToNpmrcFile } from "./fixtures/mocked-path-to-npmrc-file.js";
@@ -21,20 +21,16 @@ vi.mock("../src/get-npmrc-file.js", () => ({
   getNpmrcFile: vi.fn()
 }));
 
-afterEach(() => {
-  vi.clearAllMocks();
-});
-
 it("should not try to get the `.npmrc` file nor the `.yarnrc.yml` file if the package manager is `pnpm`", () => {
   vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
-  removeAuthToken("pnpm", mockedCwd, { fileExists: false, authTokenExists: false });
+  removeAuthTokenInFile("pnpm", mockedCwd, { fileExists: false, authTokenExists: false });
   expect(getNpmrcFile).not.toHaveBeenCalled();
   expect(getYarnrcFile).not.toHaveBeenCalled();
 });
 describe("for `yarn`", () => {
   it("should not try to get the `.npmrc` file", () => {
     vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
-    removeAuthToken("yarn", mockedCwd, { fileExists: false, authTokenExists: false });
+    removeAuthTokenInFile("yarn", mockedCwd, { fileExists: false, authTokenExists: false });
     expect(getNpmrcFile).not.toHaveBeenCalled();
   });
   it("should throw an error if the `.yarnrc.yml` file does not exist", () => {
@@ -53,7 +49,7 @@ describe("for `yarn`", () => {
     vi.mocked(getYarnrcFile).mockReturnValue(null);
     vi.mocked(formatDetailedError).mockReturnValue(expectedError);
     expect(() =>
-      removeAuthToken("yarn", mockedCwd, { fileExists: true, authTokenExists: false })
+      removeAuthTokenInFile("yarn", mockedCwd, { fileExists: true, authTokenExists: false })
     ).toThrow(expectedError);
   });
   it.each(mockedYarnrcFilesWithToken)(
@@ -61,7 +57,7 @@ describe("for `yarn`", () => {
     mockedYarnrcFileWithToken => {
       vi.mocked(getYarnrcFile).mockReturnValue(mockedYarnrcFileWithToken);
       vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
-      removeAuthToken("yarn", mockedCwd, { fileExists: false, authTokenExists: false });
+      removeAuthTokenInFile("yarn", mockedCwd, { fileExists: false, authTokenExists: false });
       expect(fs.rmSync).toHaveBeenCalledWith(mockedPathToYarnrcFile);
     }
   );
@@ -73,7 +69,7 @@ describe("for `yarn`", () => {
       );
       vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
       vi.spyOn(fs, "writeFileSync").mockImplementation(() => undefined);
-      removeAuthToken("yarn", mockedCwd, { fileExists: true, authTokenExists: false });
+      removeAuthTokenInFile("yarn", mockedCwd, { fileExists: true, authTokenExists: false });
       expect(fs.rmSync).not.toHaveBeenCalled();
       expect(fs.writeFileSync).toHaveBeenCalledWith(
         mockedPathToYarnrcFile,
@@ -87,7 +83,7 @@ describe("for `yarn`", () => {
       vi.mocked(getYarnrcFile).mockReturnValue(mockedYarnrcFileWithToken);
       vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
       vi.spyOn(fs, "writeFileSync").mockImplementation(() => undefined);
-      removeAuthToken("yarn", mockedCwd, { fileExists: true, authTokenExists: true });
+      removeAuthTokenInFile("yarn", mockedCwd, { fileExists: true, authTokenExists: true });
       expect(fs.rmSync).not.toHaveBeenCalled();
       expect(fs.writeFileSync).not.toHaveBeenCalled();
     }
@@ -96,7 +92,7 @@ describe("for `yarn`", () => {
 describe("for `npm`", () => {
   it("should not try to get the `.yarnrc.yml` file", () => {
     vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
-    removeAuthToken("npm", mockedCwd, { fileExists: false, authTokenExists: false });
+    removeAuthTokenInFile("npm", mockedCwd, { fileExists: false, authTokenExists: false });
     expect(getYarnrcFile).not.toHaveBeenCalled();
   });
   it("should throw an error if the `.npmrc` file does not exist", () => {
@@ -115,20 +111,20 @@ describe("for `npm`", () => {
     vi.mocked(getNpmrcFile).mockReturnValue(null);
     vi.mocked(formatDetailedError).mockReturnValue(expectedError);
     expect(() =>
-      removeAuthToken("npm", mockedCwd, { fileExists: true, authTokenExists: false })
+      removeAuthTokenInFile("npm", mockedCwd, { fileExists: true, authTokenExists: false })
     ).toThrow(expectedError);
   });
   it("should remove the `.npmrc` file if it was created for that purpose", () => {
     vi.mocked(getNpmrcFile).mockReturnValue(mockedNpmrcFileWithToken);
     vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
-    removeAuthToken("npm", mockedCwd, { fileExists: false, authTokenExists: false });
+    removeAuthTokenInFile("npm", mockedCwd, { fileExists: false, authTokenExists: false });
     expect(fs.rmSync).toHaveBeenCalledWith(mockedPathToNpmrcFile);
   });
   it("should remove only the line with auth token in the `.npmrc` file if the file already existed, but did not set any auth token", () => {
     vi.mocked(getNpmrcFile).mockReturnValue(mockedNpmrcFileWithToken);
     vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
     vi.spyOn(fs, "writeFileSync").mockImplementation(() => undefined);
-    removeAuthToken("npm", mockedCwd, { fileExists: true, authTokenExists: false });
+    removeAuthTokenInFile("npm", mockedCwd, { fileExists: true, authTokenExists: false });
     expect(fs.rmSync).not.toHaveBeenCalled();
     expect(fs.writeFileSync).toHaveBeenCalledWith(
       mockedPathToNpmrcFile,
@@ -139,7 +135,7 @@ describe("for `npm`", () => {
     vi.mocked(getNpmrcFile).mockReturnValue(mockedNpmrcFileWithToken);
     vi.spyOn(fs, "rmSync").mockImplementation(() => undefined);
     vi.spyOn(fs, "writeFileSync").mockImplementation(() => undefined);
-    removeAuthToken("npm", mockedCwd, { fileExists: true, authTokenExists: true });
+    removeAuthTokenInFile("npm", mockedCwd, { fileExists: true, authTokenExists: true });
     expect(fs.rmSync).not.toHaveBeenCalled();
     expect(fs.writeFileSync).not.toHaveBeenCalled();
   });

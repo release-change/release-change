@@ -4,7 +4,7 @@ import fs from "node:fs";
 
 import { add, commit } from "@release-change/git";
 import { setCommitterEmail, setCommitterName } from "@release-change/github";
-import { formatDetailedError, formatOutputFromCommandResult } from "@release-change/shared";
+import { formatDetailedError } from "@release-change/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import { commitUpdatedFiles } from "../src/commit-updated-files.js";
@@ -22,7 +22,6 @@ const mockedPackageManagers: [PackageManager, string[]][] = [
 
 vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
-  formatOutputFromCommandResult: vi.fn(),
   WORKSPACE_NAME: "release-change"
 }));
 vi.mock("@release-change/git", () => ({
@@ -80,13 +79,7 @@ describe.each(mockedNextReleases)("for $packageName", async ({ packagePath, next
           }
         }
       );
-      vi.mocked(add).mockResolvedValue({
-        status: 128,
-        stdout: "",
-        stderr: "fatal: path spec '/fake/path' did not match any files"
-      });
-      vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-      vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+      vi.mocked(add).mockRejectedValue(expectedError);
       await expect(commitUpdatedFiles(nextRelease, packageManager, mockedContext)).rejects.toThrow(
         expectedError
       );
@@ -108,13 +101,7 @@ describe.each(mockedNextReleases)("for $packageName", async ({ packagePath, next
         }
       );
       vi.mocked(add).mockResolvedValue({ status: 0, stdout: "", stderr: "" });
-      vi.mocked(commit).mockResolvedValue({
-        status: 1,
-        stdout: 'no changes added to commit (use "git add" and/or "git commit -a")',
-        stderr: ""
-      });
-      vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-      vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+      vi.mocked(commit).mockRejectedValue(expectedError);
       await expect(commitUpdatedFiles(nextRelease, packageManager, mockedContext)).rejects.toThrow(
         expectedError
       );

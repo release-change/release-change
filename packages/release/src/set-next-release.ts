@@ -43,7 +43,7 @@ export const setNextRelease = (
           const version = incrementVersion(currentVersion, releaseType, branchConfig);
           const { channel } = branchConfig;
           const npmTag = channel && channel !== "default" ? channel : "latest";
-          const preparedGitTag = `${name ? `${name}@` : ""}v${version}`;
+          const preparedGitTag = name ? `${name}@${version}` : `v${version}`;
           const packageNextRelease =
             npmTag === "latest"
               ? {

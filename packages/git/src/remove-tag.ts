@@ -1,39 +1,33 @@
+import type { Context } from "@release-change/shared";
+
 import { setLogger } from "@release-change/logger";
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommandSync
-} from "@release-change/shared";
+import { formatDetailedError, runCommandSync } from "@release-change/shared";
 
 /**
  * Removes a Git tag.
  * @param gitTag - The Git tag to remove.
- * @param cwd - The current working directory.
- * @param [debug] - Whether the CLI is running in debug mode or not.
+ * @param context - The context where the CLI is running.
  */
-export const removeTag = (gitTag: string, cwd: string, debug = false): void => {
+export const removeTag = (gitTag: string, context: Context): void => {
+  const {
+    cwd,
+    config: { debug }
+  } = context;
   const logger = setLogger(debug);
   logger.setScope("git");
   if (gitTag) {
-    const args = ["tag", "-d", gitTag];
-    const commandResult = runCommandSync("git", args, { cwd });
-    const { status } = commandResult;
-    if (debug) {
-      logger.setDebugScope("git:remove-tag");
-      logger.logDebug(`Command run: git ${args.join(" ")}`);
-    }
-    if (status) {
+    try {
+      const args = ["tag", "-d", gitTag];
+      runCommandSync("git", args, { cwd });
+      if (debug) {
+        logger.setDebugScope("git:remove-tag");
+        logger.logDebug(`Command run: git ${args.join(" ")}`);
+      }
+      logger.logInfo(`Removed Git tag ${gitTag}.`);
+    } catch (error) {
       logger.logError(`Failed to remove Git tag ${gitTag}.`);
-      throw formatDetailedError({
-        title: "Failed to run the `git tag` command",
-        message: `The command failed with status ${status}.`,
-        details: {
-          output: formatOutputFromCommandResult(commandResult),
-          command: `git ${args.join(" ")}`
-        }
-      });
+      throw error;
     }
-    logger.logInfo(`Removed Git tag ${gitTag}.`);
   } else {
     throw formatDetailedError({
       title: "Failed to remove a Git tag",

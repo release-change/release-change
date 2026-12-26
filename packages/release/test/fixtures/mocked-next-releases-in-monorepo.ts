@@ -440,7 +440,7 @@ export const mockedNextReleasesInMonorepo: {
         {
           name: "@monorepo/a",
           pathname: "packages/a",
-          gitTag: "@monorepo/a@v0.1.0",
+          gitTag: "@monorepo/a@0.1.0",
           version: "0.1.0"
         }
       ]

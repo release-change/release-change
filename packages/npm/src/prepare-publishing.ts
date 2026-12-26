@@ -25,7 +25,9 @@ export const preparePublishing = async (
   const {
     cwd,
     env,
-    config: { debug, npmPublish }
+    config: { debug, npmPublish },
+    ci: { isCi },
+    isAppTool
   } = context;
   const logger = setLogger(debug);
   logger.setScope("npm");
@@ -39,7 +41,14 @@ export const preparePublishing = async (
     if (debug) {
       logger.setDebugScope("npm:prepare-publishing");
       logger.logDebug(`npmPublish: ${npmPublish}`);
+      logger.logDebug(`isAppTool: ${isAppTool}`);
       logger.logDebug(`private: ${isPackagePrivate}`);
+    }
+    if (isAppTool) {
+      logger.logWarn(
+        `The publishing to NPM is not supported when running from an app tool such as a GitHub App; therefore, the release for ${packageName} package will not be published.`
+      );
+      return null;
     }
     if (npmPublish !== false) {
       if (!isPackagePrivate) {
@@ -60,7 +69,7 @@ export const preparePublishing = async (
           }
           if (packageManager === "pnpm") args.push("--no-git-checks");
           if (packageManager === "yarn") args.unshift("npm");
-          if (isProvenanceAllowed(packageManifest)) args.push("--provenance");
+          if (isCi && isProvenanceAllowed(packageManifest)) args.push("--provenance");
           if (debug) {
             logger.logDebug(`Publishing info prepared for ${packageName} package:`);
             logger.logDebug(deepInspectObject(packagePublishing));

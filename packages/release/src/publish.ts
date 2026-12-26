@@ -1,3 +1,4 @@
+import type { PackageManager } from "@release-change/get-packages";
 import type { PullRequestReference } from "@release-change/github";
 import type { PackagePublishing } from "@release-change/npm";
 import type { ReleaseNotes } from "@release-change/release-notes-generator";
@@ -60,12 +61,13 @@ export const publish = async (context: Context): Promise<void> => {
   } = context;
   const logger = setLogger(debug);
   logger.setScope("release");
+  let packageManager: PackageManager | null = null;
   const commitRef = getCurrentCommitId(cwd);
   const newGitTags: string[] = [];
   let newBranch: string | undefined;
   try {
     if (nextRelease) {
-      const packageManager = getPackageManager(cwd, env);
+      packageManager = getPackageManager(cwd, env);
       const packagePublishingSet: PackagePublishing[] = [];
       const releaseNotesSet: ReleaseNotes[] = [];
       newBranch = setBranchName(branch, nextRelease);
@@ -136,21 +138,37 @@ export const publish = async (context: Context): Promise<void> => {
         const {
           details: { command }
         } = cause;
-        const isCommandGitPush =
+        const isPackageManagerInstallCommand =
+          packageManager && command?.startsWith(`${packageManager} install`);
+        const isGitPushCommand =
           newBranch &&
           command === `git push --follow-tags ${context.config.remoteName} ${newBranch}`;
         const shouldRollback =
-          command &&
-          (isCommandGitPush ||
-            command.startsWith("git add") ||
-            command.startsWith("git commit") ||
-            command.match(/^POST \S+\/(pull|release)s$/) ||
-            command.startsWith(`POST ${GITHUB_GRAPHQL_API_ENDPOINT}`));
+          isPackageManagerInstallCommand ||
+          isGitPushCommand ||
+          command?.startsWith("git add") ||
+          command?.startsWith("git commit") ||
+          command?.match(/^POST \S+\/(pull|release)s$/) ||
+          command?.startsWith(`POST ${GITHUB_GRAPHQL_API_ENDPOINT}`);
         if (shouldRollback) {
-          cancelCommitsSinceRef(commitRef, cwd, debug);
+          try {
+            cancelCommitsSinceRef(commitRef, context);
+          } catch (rollbackError) {
+            logger.logError("Failed to cancel the commits during the rollback.");
+            logger.logError(checkErrorType(rollbackError));
+            addErrorToContext(rollbackError, context);
+          }
           if (branch && newBranch && newBranch !== branch) {
-            switchToBranch(branch, cwd);
-            deleteBranch(newBranch, cwd, debug);
+            try {
+              switchToBranch(branch, cwd);
+              deleteBranch(newBranch, context);
+            } catch (rollbackError) {
+              logger.logError(
+                `Failed to switch back to ${branch} and delete the local branch ${newBranch} during the rollback.`
+              );
+              logger.logError(checkErrorType(rollbackError));
+              addErrorToContext(rollbackError, context);
+            }
             try {
               if (await isBranchOnRemoteRepository(newBranch, context)) {
                 await deleteBranchOnRemoteRepository(newBranch, context);
@@ -164,14 +182,22 @@ export const publish = async (context: Context): Promise<void> => {
             }
           }
           for (const newGitTag of newGitTags) {
-            removeTag(newGitTag, cwd, debug);
+            try {
+              removeTag(newGitTag, context);
+            } catch (rollbackError) {
+              logger.logError(
+                `Failed to remove the local Git tag ${newGitTag} during the rollback.`
+              );
+              logger.logError(checkErrorType(rollbackError));
+              addErrorToContext(rollbackError, context);
+            }
             try {
               if (await isTagOnRemoteRepository(newGitTag, context)) {
                 await removeTagOnRemoteRepository(newGitTag, context);
               }
             } catch (rollbackError) {
               logger.logError(
-                `Failed to delete the remote Git tag ${newGitTag} during the rollback.`
+                `Failed to remove the remote Git tag ${newGitTag} during the rollback.`
               );
               logger.logError(checkErrorType(rollbackError));
               addErrorToContext(rollbackError, context);

@@ -43,7 +43,7 @@ it("should log an error message when an error is caught", () => {
         message: "The command failed with status 128.",
         details: {
           output: "Error",
-          command: "git tag -l --sort=-creatordate"
+          command: "git tag -l --sort=refname"
         }
       }
     }
@@ -57,33 +57,33 @@ it("should log an error message when an error is caught", () => {
 });
 it("should return all tags if tags are found", () => {
   const mockedTags = [
-    "v2.0.0-alpha.4",
-    "@monorepo/a@v2.0.0-alpha.4",
-    "@monorepo/b@v2.0.0-alpha.4",
-    "v2.0.0-alpha.3",
-    "@monorepo/a@v2.0.0-alpha.3",
-    "@monorepo/b@v2.0.0-alpha.3",
-    "v2.0.0-alpha.2",
-    "@monorepo/a@v2.0.0-alpha.2",
-    "@monorepo/b@v2.0.0-alpha.2",
-    "v2.0.0-alpha.1",
-    "@monorepo/a@v2.0.0-alpha.1",
-    "@monorepo/b@v2.0.0-alpha.1",
-    "v1.1.0",
-    "@monorepo/a@v1.1.0",
-    "@monorepo/b@v1.1.0",
-    "v1.0.1",
-    "@monorepo/a@v1.0.1",
-    "@monorepo/b@v1.0.1",
-    "v1.0.0",
-    "@monorepo/a@v1.0.0",
-    "@monorepo/b@v1.0.0",
-    "v0.2.0",
-    "@monorepo/a@v0.2.0",
-    "@monorepo/b@v0.2.0",
+    "@monorepo/a@0.1.0",
+    "@monorepo/a@0.2.0",
+    "@monorepo/a@1.0.0",
+    "@monorepo/a@1.0.1",
+    "@monorepo/a@1.1.0",
+    "@monorepo/a@2.0.0-alpha.1",
+    "@monorepo/a@2.0.0-alpha.2",
+    "@monorepo/a@2.0.0-alpha.3",
+    "@monorepo/a@2.0.0-alpha.4",
+    "@monorepo/b@0.1.0",
+    "@monorepo/b@0.2.0",
+    "@monorepo/b@1.0.0",
+    "@monorepo/b@1.0.1",
+    "@monorepo/b@1.1.0",
+    "@monorepo/b@2.0.0-alpha.1",
+    "@monorepo/b@2.0.0-alpha.2",
+    "@monorepo/b@2.0.0-alpha.3",
+    "@monorepo/b@2.0.0-alpha.4",
     "v0.1.0",
-    "@monorepo/a@v0.1.0",
-    "@monorepo/b@v0.1.0"
+    "v0.2.0",
+    "v1.0.0",
+    "v1.0.1",
+    "v1.1.0",
+    "v2.0.0-alpha.1",
+    "v2.0.0-alpha.2",
+    "v2.0.0-alpha.3",
+    "v2.0.0-alpha.4"
   ];
   vi.mocked(runCommandSync).mockReturnValue({
     status: 0,
@@ -91,7 +91,7 @@ it("should return all tags if tags are found", () => {
     stderr: ""
   });
   assert.deepEqual(getAllTags(mockedContext), mockedTags);
-  expect(runCommandSync).toHaveBeenCalledWith("git", ["tag", "-l", "--sort=-creatordate"], {
+  expect(runCommandSync).toHaveBeenCalledWith("git", ["tag", "-l", "--sort=refname"], {
     cwd: mockedCwd
   });
 });
@@ -102,7 +102,7 @@ it("should return an empty array if no tags are found", () => {
     stderr: ""
   });
   assert.deepEqual(getAllTags(mockedContext), []);
-  expect(runCommandSync).toHaveBeenCalledWith("git", ["tag", "-l", "--sort=-creatordate"], {
+  expect(runCommandSync).toHaveBeenCalledWith("git", ["tag", "-l", "--sort=refname"], {
     cwd: mockedCwd
   });
 });

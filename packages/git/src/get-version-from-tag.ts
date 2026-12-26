@@ -1,6 +1,7 @@
-import { GIT_TAG_PATTERN } from "@release-change/git";
 import { validate } from "@release-change/semver";
 import { formatDetailedError } from "@release-change/shared";
+
+import { GIT_TAG_PATTERN } from "./constants.js";
 
 /**
  * Gets the version as per semantic versioning from a tag.

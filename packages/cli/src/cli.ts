@@ -1,9 +1,13 @@
 import type { ContextBase } from "@release-change/shared";
-import type { Args } from "./cli.types.js";
+import type { ParsedCliArgs } from "./cli.types.js";
 
 import process from "node:process";
 
-import { parseCliOptions } from "./parse-cli-options.js";
+import { setLogger } from "@release-change/logger";
+
+import { getAvailableCliOptions } from "./get-available-cli-options.js";
+import { mapCliOptions } from "./map-cli-options.js";
+import { parseCliArgs } from "./parse-cli-args.js";
 import { run } from "./run.js";
 import { showHelp } from "./show-help.js";
 import { showVersion } from "./show-version.js";
@@ -14,9 +18,19 @@ import { showVersion } from "./show-version.js";
  */
 export const cli = async (): Promise<number> => {
   const { argv, cwd, env } = process;
-  const args = argv.slice(2) as Args;
-  const parsedCliOptions = parseCliOptions(args);
-  const { help, version, ...cliOptions } = parsedCliOptions;
+  let parsedCliOptions: ParsedCliArgs;
+  try {
+    const args = argv.slice(2);
+    const options = getAvailableCliOptions();
+    parsedCliOptions = parseCliArgs(args, options);
+  } catch (error) {
+    const logger = setLogger();
+    logger.setScope("cli");
+    logger.logError(error instanceof Error ? error.message : String(error));
+    logger.logError("Run `release-change --help` to list the available options.");
+    return 1;
+  }
+  const { help, version, ...cliOptions } = mapCliOptions(parsedCliOptions);
   const context: ContextBase = {
     cwd: cwd(),
     env,

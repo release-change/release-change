@@ -9,7 +9,7 @@ import { mockedFailureFetchesForCommits } from "./fixtures/mocked-failure-fetche
 import { mockedFetch } from "./fixtures/mocked-fetch.js";
 import { mockedUriForCommits } from "./fixtures/mocked-uri.js";
 
-const mockedGitTags = ["v1.2.3", "@monorepo/a@v1.2.3"];
+const mockedGitTags = ["v1.2.3", "@monorepo/a@1.2.3"];
 const mockedEnv = {
   RELEASE_TOKEN: "release-token"
 };

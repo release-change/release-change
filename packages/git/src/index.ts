@@ -14,6 +14,7 @@ export { getCurrentCommitId } from "./get-current-commit-id.js";
 export { getLatestValidTag } from "./get-latest-valid-tag.js";
 export { getRemoteName } from "./get-remote-name.js";
 export { getTrackedRepositories } from "./get-tracked-repositories.js";
+export { getVersionFromTag } from "./get-version-from-tag.js";
 export { isBranchOnRemoteRepository } from "./is-branch-on-remote-repository.js";
 export { isTagOnRemoteRepository } from "./is-tag-on-remote-repository.js";
 export { push } from "./push.js";

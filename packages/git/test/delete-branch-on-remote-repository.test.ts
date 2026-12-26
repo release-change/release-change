@@ -1,9 +1,5 @@
 import { setLogger } from "@release-change/logger";
-import {
-  formatDetailedError,
-  formatOutputFromCommandResult,
-  runCommand
-} from "@release-change/shared";
+import { formatDetailedError, runCommand } from "@release-change/shared";
 import { expect, it, vi } from "vitest";
 
 import { deleteBranchOnRemoteRepository } from "../src/index.js";
@@ -13,7 +9,6 @@ import { mockedReleaseBranch } from "./fixtures/mocked-release-branch.js";
 
 vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
-  formatOutputFromCommandResult: vi.fn(),
   runCommand: vi.fn()
 }));
 vi.mock("@release-change/logger", () => ({ setLogger: vi.fn() }));
@@ -35,21 +30,6 @@ it("should throw an error if the branch name is empty", async () => {
   vi.mocked(formatDetailedError).mockReturnValue(expectedError);
   await expect(deleteBranchOnRemoteRepository("", mockedContext)).rejects.toThrow(expectedError);
 });
-it("should run the `git push --delete` command", async () => {
-  const mockedCommand = vi
-    .mocked(runCommand)
-    .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
-  await deleteBranchOnRemoteRepository(mockedReleaseBranch, mockedContext);
-  expect(mockedCommand).toHaveBeenCalledWith("git", [
-    "push",
-    "--delete",
-    "origin",
-    mockedReleaseBranch
-  ]);
-  expect(mockedLogger.logInfo).toHaveBeenCalledWith(
-    `Deleted remote branch ${mockedReleaseBranch} successfully.`
-  );
-});
 it("should throw an error if the `git push` command is run and fails", async () => {
   const expectedOutput = "status: 128\n\nstdout: \n\nstderr: Some error message.";
   const expectedError = new Error(
@@ -65,17 +45,26 @@ it("should throw an error if the `git push` command is run and fails", async () 
       }
     }
   );
-  vi.mocked(runCommand).mockResolvedValue({
-    status: 128,
-    stdout: "",
-    stderr: "Some error message."
-  });
-  vi.mocked(formatOutputFromCommandResult).mockReturnValue(expectedOutput);
-  vi.mocked(formatDetailedError).mockReturnValue(expectedError);
+  vi.mocked(runCommand).mockRejectedValue(expectedError);
   await expect(deleteBranchOnRemoteRepository(mockedReleaseBranch, mockedContext)).rejects.toThrow(
     expectedError
   );
   expect(mockedLogger.logError).toHaveBeenCalledWith(
     `Failed to remotely delete branch ${mockedReleaseBranch} on origin.`
+  );
+});
+it("should run the `git push` command", async () => {
+  const mockedCommand = vi
+    .mocked(runCommand)
+    .mockResolvedValue({ status: 0, stdout: "", stderr: "" });
+  await deleteBranchOnRemoteRepository(mockedReleaseBranch, mockedContext);
+  expect(mockedCommand).toHaveBeenCalledWith("git", [
+    "push",
+    "--delete",
+    "origin",
+    mockedReleaseBranch
+  ]);
+  expect(mockedLogger.logInfo).toHaveBeenCalledWith(
+    `Deleted remote branch ${mockedReleaseBranch} successfully.`
   );
 });

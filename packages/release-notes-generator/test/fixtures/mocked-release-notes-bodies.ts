@@ -60,7 +60,7 @@ export const mockedReleaseNotesBodies = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       dependencies: [
-        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
       ]
     },
     formattedBodyForGitHubRelease: `## Major changes
@@ -77,7 +77,7 @@ export const mockedReleaseNotesBodies = [
 
 ## Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `,
     formattedBodyForChangelog: `### Major changes
 
@@ -93,7 +93,7 @@ export const mockedReleaseNotesBodies = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `,
     formattedBodyForPullRequest: `###### Major changes
 
@@ -109,7 +109,7 @@ export const mockedReleaseNotesBodies = [
 
 ###### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `
   },
   {
@@ -124,7 +124,7 @@ export const mockedReleaseNotesBodies = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       changelog:
-        "**Full changelog:** [`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)"
+        "**Full changelog:** [`@monorepo/a@1.2.3...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)"
     },
     formattedBodyForGitHubRelease: `## Major changes
 
@@ -140,7 +140,7 @@ export const mockedReleaseNotesBodies = [
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
 `,
     formattedBodyForChangelog: `### Major changes
 
@@ -156,7 +156,7 @@ export const mockedReleaseNotesBodies = [
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
 `,
     formattedBodyForPullRequest: `###### Major changes
 
@@ -183,10 +183,10 @@ export const mockedReleaseNotesBodies = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       dependencies: [
-        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
       ],
       changelog:
-        "**Full changelog:** [`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)"
+        "**Full changelog:** [`@monorepo/a@1.2.3...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)"
     },
     formattedBodyForGitHubRelease: `## Major changes
 
@@ -202,11 +202,11 @@ export const mockedReleaseNotesBodies = [
 
 ## Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
 `,
     formattedBodyForChangelog: `### Major changes
 
@@ -222,11 +222,11 @@ export const mockedReleaseNotesBodies = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
 `,
     formattedBodyForPullRequest: `###### Major changes
 
@@ -242,7 +242,7 @@ export const mockedReleaseNotesBodies = [
 
 ###### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `
   },
   {
@@ -288,7 +288,7 @@ export const mockedReleaseNotesBodies = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       dependencies: [
-        "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)"
+        "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)"
       ]
     },
     formattedBodyForGitHubRelease: `## Minor changes
@@ -301,7 +301,7 @@ export const mockedReleaseNotesBodies = [
 
 ## Dependencies updates
 
-- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)
+- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)
 `,
     formattedBodyForChangelog: `### Minor changes
 
@@ -313,7 +313,7 @@ export const mockedReleaseNotesBodies = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)
+- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)
 `,
     formattedBodyForPullRequest: `###### Minor changes
 
@@ -325,7 +325,7 @@ export const mockedReleaseNotesBodies = [
 
 ###### Dependencies updates
 
-- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)
+- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)
 `
   },
   {
@@ -337,7 +337,7 @@ export const mockedReleaseNotesBodies = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       changelog:
-        "**Full changelog:** [`@monorepo/a@v1.2.3...@monorepo/a@v1.3.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)"
+        "**Full changelog:** [`@monorepo/a@1.2.3...@monorepo/a@1.3.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)"
     },
     formattedBodyForGitHubRelease: `## Minor changes
 
@@ -349,7 +349,7 @@ export const mockedReleaseNotesBodies = [
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v1.3.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@1.3.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)
 `,
     formattedBodyForChangelog: `### Minor changes
 
@@ -361,7 +361,7 @@ export const mockedReleaseNotesBodies = [
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v1.3.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@1.3.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)
 `,
     formattedBodyForPullRequest: `###### Minor changes
 
@@ -381,10 +381,10 @@ export const mockedReleaseNotesBodies = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       dependencies: [
-        "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)"
+        "[@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)"
       ],
       changelog:
-        "**Full changelog:** [`@monorepo/a@v1.2.3...@monorepo/a@v1.3.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)"
+        "**Full changelog:** [`@monorepo/a@1.2.3...@monorepo/a@1.3.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)"
     },
     formattedBodyForGitHubRelease: `## Minor changes
 
@@ -396,11 +396,11 @@ export const mockedReleaseNotesBodies = [
 
 ## Dependencies updates
 
-- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)
+- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v1.3.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@1.3.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)
 `,
     formattedBodyForChangelog: `### Minor changes
 
@@ -412,11 +412,11 @@ export const mockedReleaseNotesBodies = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)
+- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v1.3.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@1.3.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.3.0)
 `,
     formattedBodyForPullRequest: `###### Minor changes
 
@@ -428,7 +428,7 @@ export const mockedReleaseNotesBodies = [
 
 ###### Dependencies updates
 
-- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.1.0/packages/c)
+- [@monorepo/c@1.1.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.1.0/packages/c)
 `
   },
   {
@@ -456,7 +456,7 @@ export const mockedReleaseNotesBodies = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       dependencies: [
-        "[@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)"
+        "[@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)"
       ]
     },
     formattedBodyForGitHubRelease: `## Patch changes
@@ -465,7 +465,7 @@ export const mockedReleaseNotesBodies = [
 
 ## Dependencies updates
 
-- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)
+- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)
 `,
     formattedBodyForChangelog: `### Patch changes
 
@@ -473,7 +473,7 @@ export const mockedReleaseNotesBodies = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)
+- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)
 `,
     formattedBodyForPullRequest: `###### Patch changes
 
@@ -481,7 +481,7 @@ export const mockedReleaseNotesBodies = [
 
 ###### Dependencies updates
 
-- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)
+- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)
 `
   },
   {
@@ -490,7 +490,7 @@ export const mockedReleaseNotesBodies = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       changelog:
-        "**Full changelog:** [`@monorepo/a@v1.2.3...@monorepo/a@v1.2.4`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)"
+        "**Full changelog:** [`@monorepo/a@1.2.3...@monorepo/a@1.2.4`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)"
     },
     formattedBodyForGitHubRelease: `## Patch changes
 
@@ -498,7 +498,7 @@ export const mockedReleaseNotesBodies = [
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v1.2.4\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@1.2.4\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)
 `,
     formattedBodyForChangelog: `### Patch changes
 
@@ -506,7 +506,7 @@ export const mockedReleaseNotesBodies = [
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v1.2.4\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@1.2.4\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)
 `,
     formattedBodyForPullRequest: `###### Patch changes
 
@@ -519,10 +519,10 @@ export const mockedReleaseNotesBodies = [
         "**release:** add exit code in case the pathname is not found ([`cfd9eed`](https://github.com/user-id/repo-name/commit/cfd9eed163fb42c64ffcd9c163e4462553cec335))"
       ],
       dependencies: [
-        "[@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)"
+        "[@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)"
       ],
       changelog:
-        "**Full changelog:** [`@monorepo/a@v1.2.3...@monorepo/a@v1.2.4`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)"
+        "**Full changelog:** [`@monorepo/a@1.2.3...@monorepo/a@1.2.4`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)"
     },
     formattedBodyForGitHubRelease: `## Patch changes
 
@@ -530,11 +530,11 @@ export const mockedReleaseNotesBodies = [
 
 ## Dependencies updates
 
-- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)
+- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v1.2.4\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@1.2.4\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)
 `,
     formattedBodyForChangelog: `### Patch changes
 
@@ -542,11 +542,11 @@ export const mockedReleaseNotesBodies = [
 
 ### Dependencies updates
 
-- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)
+- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v1.2.4\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@1.2.4\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v1.2.4)
 `,
     formattedBodyForPullRequest: `###### Patch changes
 
@@ -554,7 +554,7 @@ export const mockedReleaseNotesBodies = [
 
 ###### Dependencies updates
 
-- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.1/packages/c)
+- [@monorepo/c@1.0.1](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.1/packages/c)
 `
   },
   {
@@ -566,26 +566,26 @@ export const mockedReleaseNotesBodies = [
   {
     body: {
       dependencies: [
-        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
       ]
     },
     formattedBodyForGitHubRelease: `## Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `,
     formattedBodyForChangelog: `### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `,
     formattedBodyForPullRequest: `###### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `
   },
   {
     body: {
       changelog:
-        "**Full changelog:** [`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)"
+        "**Full changelog:** [`@monorepo/a@1.2.3...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)"
     },
     formattedBodyForGitHubRelease: "",
     formattedBodyForChangelog: "",
@@ -594,30 +594,30 @@ export const mockedReleaseNotesBodies = [
   {
     body: {
       dependencies: [
-        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)"
+        "[@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)"
       ],
       changelog:
-        "**Full changelog:** [`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)"
+        "**Full changelog:** [`@monorepo/a@1.2.3...@monorepo/a@2.0.0`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)"
     },
     formattedBodyForGitHubRelease: `## Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
 `,
     formattedBodyForChangelog: `### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 
 ---
 
-**Full changelog:** [\`@monorepo/a@v1.2.3...@monorepo/a@v2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
+**Full changelog:** [\`@monorepo/a@1.2.3...@monorepo/a@2.0.0\`](https://github.com/user-id/repo-name/compare/%40monorepo%2Fa%40v1.2.3...%40monorepo%2Fa%40v2.0.0)
 `,
     formattedBodyForPullRequest: `###### Dependencies updates
 
-- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@v1.0.0/packages/c)
+- [@monorepo/c@1.0.0](https://github.com/user-id/repo-name/tree/@monorepo/c@1.0.0/packages/c)
 `
   }
 ];
