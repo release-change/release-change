@@ -17,6 +17,11 @@ Install package for Node.js:
 ```
 pnpm add --save-dev @release-change/semver
 ```
+You can also install it using `yarn`:
+
+```
+yarn add --dev @release-change/semver
+```
 You can also install it using `npm`:
 
 ```
