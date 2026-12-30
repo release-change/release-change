@@ -160,14 +160,46 @@ it("should call `checkRepository`", async () => {
     mockedLogger
   );
 });
-it("should set committer name if CI is usable", async () => {
+it("should not get committer identity if dry-run mode is enabled", async () => {
+  const mockedConfig = {
+    debug: mockedContextBase.config.debug,
+    dryRun: true,
+    branches: ["main"],
+    isMonorepo: false,
+    remoteName: "origin",
+    repositoryUrl: "https://github.com/user-id/repo-name",
+    releaseType: { main: { channel: "default" } }
+  };
+  vi.mocked(getConfig).mockReturnValue(mockedConfig);
+  vi.mocked(setConfig).mockReturnValue(mockedConfig);
   vi.mocked(isUsableEnvironment).mockReturnValue(true);
-  await run(mockedCliOptions, mockedContextBase);
-  expect(mockedContextBase).toEqual(
-    expect.objectContaining({
-      env: expect.objectContaining({ RELEASE_CHANGE_USER: "mocked-committer-name[bot]" })
-    })
-  );
+  vi.mocked(setCommitterName).mockClear();
+  vi.mocked(setCommitterEmail).mockClear();
+  const mockedContextBaseWithDryRun = {
+    ...mockedContextBase,
+    env: {},
+    nextRelease: {}
+  };
+  await run(mockedCliOptions, mockedContextBaseWithDryRun);
+  expect(setCommitterName).not.toHaveBeenCalled();
+  expect(setCommitterEmail).not.toHaveBeenCalled();
+  expect(mockedContextBaseWithDryRun.env).toEqual({});
+});
+it("should set committer identity if CI is usable and dry-run mode is disabled", async () => {
+  vi.mocked(isUsableEnvironment).mockReturnValue(true);
+  const mockedContextBaseWithNextRelease = {
+    ...mockedContextBase,
+    env: {},
+    nextRelease: {}
+  };
+  await run(mockedCliOptions, mockedContextBaseWithNextRelease);
+  expect(mockedContextBaseWithNextRelease.env).toEqual({
+    GIT_AUTHOR_NAME: "mocked-committer-name[bot]",
+    GIT_AUTHOR_EMAIL: "0+mocked-committer-name[bot]@users.noreply.github.com",
+    GIT_COMMITTER_NAME: "mocked-committer-name[bot]",
+    GIT_COMMITTER_EMAIL: "0+mocked-committer-name[bot]@users.noreply.github.com",
+    RELEASE_CHANGE_USER: "mocked-committer-name[bot]"
+  });
 });
 it("should set last release if CI is usable", async () => {
   vi.mocked(isUsableEnvironment).mockReturnValue(true);
