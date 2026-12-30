@@ -5,6 +5,7 @@ import { getIssueAndPullRequestToken } from "@release-change/ci";
 import { setLogger } from "@release-change/logger";
 import {
   deepInspectObject,
+  expurgateSecrets,
   formatDetailedError,
   GITHUB_API_ACCEPT_HEADER,
   GITHUB_API_VERSION
@@ -59,7 +60,7 @@ ${errorsBody}
 
 ---`;
     const requestBody = {
-      body: commentBody
+      body: expurgateSecrets(commentBody, env)
     };
     const failCommentResponse = await fetch(uri, {
       method: "POST",

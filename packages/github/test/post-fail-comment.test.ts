@@ -1,6 +1,7 @@
 import { getIssueAndPullRequestToken } from "@release-change/ci";
 import { checkErrorType, setLogger } from "@release-change/logger";
 import {
+  expurgateSecrets,
   formatDetailedError,
   GITHUB_API_ACCEPT_HEADER,
   GITHUB_API_VERSION
@@ -17,7 +18,7 @@ import { mockedFailComments } from "./fixtures/mocked-fail-comments.js";
 import { mockedFailureFetches } from "./fixtures/mocked-failure-fetches.js";
 import { mockedFetch } from "./fixtures/mocked-fetch.js";
 import { mockedLogger } from "./fixtures/mocked-logger.js";
-import { mockedIssuePRToken } from "./fixtures/mocked-token.js";
+import { mockedIssuePRToken, mockedToken } from "./fixtures/mocked-token.js";
 import { mockedUriForComments } from "./fixtures/mocked-uri.js";
 
 global.fetch = mockedFetch;
@@ -25,6 +26,7 @@ global.fetch = mockedFetch;
 vi.mock("@release-change/shared", () => ({
   formatDetailedError: vi.fn(),
   runCommand: vi.fn(),
+  expurgateSecrets: vi.fn(),
   GITHUB_API_VERSION: "2026-03-10",
   GITHUB_API_ACCEPT_HEADER: "application/vnd.github+json"
 }));
@@ -108,6 +110,9 @@ describe.each(mockedFailComments)(
         statusText: "Created",
         json: () => Promise.resolve({ message: "Created" })
       });
+      vi.mocked(expurgateSecrets).mockReturnValue(
+        expectedBody.replaceAll(mockedToken, "***").replaceAll(mockedIssuePRToken, "***")
+      );
       await postFailComment(reference, context);
       expect(mockedFetch).toHaveBeenCalledWith(mockedUriForComments, {
         method: "POST",

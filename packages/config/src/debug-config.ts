@@ -1,7 +1,7 @@
 import type { Context } from "@release-change/shared";
 
 import { setLogger } from "@release-change/logger";
-import { deepInspectObject } from "@release-change/shared";
+import { deepInspectObject, expurgateSecrets } from "@release-change/shared";
 
 import { getConfigFile } from "./get-config-file.js";
 
@@ -24,6 +24,6 @@ export const debugConfig = (context: Context): void => {
       ? `Config loaded from \`${cwd}/${CONFIG_FILE_NAME}\``
       : "Config file not found";
     logger.logDebug(configFileResult);
-    logger.logDebug(deepInspectObject(config));
+    logger.logDebug(expurgateSecrets(deepInspectObject(config), env));
   }
 };
