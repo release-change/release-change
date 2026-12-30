@@ -54,7 +54,7 @@ export const prepareReleaseNotes = (
                 const sanitisedDescription = description ?? "";
                 const changeItem = `${
                   scope ? `**${scope}:** ${sanitisedDescription}` : sanitisedDescription
-                } ([\`${abbreviatedSha}\`](${repositoryUrl.replace(".git", "")}/commit/${sha}))`;
+                } ([\`${abbreviatedSha}\`](${repositoryUrl.replace(/\.git$/, "")}/commit/${sha}))`;
                 switch (releaseType) {
                   case "major":
                     majorChanges.push(changeItem);
@@ -78,13 +78,13 @@ export const prepareReleaseNotes = (
                 );
                 if (packageNextRelease) {
                   const { name, pathname, gitTag, version } = packageNextRelease;
-                  const updateItem = `[${name}@${version}](${repositoryUrl.replace(".git", "")}/tree/${gitTag}/${pathname})`;
+                  const updateItem = `[${name}@${version}](${repositoryUrl.replace(/\.git$/, "")}/tree/${gitTag}/${pathname})`;
                   dependenciesUpdates.push(updateItem);
                 }
               }
             }
             const fullChangelog = lastGitTag
-              ? `**Full changelog:** [\`${lastGitTag}...${gitTag}\`](${repositoryUrl.replace(".git", "")}/compare/${lastGitTag}...${gitTag})`
+              ? `**Full changelog:** [\`${lastGitTag}...${gitTag}\`](${repositoryUrl.replace(/\.git$/, "")}/compare/${lastGitTag}...${gitTag})`
               : "";
             const releaseNotesBody: ReleaseNotes["body"] = {};
             if (majorChanges.length) releaseNotesBody.major = majorChanges;

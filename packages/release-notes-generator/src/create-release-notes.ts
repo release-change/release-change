@@ -65,7 +65,7 @@ export const createReleaseNotes = async (
     const releaseInfo: ReleaseInfoGithub = {
       type: "github",
       name: "GitHub release",
-      url: `${repositoryUrl.replace(".git", "")}/releases/tag/${tagName}`
+      url: `${repositoryUrl.replace(/\.git$/, "")}/releases/tag/${tagName}`
     };
     context.releaseInfos.push(releaseInfo);
     if (debug) {
