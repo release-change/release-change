@@ -1,7 +1,7 @@
 import type { DetailedError } from "@release-change/shared";
 
 import { addErrorToContext, setLogger } from "@release-change/logger";
-import { assert, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { checkAuthorisation } from "../src/check-authorisation.js";
 import { checkPushPermissions } from "../src/index.js";
@@ -35,6 +35,10 @@ vi.mocked(addErrorToContext).mockImplementation((error, context) => {
   }
 });
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 it("should log an error message when an error is thrown", async () => {
   const mockedError = new Error("Error: Error message.", {
     cause: {
@@ -46,6 +50,7 @@ it("should log an error message when an error is thrown", async () => {
   vi.spyOn(process, "exit").mockImplementation(code => {
     throw new Error(`process.exit called with code ${code}`);
   });
+  vi.mocked(isBranchUpToDate).mockResolvedValue(true);
   vi.mocked(checkAuthorisation).mockRejectedValueOnce(mockedError);
   await expect(
     checkPushPermissions(mockedRepositoryUrl, mockedContextWithEligibleBranch)

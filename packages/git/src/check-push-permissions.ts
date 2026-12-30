@@ -18,14 +18,16 @@ export const checkPushPermissions = async (
   const logger = setLogger(config.debug);
   logger.setScope("git");
   try {
-    await checkAuthorisation(repositoryUrl, context);
     if (branch && config.branches.includes(branch)) {
       if (!(await isBranchUpToDate(branch, context))) {
         logger.logWarn(
           `The local branch ${branch} is behind the remote one; therefore, a new version will not be published.`
         );
         context.config.dryRun = true;
-      } else logger.logSuccess("Allowed to push to the Git repository.");
+      } else {
+        await checkAuthorisation(repositoryUrl, context);
+        logger.logSuccess("Allowed to push to the Git repository.");
+      }
     }
   } catch (error) {
     logger.logError("Not allowed to push to the Git repository.");
