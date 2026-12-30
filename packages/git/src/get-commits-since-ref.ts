@@ -44,6 +44,6 @@ export const getCommitsSinceRef = (context: Context): Commit[] => {
     logger.logError("Failed to find commits.");
     logger.logError(checkErrorType(error));
     addErrorToContext(error, context);
-    process.exit(process.exitCode);
+    process.exit(process.exitCode ?? 1);
   }
 };
