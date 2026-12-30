@@ -124,8 +124,8 @@ mutation EnablePullRequestAutoMerge(
           logger.logDebug(`GraphQL variables: ${deepInspectObject(variables)}`);
           logger.logDebug(`Response JSON: ${deepInspectObject(enableAutoMergeResponseData)}`);
         }
-        const { data } = enableAutoMergeResponseData;
-        if (data) {
+        const { data, errors } = enableAutoMergeResponseData;
+        if (data && !errors) {
           logger.logInfo(
             `Enabled the auto-merge for the pull request with the ${mergeMethod} method.`
           );
