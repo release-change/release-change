@@ -10,9 +10,9 @@ import {
   commitKeyValueFooter,
   commitMessage,
   mockedCommitSample,
-  mockedCommits,
-  mockedCommitsInMonorepo
+  mockedCommits
 } from "./fixtures/mocked-commits.js";
+import { mockedCommitsInMonorepo } from "./fixtures/mocked-commits-in-monorepo.js";
 import { mockedContext, mockedContextInMonorepo } from "./fixtures/mocked-context.js";
 
 vi.mock("@release-change/shared", () => ({
