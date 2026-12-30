@@ -69,7 +69,9 @@ export const preparePublishing = async (
           }
           if (packageManager === "pnpm") args.push("--no-git-checks");
           if (packageManager === "yarn") args.unshift("npm");
-          if (isCi && isProvenanceAllowed(packageManifest)) args.push("--provenance");
+          if (isCi && env.ACTIONS_ID_TOKEN_REQUEST_URL && isProvenanceAllowed(packageManifest)) {
+            args.push("--provenance");
+          }
           if (debug) {
             logger.logDebug(`Publishing info prepared for ${packageName} package:`);
             logger.logDebug(deepInspectObject(packagePublishing));

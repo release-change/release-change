@@ -10,7 +10,11 @@ import { assert, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { preparePublishing } from "../src/index.js";
 import { isProvenanceAllowed } from "../src/is-provenance-allowed.js";
-import { mockedContext, mockedContextWithNoNpmPublish } from "./fixtures/mocked-context.js";
+import {
+  mockedContext,
+  mockedContextWithIdToken,
+  mockedContextWithNoNpmPublish
+} from "./fixtures/mocked-context.js";
 import { mockedLogger } from "./fixtures/mocked-logger.js";
 import { mockedNextReleases } from "./fixtures/mocked-next-releases.js";
 import { packageManagers } from "./fixtures/mocked-package-managers.js";
@@ -128,6 +132,14 @@ describe.each(mockedNextReleases)("for package $name and version $version", next
           authTokenExists: true
         }
       };
+      const contextWithIdToken: Context = {
+        ...mockedContextWithIdToken,
+        nextRelease: [nextRelease],
+        authToken: {
+          fileExists: true,
+          authTokenExists: true
+        }
+      };
       const expectedPackagePublishing: PackagePublishing = {
         name: name,
         packageManifestName: packageManifestContent.name,
@@ -154,11 +166,18 @@ describe.each(mockedNextReleases)("for package $name and version $version", next
       });
       it("should prepare the publishing with the expected values and without provenance if provenance is not allowed", async () => {
         vi.mocked(isProvenanceAllowed).mockReturnValue(false);
+        assert.deepEqual(
+          await preparePublishing(nextRelease, contextWithIdToken),
+          expectedPackagePublishing
+        );
+      });
+      it("should prepare the publishing with the expected values and without provenance if the `ACTIONS_ID_TOKEN_REQUEST_URL` environment variable is not available", async () => {
+        vi.mocked(isProvenanceAllowed).mockReturnValue(true);
         assert.deepEqual(await preparePublishing(nextRelease, context), expectedPackagePublishing);
       });
-      it("should prepare the publishing with the expected values and with provenance", async () => {
+      it("should prepare the publishing with the expected values and with provenance if the `ACTIONS_ID_TOKEN_REQUEST_URL` environment variable is provided", async () => {
         vi.mocked(isProvenanceAllowed).mockReturnValue(true);
-        assert.deepEqual(await preparePublishing(nextRelease, context), {
+        assert.deepEqual(await preparePublishing(nextRelease, contextWithIdToken), {
           ...expectedPackagePublishing,
           args: [...expectedArgs, "--provenance"]
         });
