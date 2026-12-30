@@ -60,7 +60,7 @@ export const closeIssue = async (number: number, context: Context): Promise<void
     const { message, documentation_url: documentationUrl } = responseError;
     const documentationReference = documentationUrl ? ` See ${documentationUrl}.` : "";
     logger.logError(`Failed to close issue #${number}.`);
-    process.exitCode = status;
+    process.exitCode = 1;
     throw formatDetailedError({
       title: "Failed to close the issue",
       message: `${message}${documentationReference}`,

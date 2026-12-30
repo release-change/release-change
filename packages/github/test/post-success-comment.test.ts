@@ -78,7 +78,7 @@ describe.each(mockedSuccessComments)(
       expect(mockedLogger.logError).toHaveBeenCalledWith(
         `Failed to post the success comment on ${type} #${reference.number}.`
       );
-      expect(process.exitCode).toBe(response.status);
+      expect(process.exitCode).toBe(1);
     });
     it("should log a warning message if the URI is not found", async () => {
       const baseContext = isMonorepo

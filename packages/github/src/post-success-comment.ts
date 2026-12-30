@@ -94,7 +94,7 @@ export const postSuccessComment = async (reference: Reference, context: Context)
       const { message, documentation_url: documentationUrl } = responseError;
       const documentationReference = documentationUrl ? ` See ${documentationUrl}.` : "";
       logger.logError(`Failed to post the success comment on ${issueType} #${number}.`);
-      process.exitCode = status;
+      process.exitCode = 1;
       throw formatDetailedError({
         title: "Failed to post the success comment",
         message: `${message}${documentationReference}`,

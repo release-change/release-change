@@ -74,7 +74,7 @@ describe.each(mockedPullRequestsAndIssuesToTag)(
       expect(mockedLogger.logError).toHaveBeenCalledWith(
         `Failed to tag ${type} #${mockedIssueNumber}.`
       );
-      expect(process.exitCode).toBe(response.status);
+      expect(process.exitCode).toBe(1);
     });
     it("should log a warning message if the URI is not found", async () => {
       vi.mocked(mockedFetch).mockResolvedValue({

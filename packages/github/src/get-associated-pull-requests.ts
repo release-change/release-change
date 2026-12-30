@@ -66,7 +66,7 @@ export const getAssociatedPullRequests = async (
     return associatedPullRequest;
   }
   if (status === 404) {
-    process.exitCode = 404;
+    process.exitCode = 1;
     throw formatDetailedError({
       title: "Failed to get the associated pull requests",
       message: `Failed to fetch URI ${uri}.`,
@@ -79,7 +79,7 @@ export const getAssociatedPullRequests = async (
   const { message, documentation_url: documentationUrl } = responseError;
   const documentationReference = documentationUrl ? ` See ${documentationUrl}.` : "";
   if (status === 403 || status === 409 || status === 429) {
-    process.exitCode = status;
+    process.exitCode = 1;
     throw formatDetailedError({
       title: "Failed to get the associated pull requests",
       message: `${message}${documentationReference}`,
@@ -88,7 +88,7 @@ export const getAssociatedPullRequests = async (
       }
     });
   }
-  process.exitCode = status;
+  process.exitCode = 1;
   throw formatDetailedError({
     title: "Failed to get the associated pull requests",
     message,

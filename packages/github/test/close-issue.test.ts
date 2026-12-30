@@ -47,7 +47,7 @@ it.each(mockedFailureFetches)("$title", async ({ response, expectedError }) => {
   expect(mockedLogger.logError).toHaveBeenCalledWith(
     `Failed to close issue #${mockedIssueNumber}.`
   );
-  expect(process.exitCode).toBe(response.status);
+  expect(process.exitCode).toBe(1);
 });
 it("should log a warning message if the URI is not found", async () => {
   vi.mocked(mockedFetch).mockResolvedValue({

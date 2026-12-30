@@ -97,7 +97,7 @@ ${PR_FOOTER}`;
     const { message, documentation_url: documentationUrl } = responseError;
     const documentationReference = documentationUrl ? ` See ${documentationUrl}.` : "";
     logger.logError("Failed to create the pull request.");
-    process.exitCode = status;
+    process.exitCode = 1;
     throw formatDetailedError({
       title: "Failed to create the pull request",
       message: `${message}${documentationReference}`,

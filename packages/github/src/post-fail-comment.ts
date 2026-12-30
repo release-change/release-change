@@ -94,7 +94,7 @@ ${errorsBody}
       const { message, documentation_url: documentationUrl } = responseError;
       const documentationReference = documentationUrl ? ` See ${documentationUrl}.` : "";
       logger.logError(`Failed to post the fail comment on ${issueType} #${number}.`);
-      process.exitCode = status;
+      process.exitCode = 1;
       throw formatDetailedError({
         title: "Failed to post the fail comment",
         message: `${message}${documentationReference}`,
