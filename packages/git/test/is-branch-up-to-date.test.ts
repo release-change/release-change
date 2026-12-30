@@ -21,11 +21,11 @@ it("should return `false` if no remote name is defined", async () => {
   vi.mocked(getRemoteName).mockReturnValue(Promise.resolve(null));
   expect(await isBranchUpToDate(mockedBranch, mockedContext)).toBe(false);
 });
-it("should return `false` if `git rev-list` returns a non-empty string", async () => {
+it("should return `false` if `git rev-list` returns a non-zero count", async () => {
   vi.mocked(getRemoteName).mockReturnValue(Promise.resolve(mockedRemoteName));
   vi.mocked(runCommandSync).mockReturnValue({
     status: 0,
-    stdout: "fake-commit",
+    stdout: "1",
     stderr: ""
   });
   expect(await isBranchUpToDate(mockedBranch, mockedContext)).toBe(false);
@@ -34,15 +34,15 @@ it("should return `false` if `git rev-list` returns a non-empty string", async (
   });
   expect(runCommandSync).toHaveBeenCalledWith(
     "git",
-    ["rev-list", `@{u}..${mockedRemoteName}/${mockedBranch}`],
+    ["rev-list", "--count", `HEAD..${mockedRemoteName}/${mockedBranch}`],
     { cwd: mockedCwd }
   );
 });
-it("should return `true` if `git rev-list` returns an empty string", async () => {
+it("should return `true` if `git rev-list` returns a zero count", async () => {
   vi.mocked(getRemoteName).mockReturnValue(Promise.resolve(mockedRemoteName));
   vi.mocked(runCommandSync).mockReturnValue({
     status: 0,
-    stdout: "",
+    stdout: "0",
     stderr: ""
   });
   expect(await isBranchUpToDate(mockedBranch, mockedContext)).toBe(true);
@@ -51,7 +51,7 @@ it("should return `true` if `git rev-list` returns an empty string", async () =>
   });
   expect(runCommandSync).toHaveBeenCalledWith(
     "git",
-    ["rev-list", `@{u}..${mockedRemoteName}/${mockedBranch}`],
+    ["rev-list", "--count", `HEAD..${mockedRemoteName}/${mockedBranch}`],
     { cwd: mockedCwd }
   );
 });
