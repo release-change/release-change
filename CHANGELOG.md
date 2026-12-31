@@ -1,5 +1,33 @@
 # release-change
 
+## 0.10.2
+
+### Patch changes
+
+- **commit-analyser:** better parse footer keys ([`5ae5d62`](https://github.com/release-change/release-change/commit/5ae5d623d9677ad9179139025edc97a2bb6f0229))
+- **shared:** replace secrets if at least 8 characters long ([`d52f958`](https://github.com/release-change/release-change/commit/d52f9585f23e94c2a9ecb6caa4303d1a14076b2b))
+- **config:** expurgate secrets when logging environment variables for debugging purposes ([`1c850f3`](https://github.com/release-change/release-change/commit/1c850f3cd7d4f726e1a8ef7dc8ace9e6020acb6f))
+- **git:** trim result ([`9e8200e`](https://github.com/release-change/release-change/commit/9e8200e0523859fb982be3d3730ad72d60b52e50))
+- **cli:** get committer identity outside dry-run mode ([`2dc42f5`](https://github.com/release-change/release-change/commit/2dc42f59c9a72e41c18838e3b06ab0423514ef46))
+- use exit code 1 instead of HTTP status ([`882c9dc`](https://github.com/release-change/release-change/commit/882c9dcaa7863102557af960b22765d6837f0dad))
+- **github:** throw error when request is rejected ([`55941d2`](https://github.com/release-change/release-change/commit/55941d27ab8331c10208168d67a01ebf4f9d34e5))
+- **release-notes-generator:** fix pattern to replace ([`dc83ec3`](https://github.com/release-change/release-change/commit/dc83ec3eeac8ba19ea1a31aa9dea90cff83aadeb))
+- **npm:** check availability of `ACTIONS_ID_TOKEN_REQUEST_URL` environment variable to add `--provenance` ([`45dd9b6`](https://github.com/release-change/release-change/commit/45dd9b6d894544abaefae0085060c50f00568442))
+- **github:** announce warning if both data and errors and sent by GraphQL ([`091bcd1`](https://github.com/release-change/release-change/commit/091bcd1fd1896e83ca1fedb64fbe2968c2c535cc))
+- **git:** check branch update before checking authorisation ([`fb2f95f`](https://github.com/release-change/release-change/commit/fb2f95f4ff5968371316069ebfc1477931e10f98))
+- **git:** count commits between HEAD and remote branch ([`8e9b4ba`](https://github.com/release-change/release-change/commit/8e9b4ba6b7f81ce4020acd6439a5b788eac82ae6))
+- **commit-analyser:** better parse commits leading to release ([`8a7d9e2`](https://github.com/release-change/release-change/commit/8a7d9e29a1261dba8b8967ecca0191ce878a0d16))
+- **git:** exit with non-zero code when catching errors ([`119db4f`](https://github.com/release-change/release-change/commit/119db4f5b3fda0122d8e432bcfbd135a21c21e5a))
+- **git:** deactivate Git escaping ([`e038ff5`](https://github.com/release-change/release-change/commit/e038ff531365068a2425f678c9c7254db3f60dd2))
+- **commit-analyser:** better parse file names in commit messages ([`9310d8f`](https://github.com/release-change/release-change/commit/9310d8f3ee4bc1dc03e592312762f3dbfd2dfd31))
+- **get-packages:** anchor glob pattern regular expressions ([`8606179`](https://github.com/release-change/release-change/commit/86061799fe754df2b37f0efd103460ce38340bd2))
+- **get-packages:** better parse `pnpm-workspace.yaml` files ([`a77653e`](https://github.com/release-change/release-change/commit/a77653ec8a6e3a73f99a2b950fd36e8e0ac4a40d))
+- **shared:** expurgate secrets ([`fafce45`](https://github.com/release-change/release-change/commit/fafce45dd542351eb483cb57eb2ef277b8c1508a))
+
+---
+
+**Full changelog:** [`v0.10.1...v0.10.2`](https://github.com/release-change/release-change/compare/v0.10.1...v0.10.2)
+
 ## 0.10.1
 
 ### Patch changes
