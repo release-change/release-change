@@ -1,5 +1,24 @@
 # @release-change/commit-analyser
 
+## 0.5.6
+
+### Patch changes
+
+- **commit-analyser:** better parse footer keys ([`5ae5d62`](https://github.com/release-change/release-change/commit/5ae5d623d9677ad9179139025edc97a2bb6f0229))
+- **commit-analyser:** better parse commits leading to release ([`8a7d9e2`](https://github.com/release-change/release-change/commit/8a7d9e29a1261dba8b8967ecca0191ce878a0d16))
+- **commit-analyser:** better parse file names in commit messages ([`9310d8f`](https://github.com/release-change/release-change/commit/9310d8f3ee4bc1dc03e592312762f3dbfd2dfd31))
+
+### Dependencies updates
+
+- [@release-change/config@0.5.5](https://github.com/release-change/release-change/tree/@release-change/config@0.5.5/packages/config)
+- [@release-change/get-packages@0.5.6](https://github.com/release-change/release-change/tree/@release-change/get-packages@0.5.6/packages/get-packages)
+- [@release-change/logger@0.5.4](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.4/packages/logger)
+- [@release-change/shared@0.5.4](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.4/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/commit-analyser@0.5.5...@release-change/commit-analyser@0.5.6`](https://github.com/release-change/release-change/compare/@release-change/commit-analyser@0.5.5...@release-change/commit-analyser@0.5.6)
+
 ## 0.5.5
 
 ### Patch changes
