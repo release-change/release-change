@@ -25,7 +25,7 @@ export const getPnpmGlobPatterns = (content: string): GlobPatterns | null => {
         )
     : [
         ...(groups?.block ?? "").matchAll(
-          /^[ \t]*-[ \t]*(?<quote>['"]?)(?<pattern>[^'"#\r\n]+?)\k<quote>[ \t]*(?:#.*)?\r?$/gm
+          /^[ \t]*-[ \t]*(?<quote>['"]?)(?<pattern>[^'"#\s](?:[^'"#\r\n]*[^'"#\s])?)\k<quote>[ \t]*(?:#.*)?\r?$/gm
         )
       ].map(match => match.groups?.pattern ?? "");
   for (const match of matches) {
