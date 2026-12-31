@@ -23,8 +23,8 @@ const commitsSets = [
     commits: mockedCommits,
     expected: mockedCommitsInArray,
     expectedNumber: mockedCommitsInArray.length,
-    commandWithoutTag: "git log",
-    commandWithTag: "git log v1.0.0..HEAD"
+    commandWithoutTag: "git -c core.quotePath=false log",
+    commandWithTag: "git -c core.quotePath=false log v1.0.0..HEAD"
   },
   {
     isMonorepo: true,
@@ -32,8 +32,8 @@ const commitsSets = [
     commits: mockedCommitsInMonorepo,
     expected: mockedCommitsInMonorepoInArray,
     expectedNumber: mockedCommitsInMonorepoInArray.length,
-    commandWithoutTag: "git log --name-only",
-    commandWithTag: "git log --name-only v1.0.0..HEAD"
+    commandWithoutTag: "git -c core.quotePath=false log --name-only",
+    commandWithTag: "git -c core.quotePath=false log --name-only v1.0.0..HEAD"
   }
 ];
 
@@ -77,11 +77,11 @@ it("should log an error message when an error is caught", () => {
   });
   const expectedError = new Error("Error", {
     cause: {
-      title: "Failed to run the `git log` command",
+      title: "Failed to run the `git` command",
       message: "The command failed with status 128.",
       details: {
         output: "Error",
-        command: "git log"
+        command: "git -c core.quotePath=false log"
       }
     }
   });

@@ -1,6 +1,6 @@
 import { getIssueAndPullRequestToken } from "@release-change/ci";
 import { setLogger } from "@release-change/logger";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   enableAutoMerge,
@@ -117,39 +117,69 @@ it("should not fetch the GitHub GraphQL API if no commmits are provided", async 
   );
   expect(mockedFetch).not.toHaveBeenCalled();
 });
-it.each(mockedAutoMergeEnablings)(
-  "should enable the auto-merge with the appropriate method",
-  async ({
+describe.each(mockedAutoMergeEnablings)(
+  "for $mergeOptions and merge method $expectedMergeMethod",
+  ({
     pullRequestReference,
     mergeOptions,
     expectedMergeMethod,
     expectedCommitHeadline,
     expectedCommitBody
   }) => {
-    vi.mocked(mockedFetch).mockResolvedValue({
-      json: () =>
-        Promise.resolve({
-          data: {
-            enablePullRequestAutoMerge: {
-              pullRequest: {
-                number: pullRequestReference.pullRequestNumber,
-                autoMergeRequest: {
-                  mergeMethod: expectedMergeMethod
+    it("should log a warning when the response has both data and errors", async () => {
+      vi.mocked(mockedFetch).mockResolvedValue({
+        json: () =>
+          Promise.resolve({
+            data: {
+              enablePullRequestAutoMerge: {
+                pullRequest: {
+                  number: pullRequestReference.pullRequestNumber,
+                  autoMergeRequest: {
+                    mergeMethod: expectedMergeMethod
+                  }
+                }
+              }
+            },
+            errors: [
+              {
+                message: "Error message 1"
+              },
+              {
+                message: "Error message 2"
+              }
+            ]
+          })
+      });
+      await enableAutoMerge(pullRequestReference, mergeOptions, mockedContext);
+      expect(mockedLogger.logWarn).toHaveBeenCalledWith(
+        "Failed to enable the auto-merge for the pull request."
+      );
+    });
+    it("should enable the auto-merge with the appropriate method", async () => {
+      vi.mocked(mockedFetch).mockResolvedValue({
+        json: () =>
+          Promise.resolve({
+            data: {
+              enablePullRequestAutoMerge: {
+                pullRequest: {
+                  number: pullRequestReference.pullRequestNumber,
+                  autoMergeRequest: {
+                    mergeMethod: expectedMergeMethod
+                  }
                 }
               }
             }
-          }
-        })
-    });
-    await enableAutoMerge(pullRequestReference, mergeOptions, mockedContext);
-    expect(mockedFetch).toHaveBeenCalledWith(GITHUB_GRAPHQL_API_ENDPOINT, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${mockedIssuePRToken}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        query: `
+          })
+      });
+      await enableAutoMerge(pullRequestReference, mergeOptions, mockedContext);
+      expect(mockedFetch).toHaveBeenCalledWith(GITHUB_GRAPHQL_API_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${mockedIssuePRToken}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          query: `
 mutation EnablePullRequestAutoMerge(
   $pullRequestId: ID!,
   $mergeMethod: PullRequestMergeMethod!,
@@ -170,52 +200,83 @@ mutation EnablePullRequestAutoMerge(
   }
 }
 `,
-        variables: {
-          pullRequestId: mockedNodeId,
-          mergeMethod: expectedMergeMethod,
-          commitHeadline: expectedCommitHeadline,
-          commitBody: expectedCommitBody
-        }
-      })
+          variables: {
+            pullRequestId: mockedNodeId,
+            mergeMethod: expectedMergeMethod,
+            commitHeadline: expectedCommitHeadline,
+            commitBody: expectedCommitBody
+          }
+        })
+      });
+      expect(mockedLogger.logInfo).toHaveBeenCalledWith(
+        `Enabled the auto-merge for the pull request with the ${expectedMergeMethod} method.`
+      );
     });
-    expect(mockedLogger.logInfo).toHaveBeenCalledWith(
-      `Enabled the auto-merge for the pull request with the ${expectedMergeMethod} method.`
-    );
   }
 );
-it.each(mockedAutoMergeEnablingsInMonorepo)(
-  "should enable the auto-merge with the appropriate method in monorepo",
-  async ({
+describe.each(mockedAutoMergeEnablingsInMonorepo)(
+  "for $mergeOptions and merge method $expectedMergeMethod",
+  ({
     pullRequestReference,
     mergeOptions,
     expectedMergeMethod,
     expectedCommitHeadline,
     expectedCommitBody
   }) => {
-    vi.mocked(mockedFetch).mockResolvedValue({
-      json: () =>
-        Promise.resolve({
-          data: {
-            enablePullRequestAutoMerge: {
-              pullRequest: {
-                number: pullRequestReference.pullRequestNumber,
-                autoMergeRequest: {
-                  mergeMethod: expectedMergeMethod
+    it("should log a warning when the response has both data and errors", async () => {
+      vi.mocked(mockedFetch).mockResolvedValue({
+        json: () =>
+          Promise.resolve({
+            data: {
+              enablePullRequestAutoMerge: {
+                pullRequest: {
+                  number: pullRequestReference.pullRequestNumber,
+                  autoMergeRequest: {
+                    mergeMethod: expectedMergeMethod
+                  }
+                }
+              }
+            },
+            errors: [
+              {
+                message: "Error message 1"
+              },
+              {
+                message: "Error message 2"
+              }
+            ]
+          })
+      });
+      await enableAutoMerge(pullRequestReference, mergeOptions, mockedContextInMonorepo);
+      expect(mockedLogger.logWarn).toHaveBeenCalledWith(
+        "Failed to enable the auto-merge for the pull request."
+      );
+    });
+    it("should enable the auto-merge with the appropriate method in monorepo", async () => {
+      vi.mocked(mockedFetch).mockResolvedValue({
+        json: () =>
+          Promise.resolve({
+            data: {
+              enablePullRequestAutoMerge: {
+                pullRequest: {
+                  number: pullRequestReference.pullRequestNumber,
+                  autoMergeRequest: {
+                    mergeMethod: expectedMergeMethod
+                  }
                 }
               }
             }
-          }
-        })
-    });
-    await enableAutoMerge(pullRequestReference, mergeOptions, mockedContextInMonorepo);
-    expect(mockedFetch).toHaveBeenCalledWith(GITHUB_GRAPHQL_API_ENDPOINT, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${mockedIssuePRToken}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        query: `
+          })
+      });
+      await enableAutoMerge(pullRequestReference, mergeOptions, mockedContextInMonorepo);
+      expect(mockedFetch).toHaveBeenCalledWith(GITHUB_GRAPHQL_API_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${mockedIssuePRToken}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          query: `
 mutation EnablePullRequestAutoMerge(
   $pullRequestId: ID!,
   $mergeMethod: PullRequestMergeMethod!,
@@ -236,16 +297,17 @@ mutation EnablePullRequestAutoMerge(
   }
 }
 `,
-        variables: {
-          pullRequestId: mockedNodeId,
-          mergeMethod: expectedMergeMethod,
-          commitHeadline: expectedCommitHeadline,
-          commitBody: expectedCommitBody
-        }
-      })
+          variables: {
+            pullRequestId: mockedNodeId,
+            mergeMethod: expectedMergeMethod,
+            commitHeadline: expectedCommitHeadline,
+            commitBody: expectedCommitBody
+          }
+        })
+      });
+      expect(mockedLogger.logInfo).toHaveBeenCalledWith(
+        `Enabled the auto-merge for the pull request with the ${expectedMergeMethod} method.`
+      );
     });
-    expect(mockedLogger.logInfo).toHaveBeenCalledWith(
-      `Enabled the auto-merge for the pull request with the ${expectedMergeMethod} method.`
-    );
   }
 );

@@ -5,7 +5,9 @@ type CommitType = Pick<Commit, "message" | "footer">;
 const commitFooter = "Footer-key: value";
 const commitBreakingChangeFooters = [
   "BREAKING CHANGE: some explanation.",
-  "BREAKING-CHANGE: some explanation."
+  "BREAKING-CHANGE: some explanation.",
+  "BREAKING CHANGE: [core] drop API.",
+  "BREAKING-CHANGE: [core] drop API."
 ];
 const commitTypes = [
   {
@@ -17,8 +19,20 @@ const commitTypes = [
   {
     isMajorChange: true,
     hasSemanticChange: true,
+    prefix: "feat!",
+    title: "[core] drop API"
+  },
+  {
+    isMajorChange: true,
+    hasSemanticChange: true,
     prefix: "feat(scope)!",
     title: "add scope with breaking change"
+  },
+  {
+    isMajorChange: true,
+    hasSemanticChange: true,
+    prefix: "feat(scope)!",
+    title: "[core] drop API"
   },
   {
     isMajorChange: true,
@@ -29,14 +43,32 @@ const commitTypes = [
   {
     isMajorChange: true,
     hasSemanticChange: true,
+    prefix: "feat!",
+    title: "[core] drop API (#42)"
+  },
+  {
+    isMajorChange: true,
+    hasSemanticChange: true,
     prefix: "feat(scope)!",
     title: "merge scope with breaking change (#42)"
   },
   {
     isMajorChange: true,
     hasSemanticChange: true,
+    prefix: "feat(scope)!",
+    title: "[core] drop API (#42)"
+  },
+  {
+    isMajorChange: true,
+    hasSemanticChange: true,
     prefix: "fix!",
     title: "fix bug with breaking change"
+  },
+  {
+    isMajorChange: true,
+    hasSemanticChange: true,
+    prefix: "fix!",
+    title: "éviter un plantage"
   },
   {
     isMajorChange: true,
@@ -47,14 +79,32 @@ const commitTypes = [
   {
     isMajorChange: true,
     hasSemanticChange: true,
+    prefix: "fix(scope)!",
+    title: "éviter un plantage"
+  },
+  {
+    isMajorChange: true,
+    hasSemanticChange: true,
     prefix: "fix!",
     title: "merge bug fix with breaking change (#42)"
   },
   {
     isMajorChange: true,
     hasSemanticChange: true,
+    prefix: "fix!",
+    title: "éviter un plantage (#42)"
+  },
+  {
+    isMajorChange: true,
+    hasSemanticChange: true,
     prefix: "fix(scope)!",
     title: "merge bug fix with breaking change (#42)"
+  },
+  {
+    isMajorChange: true,
+    hasSemanticChange: true,
+    prefix: "fix(scope)!",
+    title: "éviter un plantage (#42)"
   },
   {
     isMajorChange: true,
@@ -89,8 +139,20 @@ const commitTypes = [
   {
     isMajorChange: false,
     hasSemanticChange: true,
+    prefix: "feat",
+    title: "`--dry-run` support"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
     prefix: "feat(scope)",
     title: "add scope with breaking change"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
+    prefix: "feat(scope)",
+    title: "`--dry-run` support"
   },
   {
     isMajorChange: false,
@@ -101,8 +163,20 @@ const commitTypes = [
   {
     isMajorChange: false,
     hasSemanticChange: true,
+    prefix: "feat",
+    title: "`--dry-run` support (#42)"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
     prefix: "feat(scope)",
     title: "merge scope with breaking change (#42)"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
+    prefix: "feat(scope)",
+    title: "`--dry-run` support (#42)"
   },
   {
     isMajorChange: false,
@@ -161,8 +235,20 @@ const commitTypes = [
   {
     isMajorChange: false,
     hasSemanticChange: true,
+    prefix: "feat",
+    title: "`--dry-run` support"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
     prefix: "feat(scope)",
     title: "add scope"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
+    prefix: "feat(scope)",
+    title: "`--dry-run` support"
   },
   {
     isMajorChange: false,
@@ -173,14 +259,32 @@ const commitTypes = [
   {
     isMajorChange: false,
     hasSemanticChange: true,
+    prefix: "feat",
+    title: "`--dry-run` support (#42)"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
     prefix: "feat(scope)",
     title: "merge scope (#42)"
   },
   {
     isMajorChange: false,
     hasSemanticChange: true,
+    prefix: "feat(scope)",
+    title: "`--dry-run` support (#42)"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
     prefix: "fix",
     title: "fix bug"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
+    prefix: "fix",
+    title: "éviter un plantage"
   },
   {
     isMajorChange: false,
@@ -191,14 +295,32 @@ const commitTypes = [
   {
     isMajorChange: false,
     hasSemanticChange: true,
+    prefix: "fix(scope)",
+    title: "éviter un plantage"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
     prefix: "fix",
     title: "merge bug fix (#42)"
   },
   {
     isMajorChange: false,
     hasSemanticChange: true,
+    prefix: "fix",
+    title: "éviter un plantage (#42)"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
     prefix: "fix(scope)",
     title: "merge bug fix (#42)"
+  },
+  {
+    isMajorChange: false,
+    hasSemanticChange: true,
+    prefix: "fix(scope)",
+    title: "éviter un plantage (#42)"
   },
   {
     isMajorChange: false,

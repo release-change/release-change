@@ -39,7 +39,7 @@ it.each(mockedFailureFetchesForCommits)("$title", async ({ response, expectedErr
   await expect(
     getAssociatedPullRequests(mockedUriForCommits, mockedGitTags, mockedContext)
   ).rejects.toThrow(expectedError);
-  expect(process.exitCode).toBe(response.status);
+  expect(process.exitCode).toBe(1);
 });
 it("should return the associated pull requests", async () => {
   const mockedPullRequests = [

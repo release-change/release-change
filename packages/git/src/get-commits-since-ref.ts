@@ -19,7 +19,7 @@ export const getCommitsSinceRef = (context: Context): Commit[] => {
   try {
     const gitTag = lastRelease ? lastRelease.ref : null;
     const revisionRange = `${gitTag}..HEAD`;
-    const args = ["log"];
+    const args = ["-c", "core.quotePath=false", "log"];
     if (isMonorepo) args.push("--name-only");
     if (gitTag) args.push(revisionRange);
     const infoMessage = `Retrieving ${args.includes(revisionRange) ? `commits since ${gitTag}` : "all commits"}…`;
@@ -44,6 +44,6 @@ export const getCommitsSinceRef = (context: Context): Commit[] => {
     logger.logError("Failed to find commits.");
     logger.logError(checkErrorType(error));
     addErrorToContext(error, context);
-    process.exit(process.exitCode);
+    process.exit(process.exitCode ?? 1);
   }
 };

@@ -22,14 +22,15 @@ export const getPackagesFromGlobPatterns = async (
   const includeRegexps = include.map(patternToRegex);
   const excludeRegexps = exclude.map(patternToRegex);
   const directories = (await browseDirectories(cwd)).map(async directory => {
-    const isIncluded = includeRegexps.some(regex => regex.test(directory));
-    const isExcluded = excludeRegexps.some(regex => regex.test(directory));
+    const relativePath = path.relative(cwd, directory).split(path.sep).join("/");
+    const isIncluded = includeRegexps.some(regex => regex.test(relativePath));
+    const isExcluded = excludeRegexps.some(regex => regex.test(relativePath));
     if (isIncluded && !isExcluded) {
       const filePath = path.join(directory, "package.json");
       try {
         await fs.access(filePath);
         const packageName = getPackageName(filePath) ?? "";
-        return { name: packageName, pathname: path.relative(cwd, directory) };
+        return { name: packageName, pathname: relativePath };
       } catch {
         return { name: "", pathname: "" };
       }

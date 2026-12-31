@@ -109,7 +109,7 @@ it.each(mockedFailureFetches)("$title", async ({ response, expectedError }) => {
       }
     )
   ).rejects.toThrow(expectedError);
-  expect(process.exitCode).toBe(response.status);
+  expect(process.exitCode).toBe(1);
 });
 describe.each(mockedReleaseNotes)(
   "for $releaseNotes.tagName",

@@ -134,7 +134,7 @@ describe.each(mockedPullRequests)(
         createPullRequest(mockedHeadBranch, mockedMergeOptions, releaseNotesSections, context)
       ).rejects.toThrow(expectedError);
       expect(mockedLogger.logError).toHaveBeenCalledWith("Failed to create the pull request.");
-      expect(process.exitCode).toBe(response.status);
+      expect(process.exitCode).toBe(1);
     });
     it("should create a pull request", async () => {
       const mockedNumber = 123;

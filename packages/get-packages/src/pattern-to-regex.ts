@@ -4,6 +4,14 @@
  * @return The regular expression corresponding to the pattern.
  */
 export const patternToRegex = (pattern: string): RegExp => {
-  const regex = pattern.replace(/\*{2}/g, ".*").replace(/(?<!\.)\*/g, "[^/]*");
-  return new RegExp(regex);
+  const globTokens: Record<string, string> = {
+    "**/": "(?:.*/)?",
+    "/**": "(?:/.*)?",
+    "**": ".*",
+    "*": "[^/]*"
+  };
+  const regex = pattern
+    .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+    .replace(/\*{2}\/|\/\*{2}$|\*{2}|\*/g, token => globTokens[token] ?? token);
+  return new RegExp(`^${regex}$`);
 };

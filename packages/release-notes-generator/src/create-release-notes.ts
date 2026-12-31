@@ -65,7 +65,7 @@ export const createReleaseNotes = async (
     const releaseInfo: ReleaseInfoGithub = {
       type: "github",
       name: "GitHub release",
-      url: `${repositoryUrl.replace(".git", "")}/releases/tag/${tagName}`
+      url: `${repositoryUrl.replace(/\.git$/, "")}/releases/tag/${tagName}`
     };
     context.releaseInfos.push(releaseInfo);
     if (debug) {
@@ -78,7 +78,7 @@ export const createReleaseNotes = async (
     const documentationReference = documentationUrl ? ` See ${documentationUrl}.` : "";
     logger.logError(`Failed to create release notes for Git tag ${tagName}.`);
     if (status === 404) {
-      process.exitCode = 404;
+      process.exitCode = 1;
       throw formatDetailedError({
         title: "Failed to create the release notes",
         message: `Failed to fetch URI ${uri}.`,
@@ -88,7 +88,7 @@ export const createReleaseNotes = async (
         }
       });
     }
-    process.exitCode = status;
+    process.exitCode = 1;
     throw formatDetailedError({
       title: "Failed to create the release notes",
       message: `${message}${documentationReference}`,

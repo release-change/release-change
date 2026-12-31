@@ -10,16 +10,28 @@ export const getPnpmGlobPatterns = (content: string): GlobPatterns | null => {
     include: [],
     exclude: ["**/node_modules/**"]
   };
-  const matches = content
-    .replace(/^\s*#.+$/gm, "")
-    .matchAll(/^\s*-\s*(?<quote>['"])(?<pattern>[^']+)\k<quote>/gm);
+  const groups =
+    /^packages:([ \t]*)(?:(?<flow>\[[^\]]*])|(?:#.*)?\r?\n(?<block>(?:(?:[ \t]*-.*|[ \t]*#.*|[ \t]*)(?:\r?\n|$))*))/m.exec(
+      content
+    )?.groups;
+  const matches = groups?.flow
+    ? groups.flow
+        .slice(1, -1)
+        .replace(/(^|\s)#.*$/gm, "$1")
+        .split(",")
+        .map(
+          item =>
+            /^(?<quote>['"]?)(?<pattern>[^'"]+?)\k<quote>$/.exec(item.trim())?.groups?.pattern ?? ""
+        )
+    : [
+        ...(groups?.block ?? "").matchAll(
+          /^[ \t]*-[ \t]*(?<quote>['"]?)(?<pattern>[^'"#\s](?:[^'"#\r\n]*[^'"#\s])?)\k<quote>[ \t]*(?:#.*)?\r?$/gm
+        )
+      ].map(match => match.groups?.pattern ?? "");
   for (const match of matches) {
-    if (match?.groups) {
-      const { pattern } = match.groups;
-      if (pattern) {
-        if (pattern.startsWith("!")) patterns.exclude.push(pattern.replace(/^!/, ""));
-        else patterns.include.push(pattern);
-      }
+    if (match) {
+      if (match.startsWith("!")) patterns.exclude.push(match.replace(/^!/, ""));
+      else patterns.include.push(match);
     }
   }
   if (patterns.include.length) return patterns;

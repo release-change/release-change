@@ -52,13 +52,6 @@ export const run = async (cliOptions: CliOptions, contextBase: ContextBase): Pro
   };
   await checkRepository(context, logger);
   if (isUsableEnvironment(context)) {
-    Object.assign(context.env, {
-      GIT_AUTHOR_NAME: await setCommitterName(context.env),
-      GIT_AUTHOR_EMAIL: await setCommitterEmail(context.env),
-      GIT_COMMITTER_NAME: await setCommitterName(context.env),
-      GIT_COMMITTER_EMAIL: await setCommitterEmail(context.env),
-      RELEASE_CHANGE_USER: await setCommitterName(context.env)
-    });
     debugConfig(context);
     checkBranch(context);
     await checkPushPermissions(context.config.repositoryUrl, context);
@@ -78,6 +71,15 @@ export const run = async (cliOptions: CliOptions, contextBase: ContextBase): Pro
           "The dry-run mode is enabled; therefore, the release will not be published."
         );
       } else {
+        const committerName = await setCommitterName(context.env);
+        const committerEmail = await setCommitterEmail(context.env);
+        Object.assign(context.env, {
+          GIT_AUTHOR_NAME: committerName,
+          GIT_AUTHOR_EMAIL: committerEmail,
+          GIT_COMMITTER_NAME: committerName,
+          GIT_COMMITTER_EMAIL: committerEmail,
+          RELEASE_CHANGE_USER: committerName
+        });
         await getRelatedPullRequestsAndIssues(commits, context);
         const { references } = context;
         let isPublished = false;

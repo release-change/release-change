@@ -9,7 +9,8 @@ import {
   BLANK_LINE_SEPARATOR,
   BREAKING_CHANGE,
   COMMIT_FOOTER_KEY,
-  INDENTED_BLANK_LINE_SEPARATOR
+  INDENTED_BLANK_LINE_SEPARATOR,
+  MESSAGE_INDENT
 } from "./constants.js";
 
 /**
@@ -43,7 +44,11 @@ export const parseCommit = (commit: string, context: Context): Commit => {
       .filter(Boolean);
     if (commitMessage) {
       parsedCommit.message = commitMessage;
-      const commitOptionalSectionsWithoutFileNames = isMonorepo
+      const lastRawSection = commitRest.filter(section => section.trim()).at(-1) ?? "";
+      const commitModifiedFiles = isMonorepo
+        ? lastRawSection.split("\n").filter(line => line.length && !line.startsWith(MESSAGE_INDENT))
+        : [];
+      const commitOptionalSectionsWithoutFileNames = commitModifiedFiles.length
         ? commitOptionalSections.slice(0, -1)
         : commitOptionalSections;
       const commitBody = commitOptionalSectionsWithoutFileNames.filter(
@@ -56,15 +61,6 @@ export const parseCommit = (commit: string, context: Context): Commit => {
       parsedCommit.footer = commitFooter.flatMap(line => line.split("\n").map(line => line.trim()));
       parsedCommit.releaseType = setReleaseType(parsedCommit.message, parsedCommit.footer, context);
       if (isMonorepo) {
-        const commitModifiedFiles = commitOptionalSections
-          .slice(-1)
-          .filter(line => !line.match(COMMIT_FOOTER_KEY) && !line.match(BREAKING_CHANGE))
-          .flatMap(line =>
-            line
-              .split("\n")
-              .map(line => line.trim())
-              .filter(file => file.match(/^[0-9a-zA-Z-_./]+$/))
-          );
         if (commitModifiedFiles.length) parsedCommit.modifiedFiles = commitModifiedFiles;
         else if (!commitHeader?.match(/^merge:/im)) {
           throw formatDetailedError({

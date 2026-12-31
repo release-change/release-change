@@ -108,12 +108,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it.each(mockedFailureFetchesForCommits)("$title", async ({ response, expectedError }) => {
+it.each(mockedFailureFetchesForCommits)("$title", async ({ expectedError }) => {
   const error = expectedError;
   vi.spyOn(process, "exit").mockImplementation(() => {
     throw error;
   });
-  process.exitCode = response.status;
+  process.exitCode = 1;
   vi.mocked(getAssociatedPullRequests).mockRejectedValue(error);
   await expect(
     getRelatedPullRequestsAndIssues(mockedCommits, mockedContextWithNextRelease)
@@ -121,7 +121,7 @@ it.each(mockedFailureFetchesForCommits)("$title", async ({ response, expectedErr
   expect(mockedLogger.logError).toHaveBeenCalledWith(
     "Failed to get related pull requests and issues."
   );
-  expect(process.exitCode).toBe(response.status);
+  expect(process.exitCode).toBe(1);
   assert.deepNestedInclude(mockedContextWithNextRelease.errors, error.cause);
 });
 it("should complete context with references to no pull requests and issues if no commits are provided", async () => {

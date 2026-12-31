@@ -12,13 +12,18 @@ import { getRemoteName } from "./get-remote-name.js";
  */
 export const isBranchUpToDate = async (branch: string, context: Context): Promise<boolean> => {
   if (branch) {
+    const { cwd } = context;
     const remoteName = await getRemoteName(context);
     if (remoteName) {
-      runCommandSync("git", ["fetch", remoteName], { cwd: context.cwd });
-      const comparedCommits = runCommandSync("git", ["rev-list", `@{u}..${remoteName}/${branch}`], {
-        cwd: context.cwd
-      }).stdout;
-      return !comparedCommits;
+      runCommandSync("git", ["fetch", remoteName], { cwd });
+      const result = runCommandSync(
+        "git",
+        ["rev-list", "--count", `HEAD..${remoteName}/${branch}`],
+        {
+          cwd
+        }
+      ).stdout;
+      return result === "0";
     }
     return false;
   }

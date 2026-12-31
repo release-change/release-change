@@ -45,7 +45,7 @@ export const tagPullRequestAndIssue = async (
         )
       ]
     };
-    const issueClosingResponse = await fetch(uri, {
+    const pullRequestAndIssueResponse = await fetch(uri, {
       method: "POST",
       headers: {
         Accept: GITHUB_API_ACCEPT_HEADER,
@@ -55,8 +55,8 @@ export const tagPullRequestAndIssue = async (
       },
       body: JSON.stringify(requestBody)
     });
-    const { headers, status, statusText } = issueClosingResponse;
-    const issueClosingResponseData = issueClosingResponse.json();
+    const { headers, status, statusText } = pullRequestAndIssueResponse;
+    const pullRequestAndIssueResponseData = pullRequestAndIssueResponse.json();
     if (debug) {
       logger.setDebugScope("github:tag-pull-request-and-issue");
       logger.logDebug(`API endpoint: ${uri}`);
@@ -64,7 +64,7 @@ export const tagPullRequestAndIssue = async (
       logger.logDebug(`Response status: ${status}`);
       logger.logDebug(`Response status text: ${statusText}`);
       logger.logDebug(`Response headers: ${deepInspectObject(headers)}`);
-      logger.logDebug(`Response JSON: ${deepInspectObject(await issueClosingResponseData)}`);
+      logger.logDebug(`Response JSON: ${deepInspectObject(await pullRequestAndIssueResponseData)}`);
     }
     const issueType = isPullRequest ? "pull request" : "issue";
     if (status === 200) {
@@ -83,11 +83,11 @@ export const tagPullRequestAndIssue = async (
         `The resource requested for ${issueType} #${number} has not been found; therefore, no labels have been added.`
       );
     } else {
-      const responseError: GitHubResponseError = await issueClosingResponseData;
+      const responseError: GitHubResponseError = await pullRequestAndIssueResponseData;
       const { message, documentation_url: documentationUrl } = responseError;
       const documentationReference = documentationUrl ? ` See ${documentationUrl}.` : "";
       logger.logError(`Failed to tag ${issueType} #${number}.`);
-      process.exitCode = status;
+      process.exitCode = 1;
       throw formatDetailedError({
         title: "Failed to tag the issue or pull request",
         message: `${message}${documentationReference}`,

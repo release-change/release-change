@@ -29,3 +29,9 @@ export const mockedContextWithAuthToken: Context = {
     authTokenExists: true
   }
 };
+export const mockedContextWithIdToken: Context = {
+  ...mockedContext,
+  env: {
+    ACTIONS_ID_TOKEN_REQUEST_URL: "https://github.com"
+  }
+};
