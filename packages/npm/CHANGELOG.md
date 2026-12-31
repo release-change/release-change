@@ -1,5 +1,22 @@
 # @release-change/npm
 
+## 0.5.6
+
+### Patch changes
+
+- **npm:** check availability of `ACTIONS_ID_TOKEN_REQUEST_URL` environment variable to add `--provenance` ([`45dd9b6`](https://github.com/release-change/release-change/commit/45dd9b6d894544abaefae0085060c50f00568442))
+
+### Dependencies updates
+
+- [@release-change/config@0.5.5](https://github.com/release-change/release-change/tree/@release-change/config@0.5.5/packages/config)
+- [@release-change/get-packages@0.5.6](https://github.com/release-change/release-change/tree/@release-change/get-packages@0.5.6/packages/get-packages)
+- [@release-change/logger@0.5.4](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.4/packages/logger)
+- [@release-change/shared@0.5.4](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.4/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/npm@0.5.5...@release-change/npm@0.5.6`](https://github.com/release-change/release-change/compare/@release-change/npm@0.5.5...@release-change/npm@0.5.6)
+
 ## 0.5.5
 
 ### Patch changes
