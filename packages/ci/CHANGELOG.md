@@ -1,5 +1,17 @@
 # @release-change/ci
 
+## 0.5.5
+
+### Dependencies updates
+
+- [@release-change/config@0.5.5](https://github.com/release-change/release-change/tree/@release-change/config@0.5.5/packages/config)
+- [@release-change/logger@0.5.4](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.4/packages/logger)
+- [@release-change/shared@0.5.4](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.4/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/ci@0.5.4...@release-change/ci@0.5.5`](https://github.com/release-change/release-change/compare/@release-change/ci@0.5.4...@release-change/ci@0.5.5)
+
 ## 0.5.4
 
 ### Dependencies updates
