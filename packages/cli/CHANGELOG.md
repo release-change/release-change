@@ -1,5 +1,27 @@
 # @release-change/cli
 
+## 0.10.2
+
+### Patch changes
+
+- **cli:** get committer identity outside dry-run mode ([`2dc42f5`](https://github.com/release-change/release-change/commit/2dc42f59c9a72e41c18838e3b06ab0423514ef46))
+
+### Dependencies updates
+
+- [@release-change/ci@0.5.5](https://github.com/release-change/release-change/tree/@release-change/ci@0.5.5/packages/ci)
+- [@release-change/commit-analyser@0.5.6](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@0.5.6/packages/commit-analyser)
+- [@release-change/config@0.5.5](https://github.com/release-change/release-change/tree/@release-change/config@0.5.5/packages/config)
+- [@release-change/get-packages@0.5.6](https://github.com/release-change/release-change/tree/@release-change/get-packages@0.5.6/packages/get-packages)
+- [@release-change/git@0.7.4](https://github.com/release-change/release-change/tree/@release-change/git@0.7.4/packages/git)
+- [@release-change/github@0.8.2](https://github.com/release-change/release-change/tree/@release-change/github@0.8.2/packages/github)
+- [@release-change/logger@0.5.4](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.4/packages/logger)
+- [@release-change/release@0.9.2](https://github.com/release-change/release-change/tree/@release-change/release@0.9.2/packages/release)
+- [@release-change/shared@0.5.4](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.4/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/cli@0.10.1...@release-change/cli@0.10.2`](https://github.com/release-change/release-change/compare/@release-change/cli@0.10.1...@release-change/cli@0.10.2)
+
 ## 0.10.1
 
 ### Patch changes
