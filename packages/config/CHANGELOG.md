@@ -1,5 +1,21 @@
 # @release-change/config
 
+## 0.5.5
+
+### Patch changes
+
+- **config:** expurgate secrets when logging environment variables for debugging purposes ([`1c850f3`](https://github.com/release-change/release-change/commit/1c850f3cd7d4f726e1a8ef7dc8ace9e6020acb6f))
+- **shared:** expurgate secrets ([`fafce45`](https://github.com/release-change/release-change/commit/fafce45dd542351eb483cb57eb2ef277b8c1508a))
+
+### Dependencies updates
+
+- [@release-change/logger@0.5.4](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.4/packages/logger)
+- [@release-change/shared@0.5.4](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.4/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/config@0.5.4...@release-change/config@0.5.5`](https://github.com/release-change/release-change/compare/@release-change/config@0.5.4...@release-change/config@0.5.5)
+
 ## 0.5.4
 
 ### Patch changes
