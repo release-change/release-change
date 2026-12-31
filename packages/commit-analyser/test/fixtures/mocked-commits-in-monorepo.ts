@@ -5,8 +5,10 @@ import {
   commitBreakingChangeFooter,
   commitIndent,
   commitKeyValueFooter,
+  commitKeyValueFooterWithoutColon,
   commitSplitBody,
   keyValueFooter,
+  keyValueFooterWithoutColon,
   majorMessage,
   message,
   minorMessage,
@@ -64,6 +66,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "commit with a message and a key/value footer without colon",
+    commit: `${mockedCommitSample}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message,
+      body: [],
+      footer: [keyValueFooterWithoutColon],
+      releaseType: null,
+      modifiedFiles
+    }
+  },
+  {
     type: "commit with a message and a breaking change footer",
     commit: `${mockedCommitSample}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -77,7 +92,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "commit with a message and both footers",
+    type: "commit with a message and both footers with colon",
     commit: `${mockedCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: false,
@@ -85,6 +100,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message,
       body: [],
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "commit with a message and all the footers",
+    commit: `${mockedCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message,
+      body: [],
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -116,6 +144,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "commit with a message, a body and a key/value footer without colon",
+    commit: `${mockedCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message,
+      body: commitSplitBody,
+      footer: [keyValueFooterWithoutColon],
+      releaseType: null,
+      modifiedFiles
+    }
+  },
+  {
     type: "commit with a message, a body and a breaking change footer",
     commit: `${mockedCommitSampleWithBody}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -129,7 +170,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "commit with a message, a body and both footers",
+    type: "commit with a message, a body and both footers with colon",
     commit: `${mockedCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: false,
@@ -137,6 +178,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message,
       body: commitSplitBody,
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "commit with a message, a body and all the footers",
+    commit: `${mockedCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message,
+      body: commitSplitBody,
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -168,6 +222,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "merge commit with a message and a key/value footer without colon",
+    commit: `${mockedMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message,
+      body: [],
+      footer: [keyValueFooterWithoutColon],
+      releaseType: null,
+      modifiedFiles
+    }
+  },
+  {
     type: "merge commit with a message and a breaking change footer",
     commit: `${mockedMergeCommitSample}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -181,7 +248,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "merge commit with a message and both footers",
+    type: "merge commit with a message and both footers with colon",
     commit: `${mockedMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: true,
@@ -189,6 +256,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message,
       body: [],
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "merge commit with a message and all the footers",
+    commit: `${mockedMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message,
+      body: [],
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -220,6 +300,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "merge commit with a message, a body and a key/value footer without colon",
+    commit: `${mockedMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message,
+      body: commitSplitBody,
+      footer: [keyValueFooterWithoutColon],
+      releaseType: null,
+      modifiedFiles
+    }
+  },
+  {
     type: "merge commit with a message, a body and a breaking change footer",
     commit: `${mockedMergeCommitSampleWithBody}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -233,7 +326,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "merge commit with a message, a body and both footers",
+    type: "merge commit with a message, a body and both footers with colon",
     commit: `${mockedMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: true,
@@ -241,6 +334,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message,
       body: commitSplitBody,
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "merge commit with a message, a body and all the footers",
+    commit: `${mockedMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message,
+      body: commitSplitBody,
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -272,6 +378,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "commit with a major message and a key/value footer without colon",
+    commit: `${mockedMajorCommitSample}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: majorMessage,
+      body: [],
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
     type: "commit with a major message and a breaking change footer",
     commit: `${mockedMajorCommitSample}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -285,7 +404,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "commit with a major message and both footers",
+    type: "commit with a major message and both footers with colon",
     commit: `${mockedMajorCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: false,
@@ -293,6 +412,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: majorMessage,
       body: [],
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "commit with a major message and all the footers",
+    commit: `${mockedMajorCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: majorMessage,
+      body: [],
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -324,6 +456,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "commit with a major message, a body and a key/value footer without colon",
+    commit: `${mockedMajorCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: majorMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
     type: "commit with a major message, a body and a breaking change footer",
     commit: `${mockedMajorCommitSampleWithBody}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -337,7 +482,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "commit with a major message, a body and both footers",
+    type: "commit with a major message, a body and both footers with colon",
     commit: `${mockedMajorCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: false,
@@ -345,6 +490,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: majorMessage,
       body: commitSplitBody,
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "commit with a major message, a body and all the footers",
+    commit: `${mockedMajorCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: majorMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -376,6 +534,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "merge commit with a major message and a key/value footer without colon",
+    commit: `${mockedMajorMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: majorMessage,
+      body: [],
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
     type: "merge commit with a major message and a breaking change footer",
     commit: `${mockedMajorMergeCommitSample}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -389,7 +560,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "merge commit with a major message and both footers",
+    type: "merge commit with a major message and both footers with colon",
     commit: `${mockedMajorMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: true,
@@ -397,6 +568,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: majorMessage,
       body: [],
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "merge commit with a major message and all the footers",
+    commit: `${mockedMajorMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: majorMessage,
+      body: [],
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -428,6 +612,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "merge commit with a major message, a body and a key/value footer without colon",
+    commit: `${mockedMajorMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: majorMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
     type: "merge commit with a major message, a body and a breaking change footer",
     commit: `${mockedMajorMergeCommitSampleWithBody}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -441,7 +638,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "merge commit with a major message, a body and both footers",
+    type: "merge commit with a major message, a body and both footers with colon",
     commit: `${mockedMajorMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: true,
@@ -449,6 +646,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: majorMessage,
       body: commitSplitBody,
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "merge commit with a major message, a body and all the footers",
+    commit: `${mockedMajorMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: majorMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -480,6 +690,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "commit with a minor message and a key/value footer without colon",
+    commit: `${mockedMinorCommitSample}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: minorMessage,
+      body: [],
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "minor",
+      modifiedFiles
+    }
+  },
+  {
     type: "commit with a minor message and a breaking change footer",
     commit: `${mockedMinorCommitSample}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -493,7 +716,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "commit with a minor message and both footers",
+    type: "commit with a minor message and both footers with colon",
     commit: `${mockedMinorCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: false,
@@ -501,6 +724,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: minorMessage,
       body: [],
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "commit with a minor message and all the footers",
+    commit: `${mockedMinorCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: minorMessage,
+      body: [],
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -532,6 +768,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "commit with a minor message, a body and a key/value footer without colon",
+    commit: `${mockedMinorCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: minorMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "minor",
+      modifiedFiles
+    }
+  },
+  {
     type: "commit with a minor message, a body and a breaking change footer",
     commit: `${mockedMinorCommitSampleWithBody}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -545,7 +794,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "commit with a minor message, a body and both footers",
+    type: "commit with a minor message, a body and both footers with colon",
     commit: `${mockedMinorCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: false,
@@ -553,6 +802,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: minorMessage,
       body: commitSplitBody,
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "commit with a minor message, a body and all the footers",
+    commit: `${mockedMinorCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: minorMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -584,6 +846,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "merge commit with a minor message and a key/value footer without colon",
+    commit: `${mockedMinorMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: minorMessage,
+      body: [],
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "minor",
+      modifiedFiles
+    }
+  },
+  {
     type: "merge commit with a minor message and a breaking change footer",
     commit: `${mockedMinorMergeCommitSample}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -597,7 +872,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "merge commit with a minor message and both footers",
+    type: "merge commit with a minor message and both footers with colon",
     commit: `${mockedMinorMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: true,
@@ -605,6 +880,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: minorMessage,
       body: [],
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "merge commit with a minor message and all the footers",
+    commit: `${mockedMinorMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: minorMessage,
+      body: [],
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -636,6 +924,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "merge commit with a minor message, a body and a key/value footer without colon",
+    commit: `${mockedMinorMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: minorMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "minor",
+      modifiedFiles
+    }
+  },
+  {
     type: "merge commit with a minor message, a body and a breaking change footer",
     commit: `${mockedMinorMergeCommitSampleWithBody}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -649,7 +950,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "merge commit with a minor message, a body and both footers",
+    type: "merge commit with a minor message, a body and both footers with colon",
     commit: `${mockedMinorMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: true,
@@ -657,6 +958,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: minorMessage,
       body: commitSplitBody,
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "merge commit with a minor message, a body and both footers with colon",
+    commit: `${mockedMinorMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: minorMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -688,6 +1002,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "commit with a patch message and a key/value footer without colon",
+    commit: `${mockedPatchCommitSample}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: patchMessage,
+      body: [],
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "patch",
+      modifiedFiles
+    }
+  },
+  {
     type: "commit with a patch message and a breaking change footer",
     commit: `${mockedPatchCommitSample}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -701,7 +1028,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "commit with a patch message and both footers",
+    type: "commit with a patch message and both footers with colon",
     commit: `${mockedPatchCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: false,
@@ -709,6 +1036,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: patchMessage,
       body: [],
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "commit with a patch message and all the footers",
+    commit: `${mockedPatchCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: patchMessage,
+      body: [],
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -740,6 +1080,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "commit with a patch message, a body and a key/value footer without colon",
+    commit: `${mockedPatchCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: patchMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "patch",
+      modifiedFiles
+    }
+  },
+  {
     type: "commit with a patch message, a body and a breaking change footer",
     commit: `${mockedPatchCommitSampleWithBody}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -753,7 +1106,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "commit with a patch message, a body and both footers",
+    type: "commit with a patch message, a body and both footers with colon",
     commit: `${mockedPatchCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: false,
@@ -761,6 +1114,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: patchMessage,
       body: commitSplitBody,
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "commit with a patch message, a body and all the footers",
+    commit: `${mockedPatchCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: false,
+      sha,
+      message: patchMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -792,6 +1158,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "merge commit with a patch message and a key/value footer without colon",
+    commit: `${mockedPatchMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: patchMessage,
+      body: [],
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "patch",
+      modifiedFiles
+    }
+  },
+  {
     type: "merge commit with a patch message and a breaking change footer",
     commit: `${mockedPatchMergeCommitSample}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -805,7 +1184,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "merge commit with a patch message and both footers",
+    type: "merge commit with a patch message and both footers with colon",
     commit: `${mockedPatchMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: true,
@@ -813,6 +1192,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: patchMessage,
       body: [],
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "merge commit with a patch message and all the footers",
+    commit: `${mockedPatchMergeCommitSample}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: patchMessage,
+      body: [],
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
@@ -844,6 +1236,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
+    type: "merge commit with a patch message, a body and a key/value footer without colon",
+    commit: `${mockedPatchMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooterWithoutColon}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: patchMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooterWithoutColon],
+      releaseType: "patch",
+      modifiedFiles
+    }
+  },
+  {
     type: "merge commit with a patch message, a body and a breaking change footer",
     commit: `${mockedPatchMergeCommitSampleWithBody}\n${commitIndent}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
@@ -857,7 +1262,7 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
     }
   },
   {
-    type: "merge commit with a patch message, a body and both footers",
+    type: "merge commit with a patch message, a body and both footers with colon",
     commit: `${mockedPatchMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
     expected: {
       isMergeCommit: true,
@@ -865,6 +1270,19 @@ export const mockedCommitsInMonorepo: { type: string; commit: string; expected: 
       message: patchMessage,
       body: commitSplitBody,
       footer: [keyValueFooter, breakingChangeFooter],
+      releaseType: "major",
+      modifiedFiles
+    }
+  },
+  {
+    type: "merge commit with a patch message, a body and all the footers",
+    commit: `${mockedPatchMergeCommitSampleWithBody}\n${commitIndent}\n${commitKeyValueFooter}\n${commitKeyValueFooterWithoutColon}\n${commitBreakingChangeFooter}\n\n${modifiedFiles.join("\n")}`,
+    expected: {
+      isMergeCommit: true,
+      sha,
+      message: patchMessage,
+      body: commitSplitBody,
+      footer: [keyValueFooter, keyValueFooterWithoutColon, breakingChangeFooter],
       releaseType: "major",
       modifiedFiles
     }
