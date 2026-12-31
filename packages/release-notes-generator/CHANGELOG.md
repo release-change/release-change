@@ -1,5 +1,25 @@
 # @release-change/release-notes-generator
 
+## 0.8.2
+
+### Patch changes
+
+- use exit code 1 instead of HTTP status ([`882c9dc`](https://github.com/release-change/release-change/commit/882c9dcaa7863102557af960b22765d6837f0dad))
+- **release-notes-generator:** fix pattern to replace ([`dc83ec3`](https://github.com/release-change/release-change/commit/dc83ec3eeac8ba19ea1a31aa9dea90cff83aadeb))
+
+### Dependencies updates
+
+- [@release-change/ci@0.5.5](https://github.com/release-change/release-change/tree/@release-change/ci@0.5.5/packages/ci)
+- [@release-change/commit-analyser@0.5.6](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@0.5.6/packages/commit-analyser)
+- [@release-change/get-packages@0.5.6](https://github.com/release-change/release-change/tree/@release-change/get-packages@0.5.6/packages/get-packages)
+- [@release-change/github@0.8.2](https://github.com/release-change/release-change/tree/@release-change/github@0.8.2/packages/github)
+- [@release-change/logger@0.5.4](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.4/packages/logger)
+- [@release-change/shared@0.5.4](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.4/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/release-notes-generator@0.8.1...@release-change/release-notes-generator@0.8.2`](https://github.com/release-change/release-change/compare/@release-change/release-notes-generator@0.8.1...@release-change/release-notes-generator@0.8.2)
+
 ## 0.8.1
 
 ### Patch changes
