@@ -416,7 +416,7 @@ Default:
 Sets an object whose properties are the names of the branches on which the releases should happen. Each branch property is an object with the following properties (all of them are optional):
 
 - `channel`: the distribution tag associated with the releases when publishing to NPM, which will use the default distribution tag (`"latest"`) if the value is `"default"`, the value provided otherwise;
-- `prerelease`: `true` if the release should be treated like a pre-release (e.g.: for unstable versions), `false` otherwise;
+- `prerelease`: if the release should be treated like a pre-release (e.g.: for unstable versions), the only value for this property, when set, being `true`;
 - `prereleaseIdentifier`: the identifier to use when tagging a pre-release version (for example, `"beta"` if the pre-release should be tagged as something like `2.0.0-beta.1`).
 
 ##### dependencyUpdateMethod
