@@ -1,5 +1,22 @@
 # @release-change/get-packages
 
+## 0.5.6
+
+### Patch changes
+
+- **get-packages:** anchor glob pattern regular expressions ([`8606179`](https://github.com/release-change/release-change/commit/86061799fe754df2b37f0efd103460ce38340bd2))
+- **get-packages:** better parse `pnpm-workspace.yaml` files ([`a77653e`](https://github.com/release-change/release-change/commit/a77653ec8a6e3a73f99a2b950fd36e8e0ac4a40d))
+
+### Dependencies updates
+
+- [@release-change/config@0.5.5](https://github.com/release-change/release-change/tree/@release-change/config@0.5.5/packages/config)
+- [@release-change/logger@0.5.4](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.4/packages/logger)
+- [@release-change/shared@0.5.4](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.4/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/get-packages@0.5.5...@release-change/get-packages@0.5.6`](https://github.com/release-change/release-change/compare/@release-change/get-packages@0.5.5...@release-change/get-packages@0.5.6)
+
 ## 0.5.5
 
 ### Dependencies updates
