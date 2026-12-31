@@ -1,5 +1,27 @@
 # @release-change/github
 
+## 0.8.2
+
+### Patch changes
+
+- use exit code 1 instead of HTTP status ([`882c9dc`](https://github.com/release-change/release-change/commit/882c9dcaa7863102557af960b22765d6837f0dad))
+- **github:** throw error when request is rejected ([`55941d2`](https://github.com/release-change/release-change/commit/55941d27ab8331c10208168d67a01ebf4f9d34e5))
+- **github:** announce warning if both data and errors and sent by GraphQL ([`091bcd1`](https://github.com/release-change/release-change/commit/091bcd1fd1896e83ca1fedb64fbe2968c2c535cc))
+- **shared:** expurgate secrets ([`fafce45`](https://github.com/release-change/release-change/commit/fafce45dd542351eb483cb57eb2ef277b8c1508a))
+
+### Dependencies updates
+
+- [@release-change/ci@0.5.5](https://github.com/release-change/release-change/tree/@release-change/ci@0.5.5/packages/ci)
+- [@release-change/config@0.5.5](https://github.com/release-change/release-change/tree/@release-change/config@0.5.5/packages/config)
+- [@release-change/commit-analyser@0.5.6](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@0.5.6/packages/commit-analyser)
+- [@release-change/git@0.7.4](https://github.com/release-change/release-change/tree/@release-change/git@0.7.4/packages/git)
+- [@release-change/logger@0.5.4](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.4/packages/logger)
+- [@release-change/shared@0.5.4](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.4/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/github@0.8.1...@release-change/github@0.8.2`](https://github.com/release-change/release-change/compare/@release-change/github@0.8.1...@release-change/github@0.8.2)
+
 ## 0.8.1
 
 ### Patch changes
