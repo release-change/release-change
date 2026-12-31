@@ -1,5 +1,16 @@
 # @release-change/shared
 
+## 0.5.4
+
+### Patch changes
+
+- **shared:** replace secrets if at least 8 characters long ([`d52f958`](https://github.com/release-change/release-change/commit/d52f9585f23e94c2a9ecb6caa4303d1a14076b2b))
+- **shared:** expurgate secrets ([`fafce45`](https://github.com/release-change/release-change/commit/fafce45dd542351eb483cb57eb2ef277b8c1508a))
+
+---
+
+**Full changelog:** [`@release-change/shared@0.5.3...@release-change/shared@0.5.4`](https://github.com/release-change/release-change/compare/@release-change/shared@0.5.3...@release-change/shared@0.5.4)
+
 ## 0.5.3
 
 ### Patch changes
