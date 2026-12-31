@@ -29,10 +29,10 @@ it.each(mockedFailureFetches)("$title", async ({ response, expectedError }) => {
 });
 it("should throw an error when the response has errors", async () => {
   const expectedError = new Error(
-    "Failed to get GitHub user login and ID.: The GitHub API failed to provide information about the used login and ID.",
+    "Failed to get GitHub user login and ID: The GitHub API failed to provide information about the used login and ID.",
     {
       cause: {
-        title: "Failed to get GitHub user login and ID.",
+        title: "Failed to get GitHub user login and ID",
         message: "The GitHub API failed to provide information about the used login and ID.",
         details: {
           output: `errors: [{ message: "Error message 1" }, { message: "Error message 2" }]`,

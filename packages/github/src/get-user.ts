@@ -46,7 +46,7 @@ query {
       process.exitCode = 1;
       logger.logError("Failed to get user.");
       throw formatDetailedError({
-        title: "Failed to get GitHub user login and ID.",
+        title: "Failed to get GitHub user login and ID",
         message: "The GitHub API failed to provide information about the used login and ID.",
         details: {
           output: `errors: ${JSON.stringify(errors)}`,
@@ -63,7 +63,7 @@ query {
   logger.logError("Failed to get user.");
   process.exitCode = 1;
   throw formatDetailedError({
-    title: "Failed to get GitHub user login and ID.",
+    title: "Failed to get GitHub user login and ID",
     message: `${message}${documentationReference}`,
     details: {
       output: `status: ${status}`,
