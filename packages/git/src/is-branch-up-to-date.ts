@@ -23,7 +23,7 @@ export const isBranchUpToDate = async (branch: string, context: Context): Promis
           cwd
         }
       ).stdout;
-      return result === "0";
+      return result.trim() === "0";
     }
     return false;
   }

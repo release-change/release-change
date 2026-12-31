@@ -25,7 +25,7 @@ it("should return `false` if `git rev-list` returns a non-zero count", async () 
   vi.mocked(getRemoteName).mockReturnValue(Promise.resolve(mockedRemoteName));
   vi.mocked(runCommandSync).mockReturnValue({
     status: 0,
-    stdout: "1",
+    stdout: "1\n",
     stderr: ""
   });
   expect(await isBranchUpToDate(mockedBranch, mockedContext)).toBe(false);
@@ -42,7 +42,7 @@ it("should return `true` if `git rev-list` returns a zero count", async () => {
   vi.mocked(getRemoteName).mockReturnValue(Promise.resolve(mockedRemoteName));
   vi.mocked(runCommandSync).mockReturnValue({
     status: 0,
-    stdout: "0",
+    stdout: "0\n",
     stderr: ""
   });
   expect(await isBranchUpToDate(mockedBranch, mockedContext)).toBe(true);

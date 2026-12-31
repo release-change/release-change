@@ -32,7 +32,6 @@ When a release is made, a release pull request is automatically created. If your
 To use release-change, you need:
 
 - to host your code in a GitHub repository,
-- to use GitHub Actions,
 - Git 2.23.0+,
 - a [Node.js](https://nodejs.org) which meets the [version requirements](./SECURITY.md#supported-nodejs-versions),
 - a package manager which meets the [version requirements](./SECURITY.md#supported-package-manager-versions).

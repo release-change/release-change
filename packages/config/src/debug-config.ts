@@ -17,7 +17,7 @@ export const debugConfig = (context: Context): void => {
   if (config.debug) {
     logger.setDebugScope("config:debug-config");
     logger.logDebug("Load environment variables");
-    logger.logDebug(deepInspectObject(env));
+    logger.logDebug(expurgateSecrets(deepInspectObject(env), env));
     logger.logDebug("Load config");
     const isConfigFile = Boolean(getConfigFile());
     const configFileResult = isConfigFile
