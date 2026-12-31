@@ -1,5 +1,25 @@
 # @release-change/git
 
+## 0.7.4
+
+### Patch changes
+
+- **git:** trim result ([`9e8200e`](https://github.com/release-change/release-change/commit/9e8200e0523859fb982be3d3730ad72d60b52e50))
+- **git:** check branch update before checking authorisation ([`fb2f95f`](https://github.com/release-change/release-change/commit/fb2f95f4ff5968371316069ebfc1477931e10f98))
+- **git:** count commits between HEAD and remote branch ([`8e9b4ba`](https://github.com/release-change/release-change/commit/8e9b4ba6b7f81ce4020acd6439a5b788eac82ae6))
+- **git:** exit with non-zero code when catching errors ([`119db4f`](https://github.com/release-change/release-change/commit/119db4f5b3fda0122d8e432bcfbd135a21c21e5a))
+- **git:** deactivate Git escaping ([`e038ff5`](https://github.com/release-change/release-change/commit/e038ff531365068a2425f678c9c7254db3f60dd2))
+
+### Dependencies updates
+
+- [@release-change/commit-analyser@0.5.6](https://github.com/release-change/release-change/tree/@release-change/commit-analyser@0.5.6/packages/commit-analyser)
+- [@release-change/logger@0.5.4](https://github.com/release-change/release-change/tree/@release-change/logger@0.5.4/packages/logger)
+- [@release-change/shared@0.5.4](https://github.com/release-change/release-change/tree/@release-change/shared@0.5.4/packages/shared)
+
+---
+
+**Full changelog:** [`@release-change/git@0.7.3...@release-change/git@0.7.4`](https://github.com/release-change/release-change/compare/@release-change/git@0.7.3...@release-change/git@0.7.4)
+
 ## 0.7.3
 
 ### Patch changes
